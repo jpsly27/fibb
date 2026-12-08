@@ -142,8 +142,10 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   comptes (`src/test/resources/comptes-demo.properties`, prioritaire). Ne pas recopier les mots de passe ailleurs.
 - Dépôt : https://github.com/jpsly27/fibb (public), branche `main`.
 - Démo en ligne : https://fibb.vercel.app. Accueil sur téléphone (< 768 px) : section d'un écran, page qui défile
-  normalement, séquence du ballon lancée par le bouton « Tirer au panier » (`SEQUENCE` dans `HeroPanier`) ; sur
-  ordinateur, le défilement pilote toujours le ballon. Favicon et icônes (`src/app/favicon.ico`, `icon.png`,
+  normalement, ballon posé en position de tir (`DEBUT_TIR`, pas de dribble) et **tir seul** lancé par le bouton
+  « Shoot » (`SEQUENCE` dans `HeroPanier` : vol, filet, chute ; « Panier ! » puis « Rejouer ») ; la prop `sautRef` de
+  la scène place le ballon sans le lissage, qui rejouerait sinon le dribble. Sur ordinateur, le défilement pilote
+  toujours toute la séquence. Favicon et icônes (`src/app/favicon.ico`, `icon.png`,
   `apple-icon.png`) : emblème FIBB (carte et ballon) découpé dans `data/media/brand/838ddc-logo-fibb-v.png`.
 - Mise en ligne gratuite de la démo : `docs/deploiement.md` (Neon, Render avec `render.yaml` et `backend/Dockerfile`
   construit depuis la racine pour embarquer `data/`, Vercel racine `frontend`). En ligne, les comptes du back-office

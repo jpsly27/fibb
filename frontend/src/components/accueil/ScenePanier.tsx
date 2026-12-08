@@ -27,10 +27,13 @@ const AMORTI = 8;
 
 export default function ScenePanier({
   progression,
+  sautRef,
   actif,
   immobile = false,
 }: {
   progression: Progression;
+  /** Mis à vrai : la prochaine image place le ballon directement à la progression (sans lissage), puis repasse à faux. */
+  sautRef?: { current: boolean };
   actif: boolean;
   /** Mouvement réduit demandé par le système : une seule image, sans parallaxe ni animation du filet. */
   immobile?: boolean;
@@ -52,7 +55,7 @@ export default function ScenePanier({
       camera={{ fov: 38, position: [0.4, 1.7, 8.2], near: 0.1, far: 80 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
-      <Scene progression={progression} immobile={immobile} />
+      <Scene progression={progression} sautRef={sautRef} immobile={immobile} />
     </Canvas>
   );
 }
@@ -121,7 +124,15 @@ function trajectoire(p: number, departX: number, panierX: number, elan: number):
   };
 }
 
-function Scene({ progression, immobile }: { progression: Progression; immobile: boolean }) {
+function Scene({
+  progression,
+  sautRef,
+  immobile,
+}: {
+  progression: Progression;
+  sautRef?: { current: boolean };
+  immobile: boolean;
+}) {
   const { camera, pointer } = useThree();
   const disposition = useDisposition(immobile);
   const ballon = useRef<THREE.Mesh>(null);
@@ -146,8 +157,10 @@ function Scene({ progression, immobile }: { progression: Progression; immobile: 
   );
 
   useFrame((_, dt) => {
-    // Progression lissée : le ballon rattrape le défilement sans à-coups (image unique et directe si immobile).
-    affichee.current = immobile
+    // Progression lissée : le ballon rattrape le défilement sans à-coups (image unique et directe si immobile ou saut).
+    const direct = immobile || sautRef?.current === true;
+    if (sautRef) sautRef.current = false;
+    affichee.current = direct
       ? progression.current
       : affichee.current + (progression.current - affichee.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 7));
     const p = affichee.current;

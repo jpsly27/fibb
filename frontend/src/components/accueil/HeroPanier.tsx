@@ -44,23 +44,31 @@ const REQUETE_MOBILE = "(max-width: 767px)";
 /** Image figée choisie quand le mouvement est réduit : le ballon juste avant le cercle. */
 const PROGRESSION_FIGEE = 0.8;
 
-/** Fenêtres d'apparition des trois messages (en progression 0 → 1). */
+/** Fenêtres d'apparition des trois messages (en progression 0 → 1), pilotées par le défilement. */
 const FENETRES: [number, number][] = [
   [-1, 0.27],
   [0.29, 0.66],
   [0.69, 2],
 ];
 
+/** Téléphone : le ballon attend tenu, en haut du dernier rebond, là où le tir commence (voir `trajectoire`). */
+const DEBUT_TIR = 0.52;
+
 /**
- * Téléphone : séquence jouée au toucher du bouton, en secondes → progression. Dribble (jusqu'à 0,52, en haut d'un
- * rebond), ballon tenu le temps de lire « Qui mène la danse ? », puis tir et panier.
+ * Téléphone : tir seul. La présentation reste affichée jusqu'au départ du ballon, « Panier ! » apparaît quand il
+ * passe dans le filet ; « Qui mène la danse ? » n'est pas repris (classements plus bas dans la page).
  */
+const FENETRES_MOBILE: [number, number][] = [
+  [-1, 0.6],
+  [2, 2],
+  [0.84, 2],
+];
+
+/** Téléphone : séquence jouée au toucher du bouton, en secondes → progression (vol du ballon, filet, sol). */
 const SEQUENCE: [number, number][] = [
-  [0, 0],
-  [1.7, 0.52],
-  [5.2, 0.52],
-  [6.6, 0.86],
-  [7.3, 1],
+  [0, DEBUT_TIR],
+  [1.3, 0.86],
+  [1.9, 1],
 ];
 
 function progressionAuTemps(t: number) {
@@ -76,8 +84,8 @@ function progressionAuTemps(t: number) {
  * Section d'accueil haute de plusieurs écrans : la scène 3D reste fixe pendant que l'on fait défiler la page, et la
  * progression du défilement pilote le ballon. Trois messages se succèdent par-dessus : la présentation, les équipes en
  * tête de la Ligue d'Or, puis la saison en chiffres.
- * Sur téléphone, la section tient dans un écran et la page défile normalement : la séquence se joue au toucher du
- * bouton « Tirer au panier ».
+ * Sur téléphone, la section tient dans un écran et la page défile normalement : le ballon attend le tir, joué au
+ * toucher du bouton « Shoot ».
  */
 export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; chiffres?: Chiffres; enTete?: EnTete[] }) {
   const section = useRef<HTMLElement>(null);
@@ -85,14 +93,16 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
   const messages = useRef<(HTMLDivElement | null)[]>([]);
   const indice = useRef<HTMLDivElement>(null);
   const animation = useRef(0);
+  /** Demande à la scène de placer le ballon directement, sans le lissage qui rejouerait la trajectoire. */
+  const saut = useRef(false);
   const [visible, setVisible] = useState(true);
   const [lecture, setLecture] = useState<"attente" | "en-cours" | "finie">("attente");
   const reduit = useMedia(REQUETE_MOUVEMENT);
   const mobile = useMedia(REQUETE_MOBILE);
 
   /** Affiche les messages et l'indice de défilement pour la progression p. */
-  const afficher = (p: number) => {
-    FENETRES.forEach(([debut, fin], i) => {
+  const afficher = (p: number, fenetres = FENETRES) => {
+    fenetres.forEach(([debut, fin], i) => {
       const m = messages.current[i];
       if (!m) return;
       const entree = Math.min(1, (p - debut) / 0.07);
@@ -105,15 +115,23 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
     if (indice.current) indice.current.style.opacity = String(Math.max(0, 1 - p * 12));
   };
 
-  /** Téléphone : joue la séquence complète, quel que soit le défilement. */
+  /** Téléphone : ballon remis en position de tir, sans afficher le trajet. */
+  const preparerTir = () => {
+    progression.current = DEBUT_TIR;
+    saut.current = true;
+    afficher(DEBUT_TIR, FENETRES_MOBILE);
+  };
+
+  /** Téléphone : joue le tir, quel que soit le défilement. */
   const lancer = () => {
     cancelAnimationFrame(animation.current);
     setLecture("en-cours");
+    preparerTir();
     const debut = performance.now();
     const image = (maintenant: number) => {
       const p = progressionAuTemps((maintenant - debut) / 1000);
       progression.current = p;
-      afficher(p);
+      afficher(p, FENETRES_MOBILE);
       if (p < 1) {
         animation.current = requestAnimationFrame(image);
       } else {
@@ -143,8 +161,11 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
     const observateur = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
     observateur.observe(el);
     if (mobile) {
-      // Le défilement ne pilote rien : la séquence part du bouton (lancer), la page défile normalement.
-      afficher(progression.current);
+      // Le défilement ne pilote rien : le tir part du bouton (lancer), la page défile normalement. Ballon posé
+      // directement en position de tir.
+      progression.current = DEBUT_TIR;
+      saut.current = true;
+      afficher(DEBUT_TIR, FENETRES_MOBILE);
       return () => observateur.disconnect();
     }
     cancelAnimationFrame(animation.current);
@@ -185,7 +206,7 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
         />
         <div className="absolute inset-0">
           <Garde>
-            <ScenePanier progression={progression} actif={visible} immobile={reduit} />
+            <ScenePanier progression={progression} sautRef={saut} actif={visible} immobile={reduit} />
           </Garde>
         </div>
 
@@ -234,7 +255,7 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
                   <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-orange/50" />
                   <Play className="relative size-5 translate-x-px fill-current" aria-hidden />
                 </span>
-                <span className="titre text-xl font-bold text-white">Tirer au panier</span>
+                <span className="titre text-xl font-bold text-white">Shoot</span>
               </button>
             )}
           </div>
