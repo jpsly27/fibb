@@ -141,6 +141,10 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   `MDP_ADMIN_DEMO` / `MDP_STATS_DEMO`, comptes désactivables par `COMPTES_DEMO=false`. Les tests ont leurs propres
   comptes (`src/test/resources/comptes-demo.properties`, prioritaire). Ne pas recopier les mots de passe ailleurs.
 - Dépôt : https://github.com/jpsly27/fibb (public), branche `main`.
+- Mise en ligne gratuite de la démo : `docs/deploiement.md` (Neon, Render avec `render.yaml` et `backend/Dockerfile`
+  construit depuis la racine pour embarquer `data/`, Vercel racine `frontend`). En ligne, les comptes du back-office
+  viennent des variables `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`, `STATS_EMAIL`, `STATS_MOT_DE_PASSE` (déclarées dans
+  `application.properties`, remplacées en local par le fichier importé `comptes-demo.properties`).
 - Sécurité : session Spring (cookie `FIBB_SESSION` HttpOnly, SameSite=Lax, `COOKIE_SECURE=true` en HTTPS), CSRF
   `csrf.spa()` (cookie `XSRF-TOKEN` renvoyé en en-tête `X-XSRF-TOKEN`), Argon2id, 10 essais / 5 min par adresse,
   `Cache-Control: no-store` sur `/api/v1/admin` et `/api/v1/auth` (l'API publique garde son ETag).

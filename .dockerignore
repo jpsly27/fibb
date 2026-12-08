@@ -1,0 +1,12 @@
+# Contexte de l'image de l'API (backend/Dockerfile, construite depuis la racine) : sources Java et data/ seulement.
+**/node_modules
+**/.next
+**/target
+.git
+.idea
+frontend
+scripts
+data/raw
+data/media
+# Identifiants locaux des comptes de démo : jamais dans l'image (variables d'environnement en ligne)
+backend/adapters/src/main/resources/comptes-demo.properties

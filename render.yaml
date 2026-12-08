@@ -1,0 +1,36 @@
+# Plan Render (Blueprint) : l'API Spring Boot de la démo FIBB en offre gratuite. Base PostgreSQL chez Neon, site chez
+# Vercel. Mode d'emploi : docs/deploiement.md. Les valeurs « sync: false » sont demandées par Render à la création.
+services:
+  - type: web
+    name: fibb-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    # Image construite depuis la racine du dépôt : elle embarque data/ (données importées et images)
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    buildFilter:
+      paths:
+        - backend/**
+        - data/**
+    envVars:
+      # jdbc:postgresql://ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require (hôte SANS « -pooler »)
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Adresse du site Vercel (https://fibb-demo.vercel.app, sans « / » final) : seules ses pages peuvent écrire
+      - key: APP_URL
+        sync: false
+      # Comptes du back-office, créés au premier démarrage (base vide) : secrétariat (administrateur) et statisticien
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_MOT_DE_PASSE
+        sync: false
+      - key: STATS_EMAIL
+        sync: false
+      - key: STATS_MOT_DE_PASSE
+        sync: false
