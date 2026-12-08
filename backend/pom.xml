@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>org.fibb</groupId>
+    <artifactId>fibb</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>fibb</name>
+    <description>Site de la Fédération Ivoirienne de Basketball : championnats, statistiques, sélections, médias</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <springdoc.version>3.1.1</springdoc.version>
+        <archunit.version>1.5.1</archunit.version>
+        <!-- Argon2 (hachage des mots de passe du back-office), même version qu'etudiants-ci -->
+        <bouncycastle.version>1.86</bouncycastle.version>
+        <!-- spring-boot:run ne s'exécute que dans adapters (qui remet la valeur à false) -->
+        <spring-boot.run.skip>true</spring-boot.run.skip>
+    </properties>
+
+    <modules>
+        <module>domain</module>
+        <module>adapters</module>
+    </modules>
+</project>

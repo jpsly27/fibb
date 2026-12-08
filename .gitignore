@@ -1,0 +1,12 @@
+target/
+node_modules/
+.next/
+*.iml
+.idea/
+.env*
+!.env.example
+# Données brutes récupérées (régénérables par scripts/)
+data/raw/
+data/media/
+# Identifiants locaux des comptes de démo (modèle : comptes-demo.properties.example)
+backend/adapters/src/main/resources/comptes-demo.properties

@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Couleurs du site actuel de la FIBB : orange (#f06822, foncé #c33301), vert (#006837), blanc.
+   L'orange vif sert aux grands aplats et aux accents ; le texte et les boutons utilisent l'orange foncé ou le vert,
+   lisibles sur blanc. Utilitaires générés : bg-orange, text-vert, bg-nuit, border-ligne... */
+:root {
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --surface-douce: #f6f4ef;
+  --ligne: #e7e3da;
+  --ligne-forte: #cfc9bc;
+  --encre: #141917;
+  --encre-douce: #59615d;
+  --orange: #f06822;
+  --orange-fonce: #c33301;
+  --orange-doux: #fff0e6;
+  --vert: #006837;
+  --vert-fonce: #004d29;
+  --vert-doux: #e5f2ea;
+  --nuit: #0c1411;
+  --nuit-2: #14201b;
+  --rouge: #b42318;
+  --rouge-doux: #fdecea;
+  --ambre-doux: #fff6dc;
+  --font-texte: var(--font-barlow), "Segoe UI", system-ui, sans-serif;
+  --font-titre: var(--font-barlow-condensed), "Arial Narrow", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-texte);
+  --font-titre: var(--font-titre);
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-douce: var(--surface-douce);
+  --color-ligne: var(--ligne);
+  --color-ligne-forte: var(--ligne-forte);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-orange: var(--orange);
+  --color-orange-fonce: var(--orange-fonce);
+  --color-orange-doux: var(--orange-doux);
+  --color-vert: var(--vert);
+  --color-vert-fonce: var(--vert-fonce);
+  --color-vert-doux: var(--vert-doux);
+  --color-nuit: var(--nuit);
+  --color-nuit-2: var(--nuit-2);
+  --color-rouge: var(--rouge);
+  --color-rouge-doux: var(--rouge-doux);
+  --color-ambre-doux: var(--ambre-doux);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--font-texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Chiffres alignés dans les tableaux de stats et les scores. */
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+
+.titre {
+  font-family: var(--font-titre);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+/* Tableaux de statistiques : en-tête collant, ligne survolée, colonne triée mise en avant. */
+.table-stats {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.table-stats th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-douce);
+  font-family: var(--font-titre);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--encre-douce);
+  padding: 0.55rem 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ligne);
+}
+.table-stats td {
+  padding: 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ligne);
+}
+.table-stats th.gauche,
+.table-stats td.gauche {
+  text-align: left;
+}
+.table-stats tbody tr:hover td {
+  background: var(--orange-doux);
+}
+.table-stats .tri {
+  color: var(--orange-fonce);
+  font-weight: 700;
+}
+
+/* Défilement horizontal des tableaux larges sur mobile, avec une ombre qui signale la suite. */
+.defile {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(to right, white 30%, rgba(255, 255, 255, 0)) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, white 30%, rgba(255, 255, 255, 0)) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.12), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.12), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+@keyframes defilement {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.bandeau-scores {
+  animation: defilement 60s linear infinite;
+}
+.bandeau-scores:hover {
+  animation-play-state: paused;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.apparait {
+  animation: apparition 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Apparition au défilement, en CSS seul (Chrome, Edge, Safari récents) ; ailleurs les éléments sont simplement
+   affichés. `transform` ici, `translate` pour les effets de survol de Tailwind : les deux se cumulent. */
+@keyframes revele {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .revele {
+      animation: revele linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bandeau-scores,
+  .apparait {
+    animation: none;
+  }
+}
+
+/* Back-office : champs et boutons de la saisie. En couche « components » pour que les utilitaires Tailwind posés
+   sur l'élément (bg-vert, border-rouge…) restent prioritaires. */
+@layer components {
+  .champ {
+    @apply rounded-md border border-ligne-forte bg-white px-1 py-1 text-center tabular-nums outline-none;
+    @apply focus:border-orange focus:ring-2 focus:ring-orange/30;
+    @apply disabled:border-transparent disabled:bg-transparent;
+  }
+  .bouton-principal,
+  .bouton-secondaire,
+  .bouton-discret {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full whitespace-nowrap transition;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .bouton-principal {
+    @apply bg-orange-fonce px-5 py-2.5 text-white enabled:hover:bg-orange;
+    font-family: var(--font-titre);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .bouton-secondaire {
+    @apply bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-ligne-forte enabled:hover:ring-orange;
+  }
+  .bouton-discret {
+    @apply px-3 py-1 font-semibold text-vert ring-1 ring-ligne-forte hover:bg-surface-douce;
+  }
+}

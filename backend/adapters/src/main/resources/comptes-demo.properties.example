@@ -1,0 +1,5 @@
+# Copier en comptes-demo.properties (même dossier, ignoré par git) et choisir les identifiants de démo.
+app.comptes-demo.admin.email=secretariat@exemple.ci
+app.comptes-demo.admin.mot-de-passe=a-remplacer
+app.comptes-demo.statisticien.email=statisticien@exemple.ci
+app.comptes-demo.statisticien.mot-de-passe=a-remplacer

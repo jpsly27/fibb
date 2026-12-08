@@ -1,0 +1,21 @@
+# Services locaux de développement : docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fibb
+      POSTGRES_USER: fibb
+      POSTGRES_PASSWORD: fibb
+    # 5436 côté machine : 5432 à 5435 sont pris par d'autres projets (etudiants-ci : 5435)
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fibb -d fibb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

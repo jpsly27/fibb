@@ -1,0 +1,3170 @@
+{
+ "news/06676a-mojersey.jpg": {
+  "hash": "42825098",
+  "src": "news/06676a-mojersey.42825098.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/06676a-mojersey-sm.42825098.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/05343c-mali.jpg": {
+  "hash": "cf767c21",
+  "src": "news/05343c-mali.cf767c21.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/05343c-mali-sm.cf767c21.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/065ae8-viceafrocan.jpg": {
+  "hash": "f1b7c44b",
+  "src": "news/065ae8-viceafrocan.f1b7c44b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/065ae8-viceafrocan-sm.f1b7c44b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/09f44b-agoraprim.jpg": {
+  "hash": "765d76b3",
+  "src": "news/09f44b-agoraprim.765d76b3.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/09f44b-agoraprim-sm.765d76b3.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0aedbe-donoissu.jpg": {
+  "hash": "93b157d5",
+  "src": "news/0aedbe-donoissu.93b157d5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0aedbe-donoissu-sm.93b157d5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0a4c63-departafrocan.jpg": {
+  "hash": "e9de3903",
+  "src": "news/0a4c63-departafrocan.e9de3903.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0a4c63-departafrocan-sm.e9de3903.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0bbeab-laetiamih_0.jpg": {
+  "hash": "7eac927d",
+  "src": "news/0bbeab-laetiamih_0.7eac927d.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/0bbeab-laetiamih_0-sm.7eac927d.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/0b3d1f-fibbps.jpg": {
+  "hash": "7a3b1003",
+  "src": "news/0b3d1f-fibbps.7a3b1003.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0b3d1f-fibbps-sm.7a3b1003.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0c3310-liljay.jpg": {
+  "hash": "ff9c2a95",
+  "src": "news/0c3310-liljay.ff9c2a95.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0c3310-liljay-sm.ff9c2a95.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0f9d29-agorafibb.jpg": {
+  "hash": "04fec848",
+  "src": "news/0f9d29-agorafibb.04fec848.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0f9d29-agorafibb-sm.04fec848.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/134fd6-azursoa.jpg": {
+  "hash": "73d9fa40",
+  "src": "news/134fd6-azursoa.73d9fa40.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/134fd6-azursoa-sm.73d9fa40.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/143c5c-prokiconfirmed.jpg": {
+  "hash": "4f70af18",
+  "src": "news/143c5c-prokiconfirmed.4f70af18.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/143c5c-prokiconfirmed-sm.4f70af18.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/13d0ab-soafba.jpg": {
+  "hash": "c09ff1f4",
+  "src": "news/13d0ab-soafba.c09ff1f4.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/13d0ab-soafba-sm.c09ff1f4.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/14c3e7-massy.jpg": {
+  "hash": "6a2c1e37",
+  "src": "news/14c3e7-massy.6a2c1e37.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/14c3e7-massy-sm.6a2c1e37.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/15dc51-codirfibb.jpg": {
+  "hash": "d906bcb8",
+  "src": "news/15dc51-codirfibb.d906bcb8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/15dc51-codirfibb-sm.d906bcb8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/185209-xx.jpg": {
+  "hash": "a95f8fcf",
+  "src": "news/185209-xx.a95f8fcf.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/185209-xx-sm.a95f8fcf.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/191174-visicpoy.jpg": {
+  "hash": "2eaf1da0",
+  "src": "news/191174-visicpoy.2eaf1da0.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/191174-visicpoy-sm.2eaf1da0.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1fc05b-codireunion.jpg": {
+  "hash": "37835aab",
+  "src": "news/1fc05b-codireunion.37835aab.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1fc05b-codireunion-sm.37835aab.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/21ad48-ffbbfibb.jpg": {
+  "hash": "ab9efe01",
+  "src": "news/21ad48-ffbbfibb.ab9efe01.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/21ad48-ffbbfibb-sm.ab9efe01.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/20a5ec-fibbgreenacademy.jpg": {
+  "hash": "0037d930",
+  "src": "news/20a5ec-fibbgreenacademy.0037d930.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/20a5ec-fibbgreenacademy-sm.0037d930.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/233a52-eliteabc.jpg": {
+  "hash": "b515fc56",
+  "src": "news/233a52-eliteabc.b515fc56.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/233a52-eliteabc-sm.b515fc56.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/26432e-ouraga.jpg": {
+  "hash": "ca1c53ed",
+  "src": "news/26432e-ouraga.ca1c53ed.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/26432e-ouraga-sm.ca1c53ed.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/256567-abcseize.jpg": {
+  "hash": "f0ef4d6c",
+  "src": "news/256567-abcseize.f0ef4d6c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/256567-abcseize-sm.f0ef4d6c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/26672c-abcfibb.jpg": {
+  "hash": "abefd62c",
+  "src": "news/26672c-abcfibb.abefd62c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/26672c-abcfibb-sm.abefd62c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/291396-fibbbal.jpg": {
+  "hash": "4ec0e605",
+  "src": "news/291396-fibbbal.4ec0e605.webp",
+  "w": 718,
+  "h": 324,
+  "thumb": "news/291396-fibbbal-sm.4ec0e605.webp",
+  "tw": 640,
+  "th": 289
+ },
+ "news/300942-commandofibb.jpg": {
+  "hash": "bf448a2a",
+  "src": "news/300942-commandofibb.bf448a2a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/300942-commandofibb-sm.bf448a2a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/2a41dd-prokicdej.jpg": {
+  "hash": "0862fd52",
+  "src": "news/2a41dd-prokicdej.0862fd52.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/2a41dd-prokicdej-sm.0862fd52.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/309051-danhofibb.jpg": {
+  "hash": "a02f187d",
+  "src": "news/309051-danhofibb.a02f187d.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/309051-danhofibb-sm.a02f187d.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/351b13-elefest.jpg": {
+  "hash": "664518b2",
+  "src": "news/351b13-elefest.664518b2.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/351b13-elefest-sm.664518b2.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/32418f-gpezoran.jpg": {
+  "hash": "1194f72f",
+  "src": "news/32418f-gpezoran.1194f72f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/32418f-gpezoran-sm.1194f72f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/35445c-publicbasket.jpg": {
+  "hash": "9ecf83b5",
+  "src": "news/35445c-publicbasket.9ecf83b5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/35445c-publicbasket-sm.9ecf83b5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/38e30b-coupenatfibb.jpg": {
+  "hash": "176eafb6",
+  "src": "news/38e30b-coupenatfibb.176eafb6.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/38e30b-coupenatfibb-sm.176eafb6.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/3aa37f-turquie.jpg": {
+  "hash": "2c5f19c5",
+  "src": "news/3aa37f-turquie.2c5f19c5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/3aa37f-turquie-sm.2c5f19c5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/35f6ca-arenakdakar.jpg": {
+  "hash": "5b96aafe",
+  "src": "news/35f6ca-arenakdakar.5b96aafe.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/35f6ca-arenakdakar-sm.5b96aafe.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/3fb15a-eclairagefibb.jpg": {
+  "hash": "3fbe4157",
+  "src": "news/3fb15a-eclairagefibb.3fbe4157.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/3fb15a-eclairagefibb-sm.3fbe4157.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/45a058-insepfibb.jpg": {
+  "hash": "3ad7404a",
+  "src": "news/45a058-insepfibb.3ad7404a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/45a058-insepfibb-sm.3ad7404a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/4214f0-dadiet.jpg": {
+  "hash": "f81c3827",
+  "src": "news/4214f0-dadiet.f81c3827.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4214f0-dadiet-sm.f81c3827.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/4dfb6f-lepnenbasket.jpg": {
+  "hash": "1727b287",
+  "src": "news/4dfb6f-lepnenbasket.1727b287.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4dfb6f-lepnenbasket-sm.1727b287.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/4f9f63-soawin.png": {
+  "hash": "857b81fe",
+  "src": "news/4f9f63-soawin.857b81fe.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/4f9f63-soawin-sm.857b81fe.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/4e9d89-dejanschool.jpg": {
+  "hash": "a7b128dd",
+  "src": "news/4e9d89-dejanschool.a7b128dd.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4e9d89-dejanschool-sm.a7b128dd.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/536379-jcazur.jpg": {
+  "hash": "22b7af72",
+  "src": "news/536379-jcazur.22b7af72.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/536379-jcazur-sm.22b7af72.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/546a2e-canalplus.jpg": {
+  "hash": "91e120b2",
+  "src": "news/546a2e-canalplus.91e120b2.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/546a2e-canalplus-sm.91e120b2.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/540fc2-mobambafibb.jpg": {
+  "hash": "6f3b1f5a",
+  "src": "news/540fc2-mobambafibb.6f3b1f5a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/540fc2-mobambafibb-sm.6f3b1f5a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/54ba7f-brunokonefibb.jpg": {
+  "hash": "439fa460",
+  "src": "news/54ba7f-brunokonefibb.439fa460.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/54ba7f-brunokonefibb-sm.439fa460.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/55ee9e-mambefibb.jpg": {
+  "hash": "031f4d2c",
+  "src": "news/55ee9e-mambefibb.031f4d2c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/55ee9e-mambefibb-sm.031f4d2c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/598e81-mahamaabcfibb.jpg": {
+  "hash": "cc8f4bcd",
+  "src": "news/598e81-mahamaabcfibb.cc8f4bcd.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/598e81-mahamaabcfibb-sm.cc8f4bcd.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/5b2d86-zoranpeaufine.jpg": {
+  "hash": "77b7b129",
+  "src": "news/5b2d86-zoranpeaufine.77b7b129.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/5b2d86-zoranpeaufine-sm.77b7b129.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/5fe8c2-moularefibb.jpg": {
+  "hash": "c072f368",
+  "src": "news/5fe8c2-moularefibb.c072f368.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/5fe8c2-moularefibb-sm.c072f368.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/5bb06f-assembleefibb.jpg": {
+  "hash": "29bda199",
+  "src": "news/5bb06f-assembleefibb.29bda199.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/5bb06f-assembleefibb-sm.29bda199.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6189de-lawoefibb.jpg": {
+  "hash": "b6d7b41b",
+  "src": "news/6189de-lawoefibb.b6d7b41b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6189de-lawoefibb-sm.b6d7b41b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/691f7c-fibbagora.jpg": {
+  "hash": "2bb1c548",
+  "src": "news/691f7c-fibbagora.2bb1c548.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/691f7c-fibbagora-sm.2bb1c548.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/620964-teamci.jpg": {
+  "hash": "0f63376b",
+  "src": "news/620964-teamci.0f63376b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/620964-teamci-sm.0f63376b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/69d0ce-fibb.jpg": {
+  "hash": "b683f9fb",
+  "src": "news/69d0ce-fibb.b683f9fb.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/69d0ce-fibb-sm.b683f9fb.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6c8c39-cfamclabo.jpg": {
+  "hash": "1e38d66e",
+  "src": "news/6c8c39-cfamclabo.1e38d66e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6c8c39-cfamclabo-sm.1e38d66e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6d02da-coupeazur.jpg": {
+  "hash": "45be0def",
+  "src": "news/6d02da-coupeazur.45be0def.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6d02da-coupeazur-sm.45be0def.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6f90f2-fmbdibb.jpg": {
+  "hash": "47e59067",
+  "src": "news/6f90f2-fmbdibb.47e59067.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6f90f2-fmbdibb-sm.47e59067.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/703788-mcdejan.jpg": {
+  "hash": "c8bef002",
+  "src": "news/703788-mcdejan.c8bef002.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/703788-mcdejan-sm.c8bef002.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/714cda-mvpday.jpg": {
+  "hash": "b7327d8e",
+  "src": "news/714cda-mvpday.b7327d8e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/714cda-mvpday-sm.b7327d8e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/768506-fibbvisite.jpg": {
+  "hash": "94ac3dad",
+  "src": "news/768506-fibbvisite.94ac3dad.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/768506-fibbvisite-sm.94ac3dad.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/77693a-fbabc.jpg": {
+  "hash": "1de53fb0",
+  "src": "news/77693a-fbabc.1de53fb0.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/77693a-fbabc-sm.1de53fb0.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/77707c-solofibb.jpg": {
+  "hash": "9e369462",
+  "src": "news/77707c-solofibb.9e369462.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/77707c-solofibb-sm.9e369462.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7a4864-campnbafiba.jpg": {
+  "hash": "dec3e8f9",
+  "src": "news/7a4864-campnbafiba.dec3e8f9.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7a4864-campnbafiba-sm.dec3e8f9.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7a592e-abchampion.jpg": {
+  "hash": "e4981a2f",
+  "src": "news/7a592e-abchampion.e4981a2f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7a592e-abchampion-sm.e4981a2f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7a70ae-csatwins.png": {
+  "hash": "c006124d",
+  "src": "news/7a70ae-csatwins.c006124d.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/7a70ae-csatwins-sm.c006124d.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/7d1e07-lyceeattecoube.jpg": {
+  "hash": "80cd53fe",
+  "src": "news/7d1e07-lyceeattecoube.80cd53fe.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7d1e07-lyceeattecoube-sm.80cd53fe.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7b0a26-abiprestige.jpg": {
+  "hash": "31cf66f7",
+  "src": "news/7b0a26-abiprestige.31cf66f7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7b0a26-abiprestige-sm.31cf66f7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7dc320-moci.jpg": {
+  "hash": "b389f380",
+  "src": "news/7dc320-moci.b389f380.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7dc320-moci-sm.b389f380.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/837636-dgsfibb.jpg": {
+  "hash": "e5ffe47c",
+  "src": "news/837636-dgsfibb.e5ffe47c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/837636-dgsfibb-sm.e5ffe47c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8618e0-maliprepa.jpg": {
+  "hash": "6ac975bd",
+  "src": "news/8618e0-maliprepa.6ac975bd.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8618e0-maliprepa-sm.6ac975bd.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/88176f-agece.jpg": {
+  "hash": "2cd24a40",
+  "src": "news/88176f-agece.2cd24a40.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/88176f-agece-sm.2cd24a40.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8c7404-tropheefibb.jpg": {
+  "hash": "83dada6e",
+  "src": "news/8c7404-tropheefibb.83dada6e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8c7404-tropheefibb-sm.83dada6e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8b8179-habibmahama.jpg": {
+  "hash": "37bca12e",
+  "src": "news/8b8179-habibmahama.37bca12e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8b8179-habibmahama-sm.37bca12e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8dd2e0-campeurs.jpg": {
+  "hash": "555ab951",
+  "src": "news/8dd2e0-campeurs.555ab951.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8dd2e0-campeurs-sm.555ab951.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8f0aa6-ardresseize.jpg": {
+  "hash": "559bfcfe",
+  "src": "news/8f0aa6-ardresseize.559bfcfe.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8f0aa6-ardresseize-sm.559bfcfe.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/92aa45-amitie.jpg": {
+  "hash": "f9fbacc0",
+  "src": "news/92aa45-amitie.f9fbacc0.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/92aa45-amitie-sm.f9fbacc0.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/96d133-sosabobomobamna-1-.jpg": {
+  "hash": "a2308cad",
+  "src": "news/96d133-sosabobomobamna-1-.a2308cad.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/96d133-sosabobomobamna-1--sm.a2308cad.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/96d918-civkoua.jpg": {
+  "hash": "5dea9d4e",
+  "src": "news/96d918-civkoua.5dea9d4e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/96d918-civkoua-sm.5dea9d4e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9dd848-visionlavo.jpg": {
+  "hash": "4d446fce",
+  "src": "news/9dd848-visionlavo.4d446fce.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9dd848-visionlavo-sm.4d446fce.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9758d2-noeldebasket.jpg": {
+  "hash": "4bcabc95",
+  "src": "news/9758d2-noeldebasket.4bcabc95.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9758d2-noeldebasket-sm.4bcabc95.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9eb7ff-zoranbasket.jpg": {
+  "hash": "4bbfb751",
+  "src": "news/9eb7ff-zoranbasket.4bbfb751.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9eb7ff-zoranbasket-sm.4bbfb751.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9fbe4e-campnba.jpg": {
+  "hash": "e50b57f5",
+  "src": "news/9fbe4e-campnba.e50b57f5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9fbe4e-campnba-sm.e50b57f5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a08270-fbchampion.jpg": {
+  "hash": "60c9e939",
+  "src": "news/a08270-fbchampion.60c9e939.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a08270-fbchampion-sm.60c9e939.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a0ffcd-cebah.jpg": {
+  "hash": "38d61c8a",
+  "src": "news/a0ffcd-cebah.38d61c8a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a0ffcd-cebah-sm.38d61c8a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a1209b-deuxiemeafri.jpg": {
+  "hash": "e37f1403",
+  "src": "news/a1209b-deuxiemeafri.e37f1403.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a1209b-deuxiemeafri-sm.e37f1403.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a15ec9-detection.jpg": {
+  "hash": "693b04c5",
+  "src": "news/a15ec9-detection.693b04c5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a15ec9-detection-sm.693b04c5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a51dea-deprokic.jpg": {
+  "hash": "2fc5e284",
+  "src": "news/a51dea-deprokic.2fc5e284.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a51dea-deprokic-sm.2fc5e284.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/aae17e-hassanecfamc_2.jpg": {
+  "hash": "50d30e66",
+  "src": "news/aae17e-hassanecfamc_2.50d30e66.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/aae17e-hassanecfamc_2-sm.50d30e66.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a6c06d-hassanekamate.jpg": {
+  "hash": "f16d68d8",
+  "src": "news/a6c06d-hassanekamate.f16d68d8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a6c06d-hassanekamate-sm.f16d68d8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ab8170-ouinssou.jpg": {
+  "hash": "a07b770e",
+  "src": "news/ab8170-ouinssou.a07b770e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ab8170-ouinssou-sm.a07b770e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/af0354-orly.jpg": {
+  "hash": "f28a06b5",
+  "src": "news/af0354-orly.f28a06b5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/af0354-orly-sm.f28a06b5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ade6d2-singa.jpg": {
+  "hash": "4cc3315e",
+  "src": "news/ade6d2-singa.4cc3315e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ade6d2-singa-sm.4cc3315e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/af0eb2-ago.jpg": {
+  "hash": "8c9cb445",
+  "src": "news/af0eb2-ago.8c9cb445.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/af0eb2-ago-sm.8c9cb445.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b1a908-pnemahama.jpg": {
+  "hash": "05db0437",
+  "src": "news/b1a908-pnemahama.05db0437.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b1a908-pnemahama-sm.05db0437.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b1e890-djedjmars.jpg": {
+  "hash": "09d6c924",
+  "src": "news/b1e890-djedjmars.09d6c924.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b1e890-djedjmars-sm.09d6c924.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b23a49-obczoran.jpg": {
+  "hash": "e3d4e81f",
+  "src": "news/b23a49-obczoran.e3d4e81f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b23a49-obczoran-sm.e3d4e81f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b270eb-chocjcabc.jpg": {
+  "hash": "7e8abc4c",
+  "src": "news/b270eb-chocjcabc.7e8abc4c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b270eb-chocjcabc-sm.7e8abc4c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b2ec44-bilanpresse.jpg": {
+  "hash": "eddc4943",
+  "src": "news/b2ec44-bilanpresse.eddc4943.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b2ec44-bilanpresse-sm.eddc4943.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b8a4a3-seviepc.jpg": {
+  "hash": "c8d9d8e0",
+  "src": "news/b8a4a3-seviepc.c8d9d8e0.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b8a4a3-seviepc-sm.c8d9d8e0.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b4ba8c-amitiemali.jpg": {
+  "hash": "a40cbac8",
+  "src": "news/b4ba8c-amitiemali.a40cbac8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b4ba8c-amitiemali-sm.a40cbac8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b77792-abcazur.jpg": {
+  "hash": "cdefa07a",
+  "src": "news/b77792-abcazur.cdefa07a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b77792-abcazur-sm.cdefa07a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b9efd0-alainekra.jpg": {
+  "hash": "394d5b95",
+  "src": "news/b9efd0-alainekra.394d5b95.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b9efd0-alainekra-sm.394d5b95.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ba5e33-hypersonics.jpg": {
+  "hash": "c1237077",
+  "src": "news/ba5e33-hypersonics.c1237077.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/ba5e33-hypersonics-sm.c1237077.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/bb730f-youthfibb.jpg": {
+  "hash": "875678d7",
+  "src": "news/bb730f-youthfibb.875678d7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bb730f-youthfibb-sm.875678d7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/bc9e33-mattcazoo.jpg": {
+  "hash": "1232d08d",
+  "src": "news/bc9e33-mattcazoo.1232d08d.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bc9e33-mattcazoo-sm.1232d08d.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/bc7164-vifibb.jpg": {
+  "hash": "2d6cef8f",
+  "src": "news/bc7164-vifibb.2d6cef8f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bc7164-vifibb-sm.2d6cef8f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/bd068c-nisregrand.jpg": {
+  "hash": "32745e82",
+  "src": "news/bd068c-nisregrand.32745e82.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bd068c-nisregrand-sm.32745e82.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/c16fb2-noel.jpg": {
+  "hash": "a9835f6a",
+  "src": "news/c16fb2-noel.a9835f6a.webp",
+  "w": 674,
+  "h": 420,
+  "thumb": "news/c16fb2-noel-sm.a9835f6a.webp",
+  "tw": 640,
+  "th": 399
+ },
+ "news/bee4c0-mahamci.jpg": {
+  "hash": "fcdbc453",
+  "src": "news/bee4c0-mahamci.fcdbc453.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bee4c0-mahamci-sm.fcdbc453.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/c58463-cdciquart.jpg": {
+  "hash": "c50636f0",
+  "src": "news/c58463-cdciquart.c50636f0.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/c58463-cdciquart-sm.c50636f0.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/c791f7-solofiba.jpg": {
+  "hash": "5d6d3bf4",
+  "src": "news/c791f7-solofiba.5d6d3bf4.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/c791f7-solofiba-sm.5d6d3bf4.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cb7b32-silas.jpg": {
+  "hash": "fa88d37f",
+  "src": "news/cb7b32-silas.fa88d37f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cb7b32-silas-sm.fa88d37f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cbc797-codir.jpg": {
+  "hash": "3e6cccac",
+  "src": "news/cbc797-codir.3e6cccac.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cbc797-codir-sm.3e6cccac.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cbd063-mobamba.jpg": {
+  "hash": "202e0c41",
+  "src": "news/cbd063-mobamba.202e0c41.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cbd063-mobamba-sm.202e0c41.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cefc90-afrocan.jpg": {
+  "hash": "46b3a62c",
+  "src": "news/cefc90-afrocan.46b3a62c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cefc90-afrocan-sm.46b3a62c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cf661f-dejanmahama.jpg": {
+  "hash": "1721b1ed",
+  "src": "news/cf661f-dejanmahama.1721b1ed.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cf661f-dejanmahama-sm.1721b1ed.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/d53e47-consulfibb.jpg": {
+  "hash": "d5a311c8",
+  "src": "news/d53e47-consulfibb.d5a311c8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/d53e47-consulfibb-sm.d5a311c8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/dd159f-moulaaa.jpg": {
+  "hash": "bb73f886",
+  "src": "news/dd159f-moulaaa.bb73f886.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/dd159f-moulaaa-sm.bb73f886.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/da30ae-debutsaisontrois.jpg": {
+  "hash": "79576bc8",
+  "src": "news/da30ae-debutsaisontrois.79576bc8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/da30ae-debutsaisontrois-sm.79576bc8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/da8397-chambrecce.jpg": {
+  "hash": "f2fea078",
+  "src": "news/da8397-chambrecce.f2fea078.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/da8397-chambrecce-sm.f2fea078.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/e0b0e5-mahamaekra.jpg": {
+  "hash": "178505ab",
+  "src": "news/e0b0e5-mahamaekra.178505ab.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/e0b0e5-mahamaekra-sm.178505ab.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/deb9cf-tafissa.jpg": {
+  "hash": "a65ee74b",
+  "src": "news/deb9cf-tafissa.a65ee74b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/deb9cf-tafissa-sm.a65ee74b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/e471eb-abcbal.jpg": {
+  "hash": "7766d2c6",
+  "src": "news/e471eb-abcbal.7766d2c6.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/e471eb-abcbal-sm.7766d2c6.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/e87d78-ameherefibb.jpg": {
+  "hash": "f2a2aa90",
+  "src": "news/e87d78-ameherefibb.f2a2aa90.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/e87d78-ameherefibb-sm.f2a2aa90.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/e8aec2-aprimerci.jpg": {
+  "hash": "e02dee60",
+  "src": "news/e8aec2-aprimerci.e02dee60.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/e8aec2-aprimerci-sm.e02dee60.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ea506f-reduiteliste.jpg": {
+  "hash": "34a188f2",
+  "src": "news/ea506f-reduiteliste.34a188f2.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/ea506f-reduiteliste-sm.34a188f2.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/ed7906-okoudidi.jpg": {
+  "hash": "670f331f",
+  "src": "news/ed7906-okoudidi.670f331f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ed7906-okoudidi-sm.670f331f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ed94e8-esbva.jpg": {
+  "hash": "d6c09cd1",
+  "src": "news/ed94e8-esbva.d6c09cd1.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ed94e8-esbva-sm.d6c09cd1.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/eeef68-assitafiba.jpg": {
+  "hash": "371c55ea",
+  "src": "news/eeef68-assitafiba.371c55ea.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/eeef68-assitafiba-sm.371c55ea.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f048e6-eventday.jpg": {
+  "hash": "23874ada",
+  "src": "news/f048e6-eventday.23874ada.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f048e6-eventday-sm.23874ada.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f09039-condenbafrica.jpg": {
+  "hash": "9f4563e5",
+  "src": "news/f09039-condenbafrica.9f4563e5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f09039-condenbafrica-sm.9f4563e5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f1f5f6-senat.jpg": {
+  "hash": "c3e44b92",
+  "src": "news/f1f5f6-senat.c3e44b92.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f1f5f6-senat-sm.c3e44b92.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f25d19-merci.jpg": {
+  "hash": "771588bb",
+  "src": "news/f25d19-merci.771588bb.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f25d19-merci-sm.771588bb.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f602d0-fibafibbcodir.jpg": {
+  "hash": "2b8e8451",
+  "src": "news/f602d0-fibafibbcodir.2b8e8451.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f602d0-fibafibbcodir-sm.2b8e8451.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f74520-cotedivoirecopa.jpg": {
+  "hash": "453abcd5",
+  "src": "news/f74520-cotedivoirecopa.453abcd5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f74520-cotedivoirecopa-sm.453abcd5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f7cebb-teamuniciv.jpg": {
+  "hash": "1478c4f6",
+  "src": "news/f7cebb-teamuniciv.1478c4f6.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f7cebb-teamuniciv-sm.1478c4f6.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/fb5f88-bogninifibb.jpg": {
+  "hash": "85c61a59",
+  "src": "news/fb5f88-bogninifibb.85c61a59.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/fb5f88-bogninifibb-sm.85c61a59.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f8e9bb-abcsa.jpg": {
+  "hash": "77713a49",
+  "src": "news/f8e9bb-abcsa.77713a49.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f8e9bb-abcsa-sm.77713a49.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "teams/070116-logo-ue3a.jpg": {
+  "hash": "955cc1ab",
+  "src": "teams/070116-logo-ue3a.955cc1ab.webp",
+  "w": 320,
+  "h": 313
+ },
+ "news/fcb56c-cfamc.jpg": {
+  "hash": "d1ac30dd",
+  "src": "news/fcb56c-cfamc.d1ac30dd.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/fcb56c-cfamc-sm.d1ac30dd.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "teams/118c9c-abc.jpeg": {
+  "hash": "dea09461",
+  "src": "teams/118c9c-abc.dea09461.webp",
+  "w": 300,
+  "h": 300
+ },
+ "teams/151cdf-gspm.jpeg": {
+  "hash": "151e4183",
+  "src": "teams/151cdf-gspm.151e4183.webp",
+  "w": 320,
+  "h": 201
+ },
+ "news/fce03e-escaubain.jpg": {
+  "hash": "678d67db",
+  "src": "news/fce03e-escaubain.678d67db.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/fce03e-escaubain-sm.678d67db.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "teams/4f594f-warriors-logo.jpeg": {
+  "hash": "fa521238",
+  "src": "teams/4f594f-warriors-logo.fa521238.webp",
+  "w": 320,
+  "h": 320
+ },
+ "teams/5056c8-logo-indenie-01.png": {
+  "hash": "16a72a89",
+  "src": "teams/5056c8-logo-indenie-01.16a72a89.webp",
+  "w": 91,
+  "h": 100
+ },
+ "teams/5425ad-africa-sports-.png": {
+  "hash": "b9232c61",
+  "src": "teams/5425ad-africa-sports-.b9232c61.webp",
+  "w": 255,
+  "h": 300
+ },
+ "teams/2e96b7-logo-indenie-01.png": {
+  "hash": "abe1cf0c",
+  "src": "teams/2e96b7-logo-indenie-01.abe1cf0c.webp",
+  "w": 320,
+  "h": 353
+ },
+ "teams/87f6c4-soa-dames.jpeg": {
+  "hash": "15e2d715",
+  "src": "teams/87f6c4-soa-dames.15e2d715.webp",
+  "w": 320,
+  "h": 324
+ },
+ "teams/8b77bc-hbuc.png": {
+  "hash": "2e3642f4",
+  "src": "teams/8b77bc-hbuc.2e3642f4.webp",
+  "w": 100,
+  "h": 71
+ },
+ "teams/916681-logo-nca.jpeg": {
+  "hash": "60e6dbaa",
+  "src": "teams/916681-logo-nca.60e6dbaa.webp",
+  "w": 277,
+  "h": 234
+ },
+ "teams/9e0606-logo-azur.jpg": {
+  "hash": "69ee5b8a",
+  "src": "teams/9e0606-logo-azur.69ee5b8a.webp",
+  "w": 320,
+  "h": 320
+ },
+ "teams/319cda-logo-csa_plan-de-travail-1-copie.jpg": {
+  "hash": "857b25a4",
+  "src": "teams/319cda-logo-csa_plan-de-travail-1-copie.857b25a4.webp",
+  "w": 320,
+  "h": 320
+ },
+ "teams/b1eb5a-team-a6.jpeg": {
+  "hash": "7d4dc3cf",
+  "src": "teams/b1eb5a-team-a6.7d4dc3cf.webp",
+  "w": 320,
+  "h": 226
+ },
+ "teams/ba2dcb-abi-snipers.jpg": {
+  "hash": "5574e381",
+  "src": "teams/ba2dcb-abi-snipers.5574e381.webp",
+  "w": 320,
+  "h": 320
+ },
+ "teams/b7c7da-logo-jca.jpeg": {
+  "hash": "ab3957a5",
+  "src": "teams/b7c7da-logo-jca.ab3957a5.webp",
+  "w": 320,
+  "h": 320
+ },
+ "teams/c9ec32-soa-hommes.jpeg": {
+  "hash": "17e607e0",
+  "src": "teams/c9ec32-soa-hommes.17e607e0.webp",
+  "w": 320,
+  "h": 324
+ },
+ "teams/96426c-dc-arrow.png": {
+  "hash": "63703802",
+  "src": "teams/96426c-dc-arrow.63703802.webp",
+  "w": 320,
+  "h": 226
+ },
+ "teams/ddb2ba-abc_0.jpeg": {
+  "hash": "dea09461",
+  "src": "teams/ddb2ba-abc_0.dea09461.webp",
+  "w": 300,
+  "h": 300
+ },
+ "teams/e1eae0-robc.png": {
+  "hash": "37b36758",
+  "src": "teams/e1eae0-robc.37b36758.webp",
+  "w": 100,
+  "h": 71
+ },
+ "teams/edb794-logo-fba.jpeg": {
+  "hash": "807cdef6",
+  "src": "teams/edb794-logo-fba.807cdef6.webp",
+  "w": 216,
+  "h": 182
+ },
+ "teams/e3fb35-asa-logo.png": {
+  "hash": "b33ab925",
+  "src": "teams/e3fb35-asa-logo.b33ab925.webp",
+  "w": 320,
+  "h": 302
+ },
+ "teams/c7d4a5-logo-csa_plan-de-travail-1-copie_0.jpg": {
+  "hash": "857b25a4",
+  "src": "teams/c7d4a5-logo-csa_plan-de-travail-1-copie_0.857b25a4.webp",
+  "w": 320,
+  "h": 320
+ },
+ "brand/801d43-logo.png": {
+  "hash": "fcb099d8",
+  "src": "brand/801d43-logo.fcb099d8.webp",
+  "w": 101,
+  "h": 50
+ },
+ "brand/3e9206-logo-basket-ivoire.jpg": {
+  "hash": "7123016c",
+  "src": "brand/3e9206-logo-basket-ivoire.7123016c.webp",
+  "w": 354,
+  "h": 132
+ },
+ "brand/838ddc-logo-fibb-v.png": {
+  "hash": "2429df92",
+  "src": "brand/838ddc-logo-fibb-v.2429df92.webp",
+  "w": 330,
+  "h": 179
+ },
+ "home/04e6f9-xx.jpg": {
+  "hash": "fba3a564",
+  "src": "home/04e6f9-xx.fba3a564.webp",
+  "w": 100,
+  "h": 100
+ },
+ "home/077968-agorafibb.jpg": {
+  "hash": "343b4503",
+  "src": "home/077968-agorafibb.343b4503.webp",
+  "w": 100,
+  "h": 100
+ },
+ "home/235a4a-ouraga.jpg": {
+  "hash": "5b7209f3",
+  "src": "home/235a4a-ouraga.5b7209f3.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/2840b4-agece.jpg": {
+  "hash": "d59aae4b",
+  "src": "home/2840b4-agece.d59aae4b.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/2b065e-xx.jpg": {
+  "hash": "42c1d238",
+  "src": "home/2b065e-xx.42c1d238.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/35fc24-nsv-k-o1tfo.jpg": {
+  "hash": "c33a62ac",
+  "src": "home/35fc24-nsv-k-o1tfo.c33a62ac.webp",
+  "w": 962,
+  "h": 540
+ },
+ "home/545c5e-87936845_3286076894740829_6581140123797159936_n.jpg": {
+  "hash": "6473527d",
+  "src": "home/545c5e-87936845_3286076894740829_6581140123797159936_n.6473527d.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/706883-84083444_3241229002558952_3366066479484108800_n.jpg": {
+  "hash": "629f8b43",
+  "src": "home/706883-84083444_3241229002558952_3366066479484108800_n.629f8b43.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/824ba1-ouraga.jpg": {
+  "hash": "6a88e2ce",
+  "src": "home/824ba1-ouraga.6a88e2ce.webp",
+  "w": 100,
+  "h": 100
+ },
+ "home/728112-83912394_3238720852809767_718350369930870784_n.jpg": {
+  "hash": "356fb28d",
+  "src": "home/728112-83912394_3238720852809767_718350369930870784_n.356fb28d.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/7c3dbb-84608530_3234561426559043_3083711128967053312_n.jpg": {
+  "hash": "a724b7ee",
+  "src": "home/7c3dbb-84608530_3234561426559043_3083711128967053312_n.a724b7ee.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/912149-trjz81ybies.jpg": {
+  "hash": "bd882d4c",
+  "src": "home/912149-trjz81ybies.bd882d4c.webp",
+  "w": 962,
+  "h": 540
+ },
+ "home/c4b4c1-agece.jpg": {
+  "hash": "3ebd0176",
+  "src": "home/c4b4c1-agece.3ebd0176.webp",
+  "w": 100,
+  "h": 100
+ },
+ "home/91f5da-agorafibb.jpg": {
+  "hash": "08b3c48e",
+  "src": "home/91f5da-agorafibb.08b3c48e.webp",
+  "w": 1000,
+  "h": 600
+ },
+ "home/f7c174-ve42lmklfxk.jpg": {
+  "hash": "67236624",
+  "src": "home/f7c174-ve42lmklfxk.67236624.webp",
+  "w": 962,
+  "h": 540
+ },
+ "home/f3706b-gbc9z0dxzos.jpg": {
+  "hash": "4af97a84",
+  "src": "home/f3706b-gbc9z0dxzos.4af97a84.webp",
+  "w": 962,
+  "h": 540
+ },
+ "national/0cee68-willy---photos-id-joueurs.jpg": {
+  "hash": "0395b824",
+  "src": "national/0cee68-willy---photos-id-joueurs.0395b824.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/0cee68-willy---photos-id-joueurs-sm.0395b824.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/425d4f-zouzoua---photos-id-joueurs.jpg": {
+  "hash": "634d03d5",
+  "src": "national/425d4f-zouzoua---photos-id-joueurs.634d03d5.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/425d4f-zouzoua---photos-id-joueurs-sm.634d03d5.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/3c902a-kouadio---photos-id-joueurs.jpg": {
+  "hash": "45772352",
+  "src": "national/3c902a-kouadio---photos-id-joueurs.45772352.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/3c902a-kouadio---photos-id-joueurs-sm.45772352.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/442dcd-costello---photos-id-joueurs.jpg": {
+  "hash": "5cd73214",
+  "src": "national/442dcd-costello---photos-id-joueurs.5cd73214.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/442dcd-costello---photos-id-joueurs-sm.5cd73214.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/58f751-bah---photos-id-joueurs.jpg": {
+  "hash": "7907b3fa",
+  "src": "national/58f751-bah---photos-id-joueurs.7907b3fa.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/58f751-bah---photos-id-joueurs-sm.7907b3fa.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/59f3b4-kebe---photos-id-joueurs.jpg": {
+  "hash": "0fa18374",
+  "src": "national/59f3b4-kebe---photos-id-joueurs.0fa18374.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/59f3b4-kebe---photos-id-joueurs-sm.0fa18374.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/5a9455-edi---photos-id-joueurs.jpg": {
+  "hash": "ed4cdcc7",
+  "src": "national/5a9455-edi---photos-id-joueurs.ed4cdcc7.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/5a9455-edi---photos-id-joueurs-sm.ed4cdcc7.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/6bb8e4-bali---photos-id-joueurs.jpg": {
+  "hash": "75c895d8",
+  "src": "national/6bb8e4-bali---photos-id-joueurs.75c895d8.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/6bb8e4-bali---photos-id-joueurs-sm.75c895d8.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/804f6f-diabate---photos-id-joueurs.jpg": {
+  "hash": "d1736d83",
+  "src": "national/804f6f-diabate---photos-id-joueurs.d1736d83.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/804f6f-diabate---photos-id-joueurs-sm.d1736d83.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/b2d3d2-fofana---photos-id-joueurs.jpg": {
+  "hash": "17df7e8a",
+  "src": "national/b2d3d2-fofana---photos-id-joueurs.17df7e8a.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/b2d3d2-fofana---photos-id-joueurs-sm.17df7e8a.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/b489ac-konate---photos-id-joueurs.jpg": {
+  "hash": "b73ab47d",
+  "src": "national/b489ac-konate---photos-id-joueurs.b73ab47d.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/b489ac-konate---photos-id-joueurs-sm.b73ab47d.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "national/c0de45-pamba---photos-id-joueurs.jpg": {
+  "hash": "cf864efc",
+  "src": "national/c0de45-pamba---photos-id-joueurs.cf864efc.webp",
+  "w": 480,
+  "h": 480,
+  "thumb": "national/c0de45-pamba---photos-id-joueurs-sm.cf864efc.webp",
+  "tw": 320,
+  "th": 320
+ },
+ "news/01d13f-ncasoa.jpg": {
+  "hash": "7be5b637",
+  "src": "news/01d13f-ncasoa.7be5b637.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/01d13f-ncasoa-sm.7be5b637.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/06c40b-pixiyakro.jpg": {
+  "hash": "6114b987",
+  "src": "news/06c40b-pixiyakro.6114b987.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/06c40b-pixiyakro-sm.6114b987.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/07414d-soayouzou.jpg": {
+  "hash": "dd7ee61f",
+  "src": "news/07414d-soayouzou.dd7ee61f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/07414d-soayouzou-sm.dd7ee61f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/077ed5-teampic.jpg": {
+  "hash": "9fee8a5c",
+  "src": "news/077ed5-teampic.9fee8a5c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/077ed5-teampic-sm.9fee8a5c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/09c536-csanca.jpg": {
+  "hash": "d4690712",
+  "src": "news/09c536-csanca.d4690712.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/09c536-csanca-sm.d4690712.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0c2f9a-soanca.jpg": {
+  "hash": "501f8dc4",
+  "src": "news/0c2f9a-soanca.501f8dc4.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0c2f9a-soanca-sm.501f8dc4.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/0cd0fd-lavodrama.jpg": {
+  "hash": "968239ce",
+  "src": "news/0cd0fd-lavodrama.968239ce.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/0cd0fd-lavodrama-sm.968239ce.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1574fb-champabc.jpg": {
+  "hash": "5969cb1f",
+  "src": "news/1574fb-champabc.5969cb1f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1574fb-champabc-sm.5969cb1f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/14233d-jeuneyakro.jpg": {
+  "hash": "98543a79",
+  "src": "news/14233d-jeuneyakro.98543a79.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/14233d-jeuneyakro-sm.98543a79.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/187758-zanzan.jpg": {
+  "hash": "7bd65c56",
+  "src": "news/187758-zanzan.7bd65c56.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/187758-zanzan-sm.7bd65c56.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1a39af-amihere.jpg": {
+  "hash": "83c47f7b",
+  "src": "news/1a39af-amihere.83c47f7b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1a39af-amihere-sm.83c47f7b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1bfe1a-victoireimmobilier.jpg": {
+  "hash": "0bd8c623",
+  "src": "news/1bfe1a-victoireimmobilier.0bd8c623.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1bfe1a-victoireimmobilier-sm.0bd8c623.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1cbb49-dekkiche.jpg": {
+  "hash": "a6062c3e",
+  "src": "news/1cbb49-dekkiche.a6062c3e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1cbb49-dekkiche-sm.a6062c3e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/239543-quatrefenetrepreselec.jpg": {
+  "hash": "3ae2899b",
+  "src": "news/239543-quatrefenetrepreselec.3ae2899b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/239543-quatrefenetrepreselec-sm.3ae2899b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/1ebf7d-siefibb.jpg": {
+  "hash": "c8d65175",
+  "src": "news/1ebf7d-siefibb.c8d65175.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/1ebf7d-siefibb-sm.c8d65175.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/2893a2-cfibb.jpg": {
+  "hash": "706b44e0",
+  "src": "news/2893a2-cfibb.706b44e0.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/2893a2-cfibb-sm.706b44e0.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/2f06ee-266101934_5235145703167262_7640521419423117500_n.jpg": {
+  "hash": "38c2ad98",
+  "src": "news/2f06ee-266101934_5235145703167262_7640521419423117500_n.38c2ad98.webp",
+  "w": 720,
+  "h": 480,
+  "thumb": "news/2f06ee-266101934_5235145703167262_7640521419423117500_n-sm.38c2ad98.webp",
+  "tw": 640,
+  "th": 427
+ },
+ "news/318721-sakobafibb.jpg": {
+  "hash": "fcf2ae4e",
+  "src": "news/318721-sakobafibb.fcf2ae4e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/318721-sakobafibb-sm.fcf2ae4e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/31a51a-costelloairport.jpg": {
+  "hash": "fdf38cf7",
+  "src": "news/31a51a-costelloairport.fdf38cf7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/31a51a-costelloairport-sm.fdf38cf7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/3250d0-abisoa.jpg": {
+  "hash": "5272c257",
+  "src": "news/3250d0-abisoa.5272c257.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/3250d0-abisoa-sm.5272c257.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/339f37-prokic_0.jpg": {
+  "hash": "fe08db8a",
+  "src": "news/339f37-prokic_0.fe08db8a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/339f37-prokic_0-sm.fe08db8a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/32cb61-fibbmins.jpg": {
+  "hash": "e4779312",
+  "src": "news/32cb61-fibbmins.e4779312.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/32cb61-fibbmins-sm.e4779312.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/34163c-prokic.jpg": {
+  "hash": "fe08db8a",
+  "src": "news/34163c-prokic.fe08db8a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/34163c-prokic-sm.fe08db8a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/33c9aa-aebaci.jpg": {
+  "hash": "290dc429",
+  "src": "news/33c9aa-aebaci.290dc429.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/33c9aa-aebaci-sm.290dc429.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/36d1eb-rehabbond.jpg": {
+  "hash": "b1203811",
+  "src": "news/36d1eb-rehabbond.b1203811.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/36d1eb-rehabbond-sm.b1203811.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/37ebd1-fibamascotte.jpg": {
+  "hash": "081f4f6d",
+  "src": "news/37ebd1-fibamascotte.081f4f6d.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/37ebd1-fibamascotte-sm.081f4f6d.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/3a05d5-abcsewe.jpg": {
+  "hash": "5bbcbec7",
+  "src": "news/3a05d5-abcsewe.5bbcbec7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/3a05d5-abcsewe-sm.5bbcbec7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/4242df-arbitrage.jpg": {
+  "hash": "562c0fac",
+  "src": "news/4242df-arbitrage.562c0fac.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4242df-arbitrage-sm.562c0fac.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/430162-ligueinter.jpg": {
+  "hash": "e89de794",
+  "src": "news/430162-ligueinter.e89de794.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/430162-ligueinter-sm.e89de794.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/459095-comment.jpg": {
+  "hash": "9508a93b",
+  "src": "news/459095-comment.9508a93b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/459095-comment-sm.9508a93b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/45923f-grobert.jpg": {
+  "hash": "7ee626fa",
+  "src": "news/45923f-grobert.7ee626fa.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/45923f-grobert-sm.7ee626fa.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/45ed0c-bpamba.jpg": {
+  "hash": "6b09a45e",
+  "src": "news/45ed0c-bpamba.6b09a45e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/45ed0c-bpamba-sm.6b09a45e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/45a42f-soabc.jpg": {
+  "hash": "a7183700",
+  "src": "news/45a42f-soabc.a7183700.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/45a42f-soabc-sm.a7183700.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/469736-confpres.jpg": {
+  "hash": "10cde057",
+  "src": "news/469736-confpres.10cde057.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/469736-confpres-sm.10cde057.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/46c298-arriveeleph.jpg": {
+  "hash": "9aa1a431",
+  "src": "news/46c298-arriveeleph.9aa1a431.webp",
+  "w": 750,
+  "h": 598,
+  "thumb": "news/46c298-arriveeleph-sm.9aa1a431.webp",
+  "tw": 640,
+  "th": 510
+ },
+ "news/4c7ca7-natxocometunisia.jpg": {
+  "hash": "9d0367f9",
+  "src": "news/4c7ca7-natxocometunisia.9d0367f9.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4c7ca7-natxocometunisia-sm.9d0367f9.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/4eb205-dossosem.jpg": {
+  "hash": "eb080d7d",
+  "src": "news/4eb205-dossosem.eb080d7d.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/4eb205-dossosem-sm.eb080d7d.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/56f376-270206865_5302122019802963_4623568560613225100_n.jpg": {
+  "hash": "7c951d91",
+  "src": "news/56f376-270206865_5302122019802963_4623568560613225100_n.7c951d91.webp",
+  "w": 960,
+  "h": 640,
+  "thumb": "news/56f376-270206865_5302122019802963_4623568560613225100_n-sm.7c951d91.webp",
+  "tw": 640,
+  "th": 427
+ },
+ "news/54f617-civgui.jpg": {
+  "hash": "7cea181f",
+  "src": "news/54f617-civgui.7cea181f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/54f617-civgui-sm.7cea181f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/593ef2-civrca.jpg": {
+  "hash": "e5dc030c",
+  "src": "news/593ef2-civrca.e5dc030c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/593ef2-civrca-sm.e5dc030c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/59cf81-ndathoms.jpg": {
+  "hash": "9377507a",
+  "src": "news/59cf81-ndathoms.9377507a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/59cf81-ndathoms-sm.9377507a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/584077-269607838_5261834763831689_2515789784686419650_n.jpg": {
+  "hash": "237c87bf",
+  "src": "news/584077-269607838_5261834763831689_2515789784686419650_n.237c87bf.webp",
+  "w": 1600,
+  "h": 1066,
+  "thumb": "news/584077-269607838_5261834763831689_2515789784686419650_n-sm.237c87bf.webp",
+  "tw": 640,
+  "th": 426
+ },
+ "news/5c29bb-fenetre.jpg": {
+  "hash": "985b26f6",
+  "src": "news/5c29bb-fenetre.985b26f6.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/5c29bb-fenetre-sm.985b26f6.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/5bfe9f-haut.jpg": {
+  "hash": "59187b19",
+  "src": "news/5bfe9f-haut.59187b19.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/5bfe9f-haut-sm.59187b19.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/618b79-tidianedominique.jpg": {
+  "hash": "4bc7400f",
+  "src": "news/618b79-tidianedominique.4bc7400f.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/618b79-tidianedominique-sm.4bc7400f.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/626d0f-teamnabagne.jpg": {
+  "hash": "204e459c",
+  "src": "news/626d0f-teamnabagne.204e459c.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/626d0f-teamnabagne-sm.204e459c.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/66340a-finalesphotos.jpg": {
+  "hash": "78dcf03b",
+  "src": "news/66340a-finalesphotos.78dcf03b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/66340a-finalesphotos-sm.78dcf03b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/671c4d-fibbfinsaison.jpg": {
+  "hash": "dfa6594a",
+  "src": "news/671c4d-fibbfinsaison.dfa6594a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/671c4d-fibbfinsaison-sm.dfa6594a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/68e74b-mofibb.jpg": {
+  "hash": "234e98c8",
+  "src": "news/68e74b-mofibb.234e98c8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/68e74b-mofibb-sm.234e98c8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6e5ac9-abcsat.jpg": {
+  "hash": "4f3d30ee",
+  "src": "news/6e5ac9-abcsat.4f3d30ee.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6e5ac9-abcsat-sm.4f3d30ee.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6e90b0-namanbamba.jpg": {
+  "hash": "b6c202c3",
+  "src": "news/6e90b0-namanbamba.b6c202c3.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/6e90b0-namanbamba-sm.b6c202c3.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/7399ff-teamrci.jpg": {
+  "hash": "e3cf9c06",
+  "src": "news/7399ff-teamrci.e3cf9c06.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7399ff-teamrci-sm.e3cf9c06.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/712595-yakrofibb.png": {
+  "hash": "18ec17ba",
+  "src": "news/712595-yakrofibb.18ec17ba.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/712595-yakrofibb-sm.18ec17ba.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/6cf655-svss.jpg": {
+  "hash": "ec3260d5",
+  "src": "news/6cf655-svss.ec3260d5.webp",
+  "w": 1600,
+  "h": 1066,
+  "thumb": "news/6cf655-svss-sm.ec3260d5.webp",
+  "tw": 640,
+  "th": 426
+ },
+ "news/7a3641-teamivoire.jpg": {
+  "hash": "0e0e78a7",
+  "src": "news/7a3641-teamivoire.0e0e78a7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/7a3641-teamivoire-sm.0e0e78a7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/76907b-mobiochamp.jpg": {
+  "hash": "595ada32",
+  "src": "news/76907b-mobiochamp.595ada32.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/76907b-mobiochamp-sm.595ada32.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/811572-nisreprob.jpg": {
+  "hash": "3113153e",
+  "src": "news/811572-nisreprob.3113153e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/811572-nisreprob-sm.3113153e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8158d6-moulare.jpg": {
+  "hash": "2ae08135",
+  "src": "news/8158d6-moulare.2ae08135.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8158d6-moulare-sm.2ae08135.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/82594b-267715907_5252711848077314_1676164912079176611_n_0.jpg": {
+  "hash": "11a569b2",
+  "src": "news/82594b-267715907_5252711848077314_1676164912079176611_n_0.11a569b2.webp",
+  "w": 960,
+  "h": 640,
+  "thumb": "news/82594b-267715907_5252711848077314_1676164912079176611_n_0-sm.11a569b2.webp",
+  "tw": 640,
+  "th": 427
+ },
+ "news/891462-copamc.jpg": {
+  "hash": "1f577585",
+  "src": "news/891462-copamc.1f577585.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/891462-copamc-sm.1f577585.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/89d734-affichtunciv.jpg": {
+  "hash": "385ba374",
+  "src": "news/89d734-affichtunciv.385ba374.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/89d734-affichtunciv-sm.385ba374.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/8bd47c-csatsoa.jpg": {
+  "hash": "0179c9cc",
+  "src": "news/8bd47c-csatsoa.0179c9cc.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/8bd47c-csatsoa-sm.0179c9cc.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/935452-guindofanta.jpg": {
+  "hash": "97d348f9",
+  "src": "news/935452-guindofanta.97d348f9.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/935452-guindofanta-sm.97d348f9.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/93996b-mcc.jpg": {
+  "hash": "8b4b65f8",
+  "src": "news/93996b-mcc.8b4b65f8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/93996b-mcc-sm.8b4b65f8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9405ad-affichemofibb.jpg": {
+  "hash": "c0087bc1",
+  "src": "news/9405ad-affichemofibb.c0087bc1.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9405ad-affichemofibb-sm.c0087bc1.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9d1317-sololibya.jpg": {
+  "hash": "ec68c055",
+  "src": "news/9d1317-sololibya.ec68c055.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9d1317-sololibya-sm.ec68c055.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9f888c-baskonia.jpg": {
+  "hash": "eb50022a",
+  "src": "news/9f888c-baskonia.eb50022a.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/9f888c-baskonia-sm.eb50022a.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/9449c2-269719677_5270790312936134_2090154234950843015_n.jpg": {
+  "hash": "a4b59c8b",
+  "src": "news/9449c2-269719677_5270790312936134_2090154234950843015_n.a4b59c8b.webp",
+  "w": 720,
+  "h": 1431,
+  "thumb": "news/9449c2-269719677_5270790312936134_2090154234950843015_n-sm.a4b59c8b.webp",
+  "tw": 640,
+  "th": 1272
+ },
+ "news/a08b50-civang.jpg": {
+  "hash": "0481ed47",
+  "src": "news/a08b50-civang.0481ed47.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/a08b50-civang-sm.0481ed47.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/aa6f28-sewebbc.jpg": {
+  "hash": "981265d8",
+  "src": "news/aa6f28-sewebbc.981265d8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/aa6f28-sewebbc-sm.981265d8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/af50a6-bill.jpg": {
+  "hash": "b72e640e",
+  "src": "news/af50a6-bill.b72e640e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/af50a6-bill-sm.b72e640e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/a60f41-268512903_5248616815153484_57002823190077989_n.jpg": {
+  "hash": "15d26072",
+  "src": "news/a60f41-268512903_5248616815153484_57002823190077989_n.15d26072.webp",
+  "w": 1600,
+  "h": 1066,
+  "thumb": "news/a60f41-268512903_5248616815153484_57002823190077989_n-sm.15d26072.webp",
+  "tw": 640,
+  "th": 426
+ },
+ "news/b103a4-arnaudkouao.jpg": {
+  "hash": "a96cc923",
+  "src": "news/b103a4-arnaudkouao.a96cc923.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b103a4-arnaudkouao-sm.a96cc923.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b18078-innovants.jpg": {
+  "hash": "5c4857e4",
+  "src": "news/b18078-innovants.5c4857e4.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/b18078-innovants-sm.5c4857e4.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/b4f7e0-263595378_5210986368916529_8322665294469869675_n.jpg": {
+  "hash": "e25e5b62",
+  "src": "news/b4f7e0-263595378_5210986368916529_8322665294469869675_n.e25e5b62.webp",
+  "w": 720,
+  "h": 317,
+  "thumb": "news/b4f7e0-263595378_5210986368916529_8322665294469869675_n-sm.e25e5b62.webp",
+  "tw": 640,
+  "th": 282
+ },
+ "news/ba25c8-tainingrci.jpg": {
+  "hash": "28becd02",
+  "src": "news/ba25c8-tainingrci.28becd02.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ba25c8-tainingrci-sm.28becd02.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ba6fbf-yakro.jpg": {
+  "hash": "e2848d3b",
+  "src": "news/ba6fbf-yakro.e2848d3b.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ba6fbf-yakro-sm.e2848d3b.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/bcec72-sosabobomobamna.jpg": {
+  "hash": "a2308cad",
+  "src": "news/bcec72-sosabobomobamna.a2308cad.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/bcec72-sosabobomobamna-sm.a2308cad.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/c7962b-lathjca.jpg": {
+  "hash": "528f47f5",
+  "src": "news/c7962b-lathjca.528f47f5.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/c7962b-lathjca-sm.528f47f5.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/cbf462-visitefgbb.jpg": {
+  "hash": "9f0736f7",
+  "src": "news/cbf462-visitefgbb.9f0736f7.webp",
+  "w": 642,
+  "h": 486,
+  "thumb": "news/cbf462-visitefgbb-sm.9f0736f7.webp",
+  "tw": 640,
+  "th": 484
+ },
+ "news/cd60b2-herrules.jpg": {
+  "hash": "bc1a225d",
+  "src": "news/cd60b2-herrules.bc1a225d.webp",
+  "w": 650,
+  "h": 415,
+  "thumb": "news/cd60b2-herrules-sm.bc1a225d.webp",
+  "tw": 640,
+  "th": 409
+ },
+ "news/cfd6bf-slobopart.jpg": {
+  "hash": "b1b50fb1",
+  "src": "news/cfd6bf-slobopart.b1b50fb1.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/cfd6bf-slobopart-sm.b1b50fb1.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ce55c0-mobambala.jpg": {
+  "hash": "0c0ae34e",
+  "src": "news/ce55c0-mobambala.0c0ae34e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ce55c0-mobambala-sm.0c0ae34e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/d2df78-costmat.jpg": {
+  "hash": "d0dbb195",
+  "src": "news/d2df78-costmat.d0dbb195.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/d2df78-costmat-sm.d0dbb195.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/dcfe89-267174223_5248634211818411_8254894376289351934_n.jpg": {
+  "hash": "13971273",
+  "src": "news/dcfe89-267174223_5248634211818411_8254894376289351934_n.13971273.webp",
+  "w": 1040,
+  "h": 520,
+  "thumb": "news/dcfe89-267174223_5248634211818411_8254894376289351934_n-sm.13971273.webp",
+  "tw": 640,
+  "th": 320
+ },
+ "news/d9185b-agordinaire.jpg": {
+  "hash": "fa0af1f8",
+  "src": "news/d9185b-agordinaire.fa0af1f8.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/d9185b-agordinaire-sm.fa0af1f8.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/da8aa9-senefbask.jpg": {
+  "hash": "02bc5c96",
+  "src": "news/da8aa9-senefbask.02bc5c96.webp",
+  "w": 486,
+  "h": 1080,
+  "thumb": "news/da8aa9-senefbask-sm.02bc5c96.webp",
+  "tw": 486,
+  "th": 1080
+ },
+ "news/e4a243-consul.jpg": {
+  "hash": "c313359c",
+  "src": "news/e4a243-consul.c313359c.webp",
+  "w": 796,
+  "h": 447,
+  "thumb": "news/e4a243-consul-sm.c313359c.webp",
+  "tw": 640,
+  "th": 359
+ },
+ "news/df3d27-kabasolo.jpg": {
+  "hash": "38267fd3",
+  "src": "news/df3d27-kabasolo.38267fd3.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/df3d27-kabasolo-sm.38267fd3.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/e51a8a-zanza.jpg": {
+  "hash": "07be37c7",
+  "src": "news/e51a8a-zanza.07be37c7.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/e51a8a-zanza-sm.07be37c7.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/ea55e3-leadabc.jpg": {
+  "hash": "10bbfdd1",
+  "src": "news/ea55e3-leadabc.10bbfdd1.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/ea55e3-leadabc-sm.10bbfdd1.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f00ece-soaquart.jpg": {
+  "hash": "442beac9",
+  "src": "news/f00ece-soaquart.442beac9.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f00ece-soaquart-sm.442beac9.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f03fd2-monasmike.jpg": {
+  "hash": "4c11a605",
+  "src": "news/f03fd2-monasmike.4c11a605.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f03fd2-monasmike-sm.4c11a605.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f28347-danhomc.jpg": {
+  "hash": "ff9fdd80",
+  "src": "news/f28347-danhomc.ff9fdd80.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f28347-danhomc-sm.ff9fdd80.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f210da-gilbertyao.jpg": {
+  "hash": "079af4cc",
+  "src": "news/f210da-gilbertyao.079af4cc.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f210da-gilbertyao-sm.079af4cc.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f46b48-abcnca.jpg": {
+  "hash": "2a937200",
+  "src": "news/f46b48-abcnca.2a937200.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f46b48-abcnca-sm.2a937200.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/f61f52-jeffnante.jpg": {
+  "hash": "2c0a9604",
+  "src": "news/f61f52-jeffnante.2c0a9604.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f61f52-jeffnante-sm.2c0a9604.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "pages/b48b33-share_save_256_24.png": {
+  "hash": "b5fcd938",
+  "src": "pages/b48b33-share_save_256_24.b5fcd938.webp",
+  "w": 256,
+  "h": 24
+ },
+ "news/f6275a-natxotir.jpg": {
+  "hash": "3dc5721e",
+  "src": "news/f6275a-natxotir.3dc5721e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/f6275a-natxotir-sm.3dc5721e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "news/fc5965-stagiaires.jpg": {
+  "hash": "160de78e",
+  "src": "news/fc5965-stagiaires.160de78e.webp",
+  "w": 1000,
+  "h": 600,
+  "thumb": "news/fc5965-stagiaires-sm.160de78e.webp",
+  "tw": 640,
+  "th": 384
+ },
+ "photos/1ere-assemblee-generale-ordinaire/0f0e7c-85164415_3234560559892463_7378285663092736000_n.jpg": {
+  "hash": "df082f5c",
+  "src": "photos/1ere-assemblee-generale-ordinaire/0f0e7c-85164415_3234560559892463_7378285663092736000_n.df082f5c.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/0f0e7c-85164415_3234560559892463_7378285663092736000_n-sm.df082f5c.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/6728db-86195836_3234562766558909_7317909602710847488_n.jpg": {
+  "hash": "64a9a9eb",
+  "src": "photos/1ere-assemblee-generale-ordinaire/6728db-86195836_3234562766558909_7317909602710847488_n.64a9a9eb.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/6728db-86195836_3234562766558909_7317909602710847488_n-sm.64a9a9eb.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/2a4365-85104504_3234562566558929_4329435941853724672_n.jpg": {
+  "hash": "fa9d3883",
+  "src": "photos/1ere-assemblee-generale-ordinaire/2a4365-85104504_3234562566558929_4329435941853724672_n.fa9d3883.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/2a4365-85104504_3234562566558929_4329435941853724672_n-sm.fa9d3883.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/75c338-86270399_3234565376558648_3323566154592550912_n.jpg": {
+  "hash": "ea4e5d3f",
+  "src": "photos/1ere-assemblee-generale-ordinaire/75c338-86270399_3234565376558648_3323566154592550912_n.ea4e5d3f.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/75c338-86270399_3234565376558648_3323566154592550912_n-sm.ea4e5d3f.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/acde02-84847996_3234566026558583_1324932664184012800_n.jpg": {
+  "hash": "414ae577",
+  "src": "photos/1ere-assemblee-generale-ordinaire/acde02-84847996_3234566026558583_1324932664184012800_n.414ae577.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/acde02-84847996_3234566026558583_1324932664184012800_n-sm.414ae577.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/866927-85257326_3234565816558604_5351624242607685632_n.jpg": {
+  "hash": "6c9a2bb0",
+  "src": "photos/1ere-assemblee-generale-ordinaire/866927-85257326_3234565816558604_5351624242607685632_n.6c9a2bb0.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/866927-85257326_3234565816558604_5351624242607685632_n-sm.6c9a2bb0.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/b1b281-84608530_3234561426559043_3083711128967053312_n.jpg": {
+  "hash": "927ea29a",
+  "src": "photos/1ere-assemblee-generale-ordinaire/b1b281-84608530_3234561426559043_3083711128967053312_n.927ea29a.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/b1b281-84608530_3234561426559043_3083711128967053312_n-sm.927ea29a.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/f6e38d-83069260_3234560439892475_7189581155341959168_n.jpg": {
+  "hash": "1e4b3f14",
+  "src": "photos/1ere-assemblee-generale-ordinaire/f6e38d-83069260_3234560439892475_7189581155341959168_n.1e4b3f14.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/f6e38d-83069260_3234560439892475_7189581155341959168_n-sm.1e4b3f14.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/1ere-assemblee-generale-ordinaire/bbebe6-84333688_3234567229891796_5281367695860695040_n.jpg": {
+  "hash": "c89ab8ef",
+  "src": "photos/1ere-assemblee-generale-ordinaire/bbebe6-84333688_3234567229891796_5281367695860695040_n.c89ab8ef.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/1ere-assemblee-generale-ordinaire/bbebe6-84333688_3234567229891796_5281367695860695040_n-sm.c89ab8ef.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/13ec1a-86176783_3238712952810557_9095729246654955520_n.jpg": {
+  "hash": "e2b9406f",
+  "src": "photos/assemblee-generale-elective-2020/13ec1a-86176783_3238712952810557_9095729246654955520_n.e2b9406f.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/13ec1a-86176783_3238712952810557_9095729246654955520_n-sm.e2b9406f.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/1a0e20-82828791_3238712039477315_3611595290051608576_n.jpg": {
+  "hash": "82da2bb5",
+  "src": "photos/assemblee-generale-elective-2020/1a0e20-82828791_3238712039477315_3611595290051608576_n.82da2bb5.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/1a0e20-82828791_3238712039477315_3611595290051608576_n-sm.82da2bb5.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/1a7868-85195476_3238711882810664_3724606131696304128_n.jpg": {
+  "hash": "98370977",
+  "src": "photos/assemblee-generale-elective-2020/1a7868-85195476_3238711882810664_3724606131696304128_n.98370977.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/1a7868-85195476_3238711882810664_3724606131696304128_n-sm.98370977.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/2bca77-86185618_3238714699477049_6854890503041712128_n.jpg": {
+  "hash": "42ea67a2",
+  "src": "photos/assemblee-generale-elective-2020/2bca77-86185618_3238714699477049_6854890503041712128_n.42ea67a2.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/2bca77-86185618_3238714699477049_6854890503041712128_n-sm.42ea67a2.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/6e9b2a-86183565_3238711786144007_181115609776390144_n.jpg": {
+  "hash": "8066d4bf",
+  "src": "photos/assemblee-generale-elective-2020/6e9b2a-86183565_3238711786144007_181115609776390144_n.8066d4bf.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/6e9b2a-86183565_3238711786144007_181115609776390144_n-sm.8066d4bf.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/989e74-86170195_3238711602810692_6420633936065462272_n.jpg": {
+  "hash": "e171bf10",
+  "src": "photos/assemblee-generale-elective-2020/989e74-86170195_3238711602810692_6420633936065462272_n.e171bf10.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/989e74-86170195_3238711602810692_6420633936065462272_n-sm.e171bf10.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/a9069c-83912394_3238720852809767_718350369930870784_n.jpg": {
+  "hash": "9b0849e3",
+  "src": "photos/assemblee-generale-elective-2020/a9069c-83912394_3238720852809767_718350369930870784_n.9b0849e3.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/a9069c-83912394_3238720852809767_718350369930870784_n-sm.9b0849e3.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/assemblee-generale-elective-2020/d26ce6-84461044_3238712206143965_989849752520622080_n.jpg": {
+  "hash": "26cc5acf",
+  "src": "photos/assemblee-generale-elective-2020/d26ce6-84461044_3238712206143965_989849752520622080_n.26cc5acf.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/assemblee-generale-elective-2020/d26ce6-84461044_3238712206143965_989849752520622080_n-sm.26cc5acf.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/13ea11-84257209_3241230509225468_7508383684232216576_n.jpg": {
+  "hash": "c94d255d",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/13ea11-84257209_3241230509225468_7508383684232216576_n.c94d255d.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/13ea11-84257209_3241230509225468_7508383684232216576_n-sm.c94d255d.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/21172f-86213541_3241228169225702_5436103921447731200_n.jpg": {
+  "hash": "595539be",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/21172f-86213541_3241228169225702_5436103921447731200_n.595539be.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/21172f-86213541_3241228169225702_5436103921447731200_n-sm.595539be.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/5f8bf0-84083444_3241229002558952_3366066479484108800_n.jpg": {
+  "hash": "57441d71",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/5f8bf0-84083444_3241229002558952_3366066479484108800_n.57441d71.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/5f8bf0-84083444_3241229002558952_3366066479484108800_n-sm.57441d71.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/65eb55-86179581_3241231109225408_6906069792902348800_n.jpg": {
+  "hash": "5b304c9c",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/65eb55-86179581_3241231109225408_6906069792902348800_n.5b304c9c.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/65eb55-86179581_3241231109225408_6906069792902348800_n-sm.5b304c9c.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/96a830-86468806_3241230885892097_1529171093686845440_n.jpg": {
+  "hash": "bdc45a42",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/96a830-86468806_3241230885892097_1529171093686845440_n.bdc45a42.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/96a830-86468806_3241230885892097_1529171093686845440_n-sm.bdc45a42.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/1851d6-87975134_3286076691407516_2316291522183561216_n.jpg": {
+  "hash": "9e0258dd",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/1851d6-87975134_3286076691407516_2316291522183561216_n.9e0258dd.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/1851d6-87975134_3286076691407516_2316291522183561216_n-sm.9e0258dd.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/boris-diaw-visite-fiba-afrique-et-le-min/b61738-86175861_3241228632558989_9159608166399344640_n.jpg": {
+  "hash": "86983906",
+  "src": "photos/boris-diaw-visite-fiba-afrique-et-le-min/b61738-86175861_3241228632558989_9159608166399344640_n.86983906.webp",
+  "w": 1600,
+  "h": 1067,
+  "thumb": "photos/boris-diaw-visite-fiba-afrique-et-le-min/b61738-86175861_3241228632558989_9159608166399344640_n-sm.86983906.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/3d100d-87936845_3286076894740829_6581140123797159936_n.jpg": {
+  "hash": "060e5714",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/3d100d-87936845_3286076894740829_6581140123797159936_n.060e5714.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/3d100d-87936845_3286076894740829_6581140123797159936_n-sm.060e5714.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/50a9b7-87881230_3286076961407489_2229036104764358656_n.jpg": {
+  "hash": "05ec9e3d",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/50a9b7-87881230_3286076961407489_2229036104764358656_n.05ec9e3d.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/50a9b7-87881230_3286076961407489_2229036104764358656_n-sm.05ec9e3d.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/797c89-87880586_3286075591407626_3082429566560501760_n.jpg": {
+  "hash": "2edf2498",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/797c89-87880586_3286075591407626_3082429566560501760_n.2edf2498.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/797c89-87880586_3286075591407626_3082429566560501760_n-sm.2edf2498.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/aae216-87864317_3286083274740191_6808394866427428864_n.jpg": {
+  "hash": "86aa6e29",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/aae216-87864317_3286083274740191_6808394866427428864_n.86aa6e29.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/aae216-87864317_3286083274740191_6808394866427428864_n-sm.86aa6e29.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/b50689-87984309_3286083011406884_155140184441094144_n.jpg": {
+  "hash": "ca88b4ac",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/b50689-87984309_3286083011406884_155140184441094144_n.ca88b4ac.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/b50689-87984309_3286083011406884_155140184441094144_n-sm.ca88b4ac.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "players/2ed9cc-mohamed-ouattara.jpg": {
+  "hash": "d878c0e2",
+  "src": "players/2ed9cc-mohamed-ouattara.d878c0e2.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/2ed9cc-mohamed-ouattara-sm.d878c0e2.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/2519c8-alia-phillipe-degni-photo.png": {
+  "hash": "008a2bda",
+  "src": "players/2519c8-alia-phillipe-degni-photo.008a2bda.webp",
+  "w": 411,
+  "h": 517,
+  "thumb": "players/2519c8-alia-phillipe-degni-photo-sm.008a2bda.webp",
+  "tw": 320,
+  "th": 403
+ },
+ "players/3f90d8-hanna-mabelle-amani.jpg": {
+  "hash": "7b379d3c",
+  "src": "players/3f90d8-hanna-mabelle-amani.7b379d3c.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/3f90d8-hanna-mabelle-amani-sm.7b379d3c.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "photos/tournoi-des-elites-2020-finale-n1-dame-c/c7d273-88059468_3286083001406885_855178394369785856_n.jpg": {
+  "hash": "acf19021",
+  "src": "photos/tournoi-des-elites-2020-finale-n1-dame-c/c7d273-88059468_3286083001406885_855178394369785856_n.acf19021.webp",
+  "w": 1280,
+  "h": 853,
+  "thumb": "photos/tournoi-des-elites-2020-finale-n1-dame-c/c7d273-88059468_3286083001406885_855178394369785856_n-sm.acf19021.webp",
+  "tw": 520,
+  "th": 347
+ },
+ "players/89ef07-safiatou-kolga.jpg": {
+  "hash": "cb92a8bd",
+  "src": "players/89ef07-safiatou-kolga.cb92a8bd.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/89ef07-safiatou-kolga-sm.cb92a8bd.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/cb35d9-aminata-guindo.jpg": {
+  "hash": "bf16837b",
+  "src": "players/cb35d9-aminata-guindo.bf16837b.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/cb35d9-aminata-guindo-sm.bf16837b.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/8ca284-alia-phillipe-degni-photo.png": {
+  "hash": "9192364b",
+  "src": "players/8ca284-alia-phillipe-degni-photo.9192364b.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/8ca284-alia-phillipe-degni-photo-sm.9192364b.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/da3544-sire-dieng.jpg": {
+  "hash": "8cc154e2",
+  "src": "players/da3544-sire-dieng.8cc154e2.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/da3544-sire-dieng-sm.8cc154e2.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/e5c703-elame_essome_photo_robc.jpg": {
+  "hash": "b7531e8e",
+  "src": "players/e5c703-elame_essome_photo_robc.b7531e8e.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/e5c703-elame_essome_photo_robc-sm.b7531e8e.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "players/8708b6-elame_essome_photo_robc.jpg": {
+  "hash": "591b80ed",
+  "src": "players/8708b6-elame_essome_photo_robc.591b80ed.webp",
+  "w": 720,
+  "h": 976,
+  "thumb": "players/8708b6-elame_essome_photo_robc-sm.591b80ed.webp",
+  "tw": 320,
+  "th": 434
+ },
+ "players/ed78f4-irene-bognini.jpg": {
+  "hash": "0b9bb734",
+  "src": "players/ed78f4-irene-bognini.0b9bb734.webp",
+  "w": 400,
+  "h": 268,
+  "thumb": "players/ed78f4-irene-bognini-sm.0b9bb734.webp",
+  "tw": 320,
+  "th": 214
+ },
+ "videos/03805b-mbuvkcffs34.jpg": {
+  "hash": "2335df4f",
+  "src": "videos/03805b-mbuvkcffs34.2335df4f.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/03805b-mbuvkcffs34-sm.2335df4f.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/0726b2-lzqkyew7zka.jpg": {
+  "hash": "db7a9108",
+  "src": "videos/0726b2-lzqkyew7zka.db7a9108.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/0726b2-lzqkyew7zka-sm.db7a9108.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/03ce29-gbc9z0dxzos.jpg": {
+  "hash": "1d087294",
+  "src": "videos/03ce29-gbc9z0dxzos.1d087294.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/03ce29-gbc9z0dxzos-sm.1d087294.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/18694e-no6uel7z4sy.jpg": {
+  "hash": "1da171e5",
+  "src": "videos/18694e-no6uel7z4sy.1da171e5.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/18694e-no6uel7z4sy-sm.1da171e5.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/195971-hdu5imziupo.jpg": {
+  "hash": "c8395f12",
+  "src": "videos/195971-hdu5imziupo.c8395f12.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/195971-hdu5imziupo-sm.c8395f12.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/257396-n6lcnasamhm.jpg": {
+  "hash": "f5b3c442",
+  "src": "videos/257396-n6lcnasamhm.f5b3c442.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/257396-n6lcnasamhm-sm.f5b3c442.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/31bd4a-wyqf-fgzuhw.jpg": {
+  "hash": "a08f97aa",
+  "src": "videos/31bd4a-wyqf-fgzuhw.a08f97aa.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/31bd4a-wyqf-fgzuhw-sm.a08f97aa.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/2e7600-s_-ohybyeck.jpg": {
+  "hash": "5129e368",
+  "src": "videos/2e7600-s_-ohybyeck.5129e368.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/2e7600-s_-ohybyeck-sm.5129e368.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/40131e-axzjdeb2ir0.jpg": {
+  "hash": "e1472678",
+  "src": "videos/40131e-axzjdeb2ir0.e1472678.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/40131e-axzjdeb2ir0-sm.e1472678.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/459028-e_x83be9lt4.jpg": {
+  "hash": "7bbb18c3",
+  "src": "videos/459028-e_x83be9lt4.7bbb18c3.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/459028-e_x83be9lt4-sm.7bbb18c3.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/5bac6f-opwh-nsth-c.jpg": {
+  "hash": "ccff928b",
+  "src": "videos/5bac6f-opwh-nsth-c.ccff928b.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/5bac6f-opwh-nsth-c-sm.ccff928b.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/5be2f2-9edfdlkcg_o.jpg": {
+  "hash": "046524c9",
+  "src": "videos/5be2f2-9edfdlkcg_o.046524c9.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/5be2f2-9edfdlkcg_o-sm.046524c9.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/6ed65b-xvef963hlye.jpg": {
+  "hash": "4a93fc04",
+  "src": "videos/6ed65b-xvef963hlye.4a93fc04.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/6ed65b-xvef963hlye-sm.4a93fc04.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/7710a8-stinwacn3k4.jpg": {
+  "hash": "c66c35f1",
+  "src": "videos/7710a8-stinwacn3k4.c66c35f1.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/7710a8-stinwacn3k4-sm.c66c35f1.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/7d10cf-0sx5rf-05su.jpg": {
+  "hash": "3946f9bc",
+  "src": "videos/7d10cf-0sx5rf-05su.3946f9bc.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/7d10cf-0sx5rf-05su-sm.3946f9bc.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/934d74-rl-jsnfwzli.jpg": {
+  "hash": "b0f2b4ef",
+  "src": "videos/934d74-rl-jsnfwzli.b0f2b4ef.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/934d74-rl-jsnfwzli-sm.b0f2b4ef.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/8c8ed8--e8gv1bzdmo.jpg": {
+  "hash": "4197a52a",
+  "src": "videos/8c8ed8--e8gv1bzdmo.4197a52a.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/8c8ed8--e8gv1bzdmo-sm.4197a52a.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/8d2a57-uggfcp71vpy.jpg": {
+  "hash": "17ae4638",
+  "src": "videos/8d2a57-uggfcp71vpy.17ae4638.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/8d2a57-uggfcp71vpy-sm.17ae4638.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/979afe-6l6zp_cpxf0.jpg": {
+  "hash": "841daa3b",
+  "src": "videos/979afe-6l6zp_cpxf0.841daa3b.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/979afe-6l6zp_cpxf0-sm.841daa3b.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/97b41a-ve42lmklfxk.jpg": {
+  "hash": "5530d34c",
+  "src": "videos/97b41a-ve42lmklfxk.5530d34c.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/97b41a-ve42lmklfxk-sm.5530d34c.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/9e7f5c-oh-m7rkg9ly.jpg": {
+  "hash": "08be9353",
+  "src": "videos/9e7f5c-oh-m7rkg9ly.08be9353.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/9e7f5c-oh-m7rkg9ly-sm.08be9353.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/b17a52-qxgyqekj9ee.jpg": {
+  "hash": "b8176406",
+  "src": "videos/b17a52-qxgyqekj9ee.b8176406.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/b17a52-qxgyqekj9ee-sm.b8176406.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/a1c237-bjjxnjspaie.jpg": {
+  "hash": "da6a800d",
+  "src": "videos/a1c237-bjjxnjspaie.da6a800d.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/a1c237-bjjxnjspaie-sm.da6a800d.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/b87871-mg0ugznfmoa.jpg": {
+  "hash": "07d22c3e",
+  "src": "videos/b87871-mg0ugznfmoa.07d22c3e.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/b87871-mg0ugznfmoa-sm.07d22c3e.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/bef93b-29pt0_p9kdq.jpg": {
+  "hash": "d94981bf",
+  "src": "videos/bef93b-29pt0_p9kdq.d94981bf.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/bef93b-29pt0_p9kdq-sm.d94981bf.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/c8cde6-wyxz0enoydc.jpg": {
+  "hash": "b4c091a7",
+  "src": "videos/c8cde6-wyxz0enoydc.b4c091a7.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/c8cde6-wyxz0enoydc-sm.b4c091a7.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/d04101-trjz81ybies.jpg": {
+  "hash": "3b42e291",
+  "src": "videos/d04101-trjz81ybies.3b42e291.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/d04101-trjz81ybies-sm.3b42e291.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/d73ea7-zxibwoaq1fm.jpg": {
+  "hash": "c795ad83",
+  "src": "videos/d73ea7-zxibwoaq1fm.c795ad83.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/d73ea7-zxibwoaq1fm-sm.c795ad83.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/e11325-j8a5dclxdiw.jpg": {
+  "hash": "472be99c",
+  "src": "videos/e11325-j8a5dclxdiw.472be99c.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/e11325-j8a5dclxdiw-sm.472be99c.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/e57069-kanyx_t3ubw.jpg": {
+  "hash": "52f6fce4",
+  "src": "videos/e57069-kanyx_t3ubw.52f6fce4.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/e57069-kanyx_t3ubw-sm.52f6fce4.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/e92959-nsv-k-o1tfo.jpg": {
+  "hash": "dbb58202",
+  "src": "videos/e92959-nsv-k-o1tfo.dbb58202.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/e92959-nsv-k-o1tfo-sm.dbb58202.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/e99cf1-isflhay4rkq.jpg": {
+  "hash": "59b2434e",
+  "src": "videos/e99cf1-isflhay4rkq.59b2434e.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/e99cf1-isflhay4rkq-sm.59b2434e.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/f4b5b5-dgilokuczzm.jpg": {
+  "hash": "1a67e000",
+  "src": "videos/f4b5b5-dgilokuczzm.1a67e000.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/f4b5b5-dgilokuczzm-sm.1a67e000.webp",
+  "tw": 480,
+  "th": 360
+ },
+ "videos/f53141-xdidzzmhl-q.jpg": {
+  "hash": "22dca2a8",
+  "src": "videos/f53141-xdidzzmhl-q.22dca2a8.webp",
+  "w": 480,
+  "h": 360,
+  "thumb": "videos/f53141-xdidzzmhl-q-sm.22dca2a8.webp",
+  "tw": 480,
+  "th": 360
+ }
+}
