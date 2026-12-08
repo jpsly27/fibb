@@ -141,6 +141,10 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   `MDP_ADMIN_DEMO` / `MDP_STATS_DEMO`, comptes désactivables par `COMPTES_DEMO=false`. Les tests ont leurs propres
   comptes (`src/test/resources/comptes-demo.properties`, prioritaire). Ne pas recopier les mots de passe ailleurs.
 - Dépôt : https://github.com/jpsly27/fibb (public), branche `main`.
+- Démo en ligne : https://fibb.vercel.app. Accueil sur téléphone (< 768 px) : section d'un écran, page qui défile
+  normalement, séquence du ballon lancée par le bouton « Tirer au panier » (`SEQUENCE` dans `HeroPanier`) ; sur
+  ordinateur, le défilement pilote toujours le ballon. Favicon et icônes (`src/app/favicon.ico`, `icon.png`,
+  `apple-icon.png`) : emblème FIBB (carte et ballon) découpé dans `data/media/brand/838ddc-logo-fibb-v.png`.
 - Mise en ligne gratuite de la démo : `docs/deploiement.md` (Neon, Render avec `render.yaml` et `backend/Dockerfile`
   construit depuis la racine pour embarquer `data/`, Vercel racine `frontend`). En ligne, les comptes du back-office
   viennent des variables `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`, `STATS_EMAIL`, `STATS_MOT_DE_PASSE` (déclarées dans

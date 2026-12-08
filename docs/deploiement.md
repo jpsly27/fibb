@@ -1,5 +1,8 @@
 # Mettre la démo en ligne gratuitement (pour la présenter à la FIBB)
 
+Adresse en service : site `https://fibb.vercel.app` (déployé le 8 décembre 2026). Les exemples ci-dessous parlent de
+`fibb-demo.vercel.app` : remplacez par cette adresse (notamment dans `APP_URL` sur Render et `SITE_URL` sur Vercel).
+
 Même montage que mon-resto : trois services gratuits, sans carte bancaire. Les comptes Neon, Render et Vercel de
 mon-resto conviennent (un nouveau projet ou service dans chacun).
 

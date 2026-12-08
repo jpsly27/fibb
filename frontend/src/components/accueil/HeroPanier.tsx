@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Component, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Play, RotateCcw } from "lucide-react";
 import type { CompetitionRef, EquipeRef, JoueurRef } from "@/lib/types";
 import { nombre, nomEquipe } from "@/lib/format";
 import { BadgeDemo } from "@/components/BandeauDemo";
@@ -23,36 +23,107 @@ export type EnTete = {
   marqueur?: { joueur: JoueurRef; equipe: EquipeRef; valeur: number; unite: string };
 };
 
-const requeteMouvement = "(prefers-reduced-motion: reduce)";
-
-/** Préférence système « réduire les animations » (fausse côté serveur, lue au montage). */
-function useMouvementReduit() {
+/** Requête média suivie en direct (fausse côté serveur, lue au montage). */
+function useMedia(requete: string) {
   return useSyncExternalStore(
     (rappel) => {
-      const m = window.matchMedia(requeteMouvement);
+      const m = window.matchMedia(requete);
       m.addEventListener("change", rappel);
       return () => m.removeEventListener("change", rappel);
     },
-    () => window.matchMedia(requeteMouvement).matches,
+    () => window.matchMedia(requete).matches,
     () => false,
   );
 }
 
+/** Préférence système « réduire les animations ». */
+const REQUETE_MOUVEMENT = "(prefers-reduced-motion: reduce)";
+/** Téléphone : même seuil que les classes `max-md:` / `md:` de la section (hauteur sans saut au chargement). */
+const REQUETE_MOBILE = "(max-width: 767px)";
+
 /** Image figée choisie quand le mouvement est réduit : le ballon juste avant le cercle. */
 const PROGRESSION_FIGEE = 0.8;
+
+/** Fenêtres d'apparition des trois messages (en progression 0 → 1). */
+const FENETRES: [number, number][] = [
+  [-1, 0.27],
+  [0.29, 0.66],
+  [0.69, 2],
+];
+
+/**
+ * Téléphone : séquence jouée au toucher du bouton, en secondes → progression. Dribble (jusqu'à 0,52, en haut d'un
+ * rebond), ballon tenu le temps de lire « Qui mène la danse ? », puis tir et panier.
+ */
+const SEQUENCE: [number, number][] = [
+  [0, 0],
+  [1.7, 0.52],
+  [5.2, 0.52],
+  [6.6, 0.86],
+  [7.3, 1],
+];
+
+function progressionAuTemps(t: number) {
+  for (let i = 1; i < SEQUENCE.length; i++) {
+    const [t0, p0] = SEQUENCE[i - 1];
+    const [t1, p1] = SEQUENCE[i];
+    if (t <= t1) return p0 + ((p1 - p0) * Math.max(0, t - t0)) / (t1 - t0);
+  }
+  return 1;
+}
 
 /**
  * Section d'accueil haute de plusieurs écrans : la scène 3D reste fixe pendant que l'on fait défiler la page, et la
  * progression du défilement pilote le ballon. Trois messages se succèdent par-dessus : la présentation, les équipes en
  * tête de la Ligue d'Or, puis la saison en chiffres.
+ * Sur téléphone, la section tient dans un écran et la page défile normalement : la séquence se joue au toucher du
+ * bouton « Tirer au panier ».
  */
 export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; chiffres?: Chiffres; enTete?: EnTete[] }) {
   const section = useRef<HTMLElement>(null);
   const progression = useRef(0);
   const messages = useRef<(HTMLDivElement | null)[]>([]);
   const indice = useRef<HTMLDivElement>(null);
+  const animation = useRef(0);
   const [visible, setVisible] = useState(true);
-  const reduit = useMouvementReduit();
+  const [lecture, setLecture] = useState<"attente" | "en-cours" | "finie">("attente");
+  const reduit = useMedia(REQUETE_MOUVEMENT);
+  const mobile = useMedia(REQUETE_MOBILE);
+
+  /** Affiche les messages et l'indice de défilement pour la progression p. */
+  const afficher = (p: number) => {
+    FENETRES.forEach(([debut, fin], i) => {
+      const m = messages.current[i];
+      if (!m) return;
+      const entree = Math.min(1, (p - debut) / 0.07);
+      const sortie = Math.min(1, (fin - p) / 0.07);
+      const o = Math.max(0, Math.min(entree, sortie));
+      m.style.opacity = String(o);
+      m.style.transform = `translateY(${(1 - o) * (p < (debut + fin) / 2 ? 24 : -24)}px)`;
+      m.style.visibility = o < 0.01 ? "hidden" : "visible";
+    });
+    if (indice.current) indice.current.style.opacity = String(Math.max(0, 1 - p * 12));
+  };
+
+  /** Téléphone : joue la séquence complète, quel que soit le défilement. */
+  const lancer = () => {
+    cancelAnimationFrame(animation.current);
+    setLecture("en-cours");
+    const debut = performance.now();
+    const image = (maintenant: number) => {
+      const p = progressionAuTemps((maintenant - debut) / 1000);
+      progression.current = p;
+      afficher(p);
+      if (p < 1) {
+        animation.current = requestAnimationFrame(image);
+      } else {
+        setLecture("finie");
+      }
+    };
+    animation.current = requestAnimationFrame(image);
+  };
+
+  useEffect(() => () => cancelAnimationFrame(animation.current), []);
 
   useEffect(() => {
     const el = section.current;
@@ -68,12 +139,15 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
       });
       return;
     }
-    // Fenêtres d'apparition des messages (en progression 0 → 1).
-    const fenetres: [number, number][] = [
-      [-1, 0.27],
-      [0.29, 0.66],
-      [0.69, 2],
-    ];
+    // La scène ne calcule rien quand elle est hors de l'écran.
+    const observateur = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
+    observateur.observe(el);
+    if (mobile) {
+      // Le défilement ne pilote rien : la séquence part du bouton (lancer), la page défile normalement.
+      afficher(progression.current);
+      return () => observateur.disconnect();
+    }
+    cancelAnimationFrame(animation.current);
     let image = 0;
     const calculer = () => {
       image = 0;
@@ -81,17 +155,7 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
       const course = rect.height - window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, course)));
       progression.current = p;
-      fenetres.forEach(([debut, fin], i) => {
-        const m = messages.current[i];
-        if (!m) return;
-        const entree = Math.min(1, (p - debut) / 0.07);
-        const sortie = Math.min(1, (fin - p) / 0.07);
-        const o = Math.max(0, Math.min(entree, sortie));
-        m.style.opacity = String(o);
-        m.style.transform = `translateY(${(1 - o) * (p < (debut + fin) / 2 ? 24 : -24)}px)`;
-        m.style.visibility = o < 0.01 ? "hidden" : "visible";
-      });
-      if (indice.current) indice.current.style.opacity = String(Math.max(0, 1 - p * 12));
+      afficher(p);
     };
     const surDefilement = () => {
       if (!image) image = requestAnimationFrame(calculer);
@@ -99,22 +163,19 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
     calculer();
     window.addEventListener("scroll", surDefilement, { passive: true });
     window.addEventListener("resize", surDefilement);
-    // La scène ne calcule rien quand elle est hors de l'écran.
-    const observateur = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
-    observateur.observe(el);
     return () => {
       window.removeEventListener("scroll", surDefilement);
       window.removeEventListener("resize", surDefilement);
       cancelAnimationFrame(image);
       observateur.disconnect();
     };
-  }, [reduit]);
+  }, [reduit, mobile]);
 
   return (
     <section
       ref={section}
       aria-label="Présentation"
-      className={`relative bg-nuit ${reduit ? "h-[calc(100svh-4rem)]" : "h-[330svh]"}`}
+      className={`relative bg-nuit ${reduit ? "h-[calc(100svh-4rem)]" : "h-[calc(100svh-4rem)] md:h-[330svh]"}`}
     >
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
         {/* Fond : halo orange et vert, couleurs de la fédération */}
@@ -162,6 +223,20 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
                 Derniers résultats
               </Link>
             </div>
+            {/* Téléphone : la séquence se lance au toucher, la page défile normalement */}
+            {!reduit && lecture === "attente" && (
+              <button
+                type="button"
+                onClick={lancer}
+                className="pointer-events-auto mt-6 flex items-center gap-3 md:hidden"
+              >
+                <span className="relative flex size-12 items-center justify-center rounded-full bg-orange text-nuit shadow-lg shadow-orange/40">
+                  <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-orange/50" />
+                  <Play className="relative size-5 translate-x-px fill-current" aria-hidden />
+                </span>
+                <span className="titre text-xl font-bold text-white">Tirer au panier</span>
+              </button>
+            )}
           </div>
 
           <div
@@ -211,27 +286,40 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
                 <Chiffre valeur={chiffres.pointsMarques} libelle="points marqués" />
               </dl>
             )}
-            <a
-              href="#saison"
-              className="titre pointer-events-auto mt-7 inline-flex rounded-full bg-white px-6 py-3 text-lg font-bold text-nuit hover:bg-orange-doux"
-            >
-              Toute la saison ↓
-            </a>
+            <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#saison"
+                className="titre inline-flex rounded-full bg-white px-6 py-3 text-lg font-bold text-nuit hover:bg-orange-doux"
+              >
+                Toute la saison ↓
+              </a>
+              {lecture === "finie" && (
+                <button
+                  type="button"
+                  onClick={lancer}
+                  className="titre flex items-center gap-2 rounded-full px-5 py-3 text-lg font-bold text-white ring-1 ring-white/40 md:hidden"
+                >
+                  <RotateCcw className="size-4" aria-hidden />
+                  Rejouer
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         {!reduit && (
           <>
+            {/* Ordinateur : le défilement pilote la séquence */}
             <div
               ref={indice}
-              className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center text-sm text-white/70"
+              className="pointer-events-none absolute inset-x-0 bottom-6 hidden flex-col items-center text-sm text-white/70 md:flex"
             >
               Faites défiler
               <ChevronDown className="mt-1 size-5 animate-bounce" aria-hidden />
             </div>
             <a
               href="#saison"
-              className="absolute bottom-4 right-4 rounded-full px-3 py-1.5 text-xs text-white/60 ring-1 ring-white/20 hover:text-white"
+              className="absolute bottom-4 right-4 hidden rounded-full px-3 py-1.5 text-xs text-white/60 ring-1 ring-white/20 hover:text-white md:block"
             >
               Passer l’animation
             </a>
