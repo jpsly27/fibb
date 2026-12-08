@@ -68,7 +68,8 @@ export default async function PageActualite({ params }: Props) {
             height={a.image.hauteur ?? 800}
             unoptimized
             priority
-            className="max-h-[70vh] w-full rounded-2xl object-cover"
+            // Affiche en hauteur : entière et centrée (le recadrage en bandeau la couperait).
+            className={`w-full rounded-2xl ${(a.image.hauteur ?? 0) > (a.image.largeur ?? 0) ? "mx-auto max-w-md" : "max-h-[70vh] object-cover"}`}
           />
         </Conteneur>
       )}

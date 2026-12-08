@@ -43,6 +43,9 @@ public class ImportContenus {
     /** Page Facebook de la FIBB, source des contenus de la saison 2026-2027 (le site actuel s'arrête en 2023). */
     private static final String FACEBOOK_FIBB = "https://www.facebook.com/fibbciv";
 
+    /** Affiche officielle du Quai 54 Africa Streetball Championship (Abidjan, 29 décembre 2026), dans data/media. */
+    private static final String AFFICHE_QUAI_54 = "news/quai54-africa-abidjan-2026.webp";
+
     public ImportContenus(JdbcClient jdbc, ObjectMapper json) {
         this.jdbc = jdbc;
         this.json = json;
@@ -58,7 +61,7 @@ public class ImportContenus {
             actualite(n, medias);
             actualites++;
         }
-        actualites += actualitesSaison2026();
+        actualites += actualitesSaison2026(medias);
         for (JsonNode v : racine.path("videos")) {
             if (!v.hasNonNull("title")) {
                 continue;
@@ -120,15 +123,16 @@ public class ImportContenus {
     /**
      * Actualités de la saison 2026-2027, réécrites d'après les publications de la page Facebook de la FIBB
      * (octobre–décembre 2026, pas plus ancien) : faits, scores et noms tels que publiés, rien d'inventé. Photos
-     * d'archives du site actuel quand le sujet s'y prête (mêmes clubs), sinon aucune. Les résultats de championnat
+     * d'archives du site actuel quand le sujet s'y prête (mêmes clubs), affiche officielle pour le Quai 54, sinon aucune. Les résultats de championnat
      * n'y figurent pas : ceux de la démo sont simulés.
      */
-    private int actualitesSaison2026() {
-        String fba = imageActualite("%FBA réussit un doublé historique%");
-        String fbaSoa = imageActualite("%FBA surprend la SOA%");
-        String jca = imageActualite("%La JCA enchaîne un 4e succès%");
-        String elephants = imageActualite("%Parcours sans faute pour les Eléphants%");
-        String zouzoua = imageActualite("%Nisré Zouzoua : %");
+    private int actualitesSaison2026(Medias medias) {
+        Media fba = imageActualite("%FBA réussit un doublé historique%");
+        Media fbaSoa = imageActualite("%FBA surprend la SOA%");
+        Media jca = imageActualite("%La JCA enchaîne un 4e succès%");
+        Media elephants = imageActualite("%Parcours sans faute pour les Eléphants%");
+        Media zouzoua = imageActualite("%Nisré Zouzoua : %");
+        Media quai54 = medias.media(AFFICHE_QUAI_54).orElse(null);
         List<Runnable> articles = List.of(
                 () -> actualiteFibb("2026-10-16T12:00:00Z", "FORMATION",
                         "FIBA Youth Camp Filles 2026 : Abidjan accueille les jeunes talents du continent",
@@ -257,7 +261,7 @@ public class ImportContenus {
                 () -> actualiteFibb("2026-12-07T10:00:00Z", "FEDERATION",
                         "Quai 54 : le célèbre tournoi de streetball à Abidjan le 29 décembre",
                         "Pour la première fois en Afrique, le Quai 54 pose ses paniers à Abidjan, au Centre Ivoiro-Coréen "
-                                + "Alassane Ouattara d'Adjamé.", null,
+                                + "Alassane Ouattara d'Adjamé.", quai54,
                         par("Les meilleures équipes et de nombreux artistes du continent sont attendus pour cette fête du basket "
                                 + "de rue, créée à Paris en 2002 par Hammadoun Sidibé et qui s'y joue chaque été."),
                         par("Entrée libre sur présentation d'un jeton d'invitation, dans la limite des places disponibles.")),
@@ -273,15 +277,15 @@ public class ImportContenus {
         return articles.size();
     }
 
-    private void actualiteFibb(String quand, String rubrique, String titre, String chapo, String image, Bloc... corps) {
+    private void actualiteFibb(String quand, String rubrique, String titre, String chapo, Media image, Bloc... corps) {
         Set<String> etiquettes = new LinkedHashSet<>();
         etiquettes.add(libelleRubrique(rubrique));
         motsCles(titre, etiquettes);
-        Map<String, Object> dims = image == null ? Map.of()
-                : jdbc.sql("select image_l, image_h, vignette from actualite where image = ? limit 1").param(image).query().singleRow();
         jdbc.sql("insert into actualite (slug, titre, chapo, image, image_l, image_h, vignette, corps, publie_le, etiquettes, "
                         + "rubrique, demo, source_url) values (?, ?, ?, ?, ?, ?, ?, cast(? as jsonb), ?, cast(? as jsonb), ?, false, ?)")
-                .params(slugUnique(titre), titre, chapo, image, dims.get("image_l"), dims.get("image_h"), dims.get("vignette"),
+                .params(slugUnique(titre), titre, chapo, image == null ? null : image.src(),
+                        image == null ? null : image.largeur(), image == null ? null : image.hauteur(),
+                        image == null ? null : image.vignette(),
                         json.writeValueAsString(List.of(corps)), Timestamp.from(Instant.parse(quand)),
                         json.writeValueAsString(etiquettes), rubrique, FACEBOOK_FIBB)
                 .update();
@@ -557,10 +561,10 @@ public class ImportContenus {
     // ---------------------------------------------------------------- événements
 
     private void evenements(Medias medias) {
-        String imageBal = imageActualite("%BAL 2024-Elite 16 : Les 12 commandos%");
-        String imageQualifs = imageActualite("%Eléphants présélectionnés%");
-        String image3x3 = imageActualite("%3X3 dame%");
-        String imageFinale = imageActualite("%3è Journée%");
+        Media imageBal = imageActualite("%BAL 2024-Elite 16 : Les 12 commandos%");
+        Media imageQualifs = imageActualite("%Eléphants présélectionnés%");
+        Media image3x3 = imageActualite("%3X3 dame%");
+        Media imageFinale = imageActualite("%3è Journée%");
         evenement("bal-2024-elite-16-zone-ouest", "BAL 2024 — Elite 16, Zone Ouest", "BAL", "Yaoundé", "Yaoundé (Cameroun)",
                 null, null, "L'ABC, champion de Côte d'Ivoire, représente le pays à l'Elite 16 de la Basketball Africa League.",
                 List.of(new Bloc("p", "Retrouvez les articles publiés par la FIBB sur le parcours de l'ABC dans la rubrique BAL.")),
@@ -570,7 +574,7 @@ public class ImportContenus {
                 "Les Éléphants battent le Nigeria, l'Ouganda et le Cap-Vert à domicile et se qualifient pour le Mondial 2023.",
                 List.of(new Bloc("p", "Côte d'Ivoire 78-66 Nigeria, Ouganda 80-91 Côte d'Ivoire, Côte d'Ivoire 77-69 Cap-Vert.")),
                 imageQualifs, null, false);
-        evenementsSaison2026();
+        evenementsSaison2026(medias);
         evenement("open-3x3-abidjan-2027", "Open 3x3 d'Abidjan", "TROIS_X_TROIS", "Esplanade du Plateau", "Abidjan",
                 LocalDate.of(2027, 3, 13), LocalDate.of(2027, 3, 14),
                 "Événement de démonstration : tournoi 3x3 ouvert aux équipes hommes, dames et jeunes.",
@@ -587,7 +591,7 @@ public class ImportContenus {
      * Vrais événements de la saison 2026-2027, relevés sur la page Facebook de la FIBB (facebook.com/fibbciv,
      * publications d'octobre à décembre 2026). Scores d'équipes seulement, tels que publiés.
      */
-    private void evenementsSaison2026() {
+    private void evenementsSaison2026(Medias medias) {
         evenement("road-to-bal-2027-elite-16-abidjan", "Road to BAL 2027 — Elite 16, Division Ouest", "BAL",
                 "Dôme du Palais des sports de Treichville", "Abidjan", LocalDate.of(2026, 11, 9), LocalDate.of(2026, 11, 15),
                 "À domicile, la JCA Kings va jusqu'en finale et se qualifie pour la phase finale de la Basketball Africa League 2027.",
@@ -621,26 +625,30 @@ public class ImportContenus {
         evenement("quai-54-abidjan-2026", "Quai 54 Abidjan", "INTERNATIONAL", "Centre Ivoiro-Coréen Alassane Ouattara, Adjamé",
                 "Abidjan", LocalDate.of(2026, 12, 29), LocalDate.of(2026, 12, 29),
                 "Le plus célèbre tournoi de streetball au monde fait étape à Abidjan : une première en Afrique.",
-                List.of(new Bloc("p", "Les meilleures équipes et de nombreux artistes du continent sont attendus au Centre "
-                                + "Ivoiro-Coréen d'Adjamé."),
+                List.of(new Bloc("p", "Première édition du Quai 54 Africa Streetball Championship : les meilleures équipes "
+                                + "et de nombreux artistes du continent sont attendus au Centre Ivoiro-Coréen d'Adjamé."),
                         new Bloc("p", "Entrée libre sur présentation d'un jeton d'invitation, dans la limite des places disponibles."),
                         new Bloc("p", "Créé en 2002 par Hammadoun Sidibé, le Quai 54 se joue chaque été à Paris.")),
-                null, null, false);
+                medias.media(AFFICHE_QUAI_54).orElse(null), null, false);
     }
 
-    private String imageActualite(String motif) {
-        return jdbc.sql("select image from actualite where titre ilike ? and image is not null order by publie_le desc limit 1")
-                .param(motif).query(String.class).optional().orElse(null);
+    /** Image (et ses dimensions) de la plus récente actualité importée dont le titre correspond au motif. */
+    private Media imageActualite(String motif) {
+        return jdbc.sql("select image, image_l, image_h, vignette from actualite where titre ilike ? and image is not null "
+                        + "order by publie_le desc limit 1")
+                .param(motif)
+                .query((rs, i) -> new Media(rs.getString("image"), rs.getObject("image_l", Integer.class),
+                        rs.getObject("image_h", Integer.class), rs.getString("vignette")))
+                .optional().orElse(null);
     }
 
     private void evenement(String slug, String titre, String type, String lieu, String ville, LocalDate debut, LocalDate fin,
-                           String resume, List<Bloc> description, String image, String lien, boolean demo) {
-        Map<String, Object> dims = image == null ? Map.of() : jdbc.sql("select image_l, image_h from actualite where image = ? limit 1")
-                .param(image).query().singleRow();
+                           String resume, List<Bloc> description, Media image, String lien, boolean demo) {
         jdbc.sql("insert into evenement (slug, titre, type, lieu, ville, date_debut, date_fin, resume, description, image, "
                         + "image_l, image_h, lien, demo) values (?, ?, ?, ?, ?, ?, ?, ?, cast(? as jsonb), ?, ?, ?, ?, ?)")
-                .params(slug, titre, type, lieu, ville, debut, fin, resume, json.writeValueAsString(description), image,
-                        dims.get("image_l"), dims.get("image_h"), lien, demo)
+                .params(slug, titre, type, lieu, ville, debut, fin, resume, json.writeValueAsString(description),
+                        image == null ? null : image.src(), image == null ? null : image.largeur(),
+                        image == null ? null : image.hauteur(), lien, demo)
                 .update();
     }
 

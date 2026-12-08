@@ -113,9 +113,40 @@ seulement, ou mettez en pause celle de mon-resto pendant ce temps.
 
 - Chaque `git push` sur `main` redéploie Vercel (si `frontend/` a changé) et Render (si `backend/` ou `data/` a changé,
   avec les filtres de l'étape 2).
-- L'import ne tourne que sur une base vide : une modification des données écrites dans le code (actualités, saison de
-  démonstration, sélections) n'apparaît en ligne qu'après « Repartir de zéro ». Ce qui est saisi au back-office, en
-  revanche, est enregistré dans Neon et reste.
+- L'import ne tourne que sur une base vide : une modification des données écrites dans le code n'apparaît en ligne
+  qu'après une remise à zéro. Pour les contenus (actualités, événements, sélections, pages), « Mettre à jour les
+  contenus » suffit ; pour la saison de démonstration, « Repartir de zéro ». Ce qui est saisi au back-office est
+  enregistré dans Neon et reste.
+
+### Ajouter une actualité ou un événement
+
+Le back-office ne gère que les matchs : actualités et événements sont écrits dans
+`backend/adapters/src/main/java/org/fibb/adapters/imports/ImportContenus.java`, méthodes `actualitesSaison2026()`
+(un appel `actualiteFibb(date, rubrique, titre, chapô, image, paragraphes…)` par article) et `evenementsSaison2026()`
+(un appel `evenement(slug, titre, type, lieu, ville, début, fin, résumé, description, image, lien, démo)`).
+
+1. Image (facultative) : déposez le fichier dans `data/media/news/`, puis lancez `node optimize-media.mjs` dans
+   `scripts/` : il crée les WebP dans `data/web/news/` et l'entrée de `data/web/manifest.json`. Dans le code :
+   `medias.media("news/<nom du fichier>").orElse(null)` (exemple : l'affiche du Quai 54, `AFFICHE_QUAI_54`). Les
+   affiches en hauteur sont montrées entières, à taille d'affiche.
+2. Essai en local : videz les contenus (requêtes ci-dessous, dans le Postgres de `docker-compose.yml`) et relancez
+   l'API.
+3. `git push` (avec les fichiers de `data/web`), puis « Mettre à jour les contenus » une fois Render redéployé.
+
+### Mettre à jour les contenus (actualités, événements, sélections, pages)
+
+Les matchs et les saisies du back-office ne sont pas touchés.
+
+1. Attendez la fin du déploiement Render (*Events* : « Deploy live »).
+2. Neon, *SQL Editor* :
+   ```sql
+   update joueur set photo = null where photo like '/media/players/%';
+   truncate actualite, video, album, photo, selection, selection_joueur, match_international, evenement, page,
+     membre_organisation restart identity cascade;
+   ```
+3. Render : *Manual Deploy → Restart service*. Au démarrage, l'API voit qu'il n'y a plus d'actualité et réimporte
+   tous les contenus (environ une minute).
+4. Le site se met à jour tout seul en une à deux minutes (cache de 60 s) ; *Redeploy* sur Vercel pour aller plus vite.
 
 ### Repartir de zéro (régénérer la saison, changer les comptes)
 

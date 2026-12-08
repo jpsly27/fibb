@@ -71,7 +71,15 @@ export default async function PageEvenement({ params }: Props) {
       </EnTetePage>
       <Conteneur className="max-w-3xl py-12">
         {e.image && (
-          <Image src={e.image.src} alt="" width={e.image.largeur ?? 1200} height={e.image.hauteur ?? 800} unoptimized className="mb-8 w-full rounded-2xl" />
+          <Image
+            src={e.image.src}
+            alt=""
+            width={e.image.largeur ?? 1200}
+            height={e.image.hauteur ?? 800}
+            unoptimized
+            // Affiche en hauteur : montrée entière, à taille d'affiche, plutôt qu'étirée sur toute la colonne.
+            className={`mb-8 w-full rounded-2xl ${(e.image.hauteur ?? 0) > (e.image.largeur ?? 0) ? "mx-auto max-w-md" : ""}`}
+          />
         )}
         {e.resume && <p className="mb-6 text-xl text-encre-douce">{e.resume}</p>}
         <Corps blocs={e.description} />

@@ -47,7 +47,10 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   du président lui-même et sa photo.
 - Actualités : celles du site actuel s'arrêtent en novembre 2023. 11 actualités d'octobre à décembre 2026 sont
   réécrites d'après Facebook (`actualitesSaison2026`, rubrique `WBLA` ajoutée) : faits et scores publiés seulement,
-  photos d'archives du site actuel quand le club correspond, pas d'actualité de résultat de championnat.
+  photos d'archives du site actuel quand le club correspond, pas d'actualité de résultat de championnat. Affiche
+  officielle du Quai 54 Africa Streetball Championship (fournie par l'utilisateur) : `data/media/news/quai54-…webp`,
+  événement et actualité. Nouvelle image : `data/media/<dossier>/`, `node optimize-media.mjs`, committer `data/web`,
+  puis `medias.media("<dossier>/<fichier>")` dans `ImportContenus`. Affiche en hauteur montrée entière (`max-w-md`).
 
 ## Récupération des contenus (`scripts/`)
 
