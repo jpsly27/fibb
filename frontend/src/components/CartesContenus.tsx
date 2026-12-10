@@ -4,6 +4,7 @@ import { CalendarDays, MapPin, Play } from "lucide-react";
 import type { ActualiteResume, EvenementResume, Video } from "@/lib/types";
 import { dateSimple } from "@/lib/format";
 import { BadgeDemo } from "./BandeauDemo";
+import { PhotoCarte } from "./PhotoCarte";
 
 const rubriques: Record<string, string> = {
   BAL: "BAL",
@@ -30,21 +31,38 @@ export function libelleTypeEvenement(type: string) {
   return typesEvenement[type] ?? type.replaceAll("_", " ").toLowerCase();
 }
 
+/** Actualité sans photo (ou photo qui n'a pas pu être chargée) : dégradé orange et ballon en filigrane. */
+function VisuelSansPhoto() {
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,var(--orange),var(--orange-fonce))]">
+      <svg
+        viewBox="0 0 100 100"
+        className="absolute -bottom-[30%] -right-[12%] h-[150%] text-white/20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      >
+        <circle cx="50" cy="50" r="46" />
+        <path d="M50 4v92M4 50h92M20 17c13 15 13 51 0 66M80 17c-13 15-13 51 0 66" />
+      </svg>
+    </div>
+  );
+}
+
 export function CarteActualite({ actualite, grande = false }: { actualite: ActualiteResume; grande?: boolean }) {
   return (
     <Link href={`/actualites/${actualite.slug}`} className="revele group flex h-full flex-col">
       <div className={`relative overflow-hidden rounded-xl bg-surface-douce ${grande ? "aspect-[16/10]" : "aspect-[16/10]"}`}>
         {actualite.image ? (
-          <Image
-            src={actualite.image.src}
-            alt=""
-            fill
-            unoptimized
+          <PhotoCarte
+            // Vignette (640 px, deux fois plus légère) sauf pour la grande carte « À la une »
+            src={grande ? actualite.image.src : (actualite.image.vignette ?? actualite.image.src)}
             sizes="(min-width: 1024px) 33vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-105"
+            repli={<VisuelSansPhoto />}
           />
         ) : (
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--orange),var(--orange-fonce))]" />
+          <VisuelSansPhoto />
         )}
         <span className="titre absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-sm font-bold text-orange-fonce">
           {libelleRubrique(actualite.rubrique)}
@@ -63,6 +81,10 @@ export function CarteActualite({ actualite, grande = false }: { actualite: Actua
   );
 }
 
+function FondEvenement() {
+  return <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(240,104,34,0.6),transparent_60%)]" />;
+}
+
 export function CarteEvenement({ evenement }: { evenement: EvenementResume }) {
   return (
     <Link
@@ -70,16 +92,14 @@ export function CarteEvenement({ evenement }: { evenement: EvenementResume }) {
       className="revele group relative flex min-h-64 flex-col justify-end overflow-hidden rounded-xl bg-nuit p-5 text-white"
     >
       {evenement.image ? (
-        <Image
+        <PhotoCarte
           src={evenement.image.src}
-          alt=""
-          fill
-          unoptimized
           sizes="(min-width: 1024px) 33vw, 100vw"
           className="object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-45"
+          repli={<FondEvenement />}
         />
       ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(240,104,34,0.6),transparent_60%)]" />
+        <FondEvenement />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/40 to-transparent" />
       <div className="relative">

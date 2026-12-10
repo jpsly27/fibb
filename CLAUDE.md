@@ -124,6 +124,11 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   de défilement ; caché tant qu'une zone `data-sans-haut-de-page` (héros de l'accueil, lien « Passer l'animation »)
   occupe le bas de l'écran. Éléments de grille contenant un tableau : `min-w-0`, sinon la page déborde sur téléphone
   (vérifier `scrollWidth` = `clientWidth` à 375 px).
+- Cartes d'actualité et d'événement : `components/PhotoCarte.tsx` (deux nouveaux essais si l'image échoue, puis
+  visuel de repli). Les cartes d'actualité chargent la vignette (`image.vignette`, 640 px), la grande carte « À la
+  une » l'image entière. En ligne, `/media/*` passe par Vercel (cache CDN) jusqu'à Render : sur une connexion lente,
+  plusieurs grandes images en parallèle échouaient (`ERR_HTTP2_PING_FAILED`). Actualité sans photo : dégradé orange
+  et ballon en filigrane (`VisuelSansPhoto`).
 - Rechargement à chaud : après l'ajout d'un export utilisé par une route `opengraph-image`, relancer le serveur de
   dev (sinon imports périmés : `API` indéfini, « … is not a function »).
 - Volet navigateur masqué : `requestAnimationFrame` y tourne à ~2 images/s, la 3D peut sembler vide sur une capture.
