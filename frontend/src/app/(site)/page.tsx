@@ -120,7 +120,8 @@ export default async function PageAccueil() {
             <TitreSection surtitre="Ligue d'Or" titre="Classements" lien="/championnats" libelleLien="Tous les championnats" />
             <div className="grid gap-8 lg:grid-cols-2">
               {accueil.classements.map((c) => (
-                <div key={c.competition.id}>
+                // min-w-0 : sans lui, la colonne de la grille s'élargit au tableau et la page déborde sur téléphone.
+                <div key={c.competition.id} className="min-w-0">
                   <div className="mb-3 flex items-baseline justify-between">
                     <h3 className="titre text-2xl font-bold italic">{c.competition.nom}</h3>
                     <Link href={`/championnats/${c.competition.id}`} className="text-sm font-semibold text-vert hover:text-orange-fonce">

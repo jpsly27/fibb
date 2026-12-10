@@ -196,6 +196,8 @@ export function HeroPanier({ saison, chiffres, enTete = [] }: { saison: string; 
     <section
       ref={section}
       aria-label="Présentation"
+      // Pas de bouton « Haut de page » par-dessus la scène : le lien « Passer l'animation » occupe ce coin.
+      data-sans-haut-de-page
       className={`relative bg-nuit ${reduit ? "h-[calc(100svh-4rem)]" : "h-[calc(100svh-4rem)] md:h-[330svh]"}`}
     >
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">

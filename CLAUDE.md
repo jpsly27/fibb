@@ -120,6 +120,10 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
 - Pas de `loading.tsx` à la racine : il ferait répondre 200 aux pages introuvables (seul l'onglet championnat en a un).
   Une réponse 400 de l'API donne aussi une page 404.
 - Menu mobile : `components/MenuMobile.tsx` (`<details>` refermé au changement de page, clic extérieur, Échap).
+- Bouton « Haut de page » : `components/HautDePage.tsx` (mise en page du site public), en bas à droite après un écran
+  de défilement ; caché tant qu'une zone `data-sans-haut-de-page` (héros de l'accueil, lien « Passer l'animation »)
+  occupe le bas de l'écran. Éléments de grille contenant un tableau : `min-w-0`, sinon la page déborde sur téléphone
+  (vérifier `scrollWidth` = `clientWidth` à 375 px).
 - Rechargement à chaud : après l'ajout d'un export utilisé par une route `opengraph-image`, relancer le serveur de
   dev (sinon imports périmés : `API` indéfini, « … is not a function »).
 - Volet navigateur masqué : `requestAnimationFrame` y tourne à ~2 images/s, la 3D peut sembler vide sur une capture.
