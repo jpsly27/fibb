@@ -188,7 +188,7 @@ class AdminApiTest {
     void le_score_seul_suffit_a_mettre_le_classement_a_jour() throws Exception {
         MockHttpSession session = connecter(emailStatisticien, motDePasseStatisticien);
         LigneSemaineDto aSaisir = semaine(session, null).matchs().stream()
-                .filter(l -> l.etat().equals("A_SAISIR") && l.match().competitionId().startsWith("n3-dames"))
+                .filter(l -> l.etat().equals("A_SAISIR") && l.match().competitionId().startsWith("espoirs-dames"))
                 .findFirst().orElseThrow();
         SaisieDto score = new SaisieDto("TERMINE", 61, 57, null, List.of(), List.of());
         ResultatSaisieDto r = lire(ecrire(post(API + "/admin/matchs/" + aSaisir.match().id() + "/publication"), session,

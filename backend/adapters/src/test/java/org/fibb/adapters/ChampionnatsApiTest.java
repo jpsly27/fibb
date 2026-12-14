@@ -137,6 +137,58 @@ class ChampionnatsApiTest {
     }
 
     @Test
+    void la_ligue_de_bronze_reprend_les_resultats_publies_par_la_fibb() throws Exception {
+        String hommes = "n3-hommes-2026-2027";
+        List<MatchDto> journee4 = lire("/competitions/" + hommes + "/matchs?journee=4", new TypeReference<>() {
+        });
+        assertThat(journee4).hasSize(8).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("OBCA");
+            assertThat(m.exterieur().nomCourt()).isEqualTo("YOP 4 PANIERS");
+            assertThat(m.scoreDomicile()).isEqualTo(54);
+            assertThat(m.scoreExterieur()).isEqualTo(51);
+        });
+        // Youngsonics-OBCA (2e journée) n'a pas eu lieu : les deux équipes ont un match de moins.
+        List<MatchDto> journee2 = lire("/competitions/" + hommes + "/matchs?journee=2", new TypeReference<>() {
+        });
+        assertThat(journee2).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("YOUNGSONICS");
+            assertThat(m.statut()).isEqualTo("REPORTE");
+        });
+        ClassementDto classement = lire("/competitions/" + hommes + "/classement", ClassementDto.class);
+        assertThat(classement.groupes().get(0).lignes()).anySatisfy(l -> {
+            assertThat(l.equipe().nomCourt()).isEqualTo("ASEA");
+            assertThat(l.joues()).isEqualTo(4);
+            assertThat(l.victoires()).isEqualTo(4);
+            assertThat(l.pointsMarques()).isEqualTo(274);
+            assertThat(l.pointsEncaisses()).isEqualTo(219);
+        }).anySatisfy(l -> {
+            assertThat(l.equipe().nomCourt()).isEqualTo("OBCA");
+            assertThat(l.joues()).isEqualTo(3);
+        });
+        List<MatchDto> journee5 = lire("/competitions/" + hommes + "/matchs?journee=5", new TypeReference<>() {
+        });
+        assertThat(journee5).hasSize(8).allSatisfy(m -> {
+            assertThat(m.statut()).isEqualTo("PROGRAMME");
+            assertThat(m.dateHeure().toLocalDate()).isEqualTo(java.time.LocalDate.of(2026, 12, 20));
+        });
+
+        // 3e journée Dames : BBC T gagne par forfait de Beach Basket.
+        List<MatchDto> dames3 = lire("/competitions/n3-dames-2026-2027/matchs?journee=3", new TypeReference<>() {
+        });
+        assertThat(dames3).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("BBC T");
+            assertThat(m.statut()).isEqualTo("FORFAIT");
+            assertThat(m.forfaitEquipeId()).isEqualTo(m.exterieur().id());
+        }).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("ASEA");
+            assertThat(m.scoreDomicile()).isEqualTo(53);
+            assertThat(m.scoreExterieur()).isEqualTo(13);
+        });
+        CompetitionDto dames = lire("/competitions/n3-dames-2026-2027", CompetitionDto.class);
+        assertThat(dames.resume().competition().note()).contains("1re journée");
+    }
+
+    @Test
     void les_statistiques_sont_recalculees_a_partir_des_feuilles_de_match() throws Exception {
         StatsJoueursDto stats = lire("/competitions/" + N1_HOMMES + "/statistiques/joueurs", StatsJoueursDto.class);
         List<MatchDto> matchs = lire("/competitions/" + N1_HOMMES + "/matchs", new TypeReference<>() {

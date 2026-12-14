@@ -32,14 +32,14 @@ import java.util.Set;
  * Saison 2026-2027 de DÉMONSTRATION, sur la structure réelle relevée sur la page Facebook de la FIBB (octobre à
  * décembre 2026) : Ligue d'Or (N1), Ligue d'Argent (N2), Ligue de Bronze (N3) en Hommes et Dames, Ligue de Platine
  * (N4, Hommes seulement), championnat Espoirs garçons et filles. Les équipes engagées, les lieux et les dates de
- * reprise sont ceux annoncés par la FIBB. En Ligue d'Or, le calendrier et les scores des six premières journées sont
- * les vrais (publiés par la FIBB jusqu'au 13 déc. 2026) ; ailleurs, et pour la suite de la Ligue d'Or, les résultats
- * sont simulés. Les feuilles de match sont toujours simulées (points = score, quarts-temps = score, 200 minutes par
+ * reprise sont ceux annoncés par la FIBB. En Ligue d'Or (six premières journées) et en Ligue de Bronze (quatre
+ * journées Hommes, 2e et 3e journées Dames), le calendrier et les scores sont les vrais (publiés par la FIBB jusqu'au
+ * 13 déc. 2026) ; ailleurs, et pour la suite de ces ligues, les résultats sont simulés. Les feuilles de match sont toujours simulées (points = score, quarts-temps = score, 200 minutes par
  * équipe) et marquées demo = true : les joueurs sont fictifs, aucune performance inventée n'est attribuée à un vrai
  * joueur. Graine fixe : la même saison est générée à chaque import.
  * <p>
- * Le dernier week-end avant la date du jour montre le travail du lundi au back-office : la Ligue d'Or est saisie
- * (scores publiés par la FIBB, dont un forfait et un match reporté chez les Dames) ; dans chaque autre
+ * Le dernier week-end avant la date du jour montre le travail du lundi au back-office : la Ligue d'Or et la Ligue
+ * de Bronze sont saisies (scores publiés par la FIBB, dont des forfaits et un match reporté) ; dans chaque autre
  * championnat, un match attend en brouillon (celui de la Ligue d'Argent Hommes contient une faute de frappe que les
  * contrôles bloquent) et les autres sont à saisir.
  */
@@ -92,10 +92,14 @@ public class SaisonDemo {
     private static final List<Engage> ARGENT_DAMES = engages("WARRIORS", "VOLTAIRE", "DC ARROW", "NBA", "UE3A",
             "AC TIGERS", "NATIONAL", "BETHANY BC", "DON BOSCO", "UA", "BAT", "PHÉNIX", "INDENIE", "U16/17");
     /** Ligue de Bronze : résultats du 6 déc. 2026 (3e journée Hommes, 2e journée Dames). */
-    private static final List<Engage> BRONZE_HOMMES = engages("ASEA", "CIFB", "YOUNGSONICS", "AFRICA", "UE3A", "JBC",
-            "COMPASSION", "OBCA", "BBC2P", "AEG", "MBBC", "CO DESCARTES", "DON BOSCO", "YOP 4 PANIERS", "CYBOC", "MBA");
-    private static final List<Engage> BRONZE_DAMES = engages("OBC", "ASEA", "ASCAB", "CITADELLE", "BBC T", "YOUNG BC",
-            "CYBOC", "BEACH BASKET");
+    /** Ligue de Bronze Hommes : les 16 engagés ; forces (suite simulée) calées sur le classement après 4 journées. */
+    private static final List<Engage> BRONZE_HOMMES = List.of(e("ASEA", 1.15), e("CIFB", 1.0), e("YOUNGSONICS", 1.12),
+            e("AFRICA", 0.82), e("UE3A", 0.93), e("JBC", 0.87), e("COMPASSION", 0.9), e("OBCA", 1.1), e("BBC2P", 0.95),
+            e("AEC", 1.0), e("MBBC", 1.15), e("CO DESCARTES", 0.88), e("DON BOSCO", 0.95), e("YOP 4 PANIERS", 1.12),
+            e("CYBOC", 1.08), e("MBA", 0.88));
+    /** Ligue de Bronze Dames : les 8 engagées ; forces calées sur les 2e et 3e journées. */
+    private static final List<Engage> BRONZE_DAMES = List.of(e("OBC", 1.0), e("ASEA", 1.12), e("ASCAB", 1.08),
+            e("CITADELLE", 0.85), e("BBC T", 1.12), e("YOUNG BC", 0.85), e("CYBOC", 0.92), e("BEACH BASKET", 0.8));
     /** Ligue de Platine : 1re et 3e journées (13 équipes, une exempte à chaque journée). */
     private static final List<Engage> PLATINE_HOMMES = engages("OCN BOUAKÉ", "KATIOLA", "ASSAOUFOUÉ", "NBA", "EBC",
             "ASCAB", "BEACH BASKET", "ACCB", "3PZ", "ATHLETIC", "AC TIGERS", "VICTORY", "ABBC");
@@ -107,25 +111,30 @@ public class SaisonDemo {
             e("NCA", 1.0), e("CSA T", 1.08), e("VOLTAIRE", 0.86), e("FBA", 1.04), e("SOA", 1.1));
 
     /**
-     * Match de Ligue d'Or publié par la FIBB ; score null : résultat pas encore publié. {@code forfaitDe} : sigle de
-     * l'équipe déclarée forfait (score 20-0, règlement FIBA) ; {@code reporte} : match reporté sans nouvelle date.
+     * Match publié par la FIBB ; score null : résultat pas encore publié. {@code forfaitDe} : sigle de l'équipe
+     * déclarée forfait (score 20-0, règlement FIBA) ; {@code reporte} : match reporté sans nouvelle date ;
+     * {@code simule} : journée jouée mais non publiée, affiche et résultat de démonstration.
      */
     record Reel(int journee, LocalDateTime date, String domicile, Integer scoreDomicile, Integer scoreExterieur,
-                String exterieur, String forfaitDe, boolean reporte) {
+                String exterieur, String forfaitDe, boolean reporte, boolean simule) {
     }
 
     private static Reel reel(int journee, String date, String domicile, Integer sd, Integer se, String exterieur) {
-        return new Reel(journee, LocalDateTime.parse(date), domicile, sd, se, exterieur, null, false);
+        return new Reel(journee, LocalDateTime.parse(date), domicile, sd, se, exterieur, null, false, false);
     }
 
     private static Reel forfait(int journee, String date, String domicile, String exterieur, String forfaitDe) {
         boolean domicileForfait = forfaitDe.equals(domicile);
         return new Reel(journee, LocalDateTime.parse(date), domicile, domicileForfait ? 0 : 20, domicileForfait ? 20 : 0,
-                exterieur, forfaitDe, false);
+                exterieur, forfaitDe, false, false);
     }
 
     private static Reel reporte(int journee, String date, String domicile, String exterieur) {
-        return new Reel(journee, LocalDateTime.parse(date), domicile, null, null, exterieur, null, true);
+        return new Reel(journee, LocalDateTime.parse(date), domicile, null, null, exterieur, null, true, false);
+    }
+
+    private static Reel simule(int journee, String date, String domicile, String exterieur) {
+        return new Reel(journee, LocalDateTime.parse(date), domicile, null, null, exterieur, null, false, true);
     }
 
     /**
@@ -201,6 +210,69 @@ public class SaisonDemo {
     private static final String NOTE_OR = "Scores réels des six premières journées, publiés par la FIBB ; feuilles de "
             + "match et suite de la saison simulées.";
 
+    /**
+     * Ligue de Bronze Hommes, journées 1 à 4 (Lycée classique, Cocody). Publiés par la FIBB : 5 matchs de la 1re
+     * journée, les 3e et 4e journées en entier, et le classement après la 3e journée. Les 3 autres matchs de la 1re
+     * journée et la 2e journée en sont déduits : le classement donne pour chaque équipe victoires, points marqués et
+     * encaissés, et un seul jeu de scores le respecte (Youngsonics et OBCA n'ont joué que 2 matchs : leur rencontre de
+     * la 2e journée n'a pas eu lieu). Pour ces matchs déduits, l'ordre domicile / extérieur et l'heure sont de démo.
+     */
+    private static final List<Reel> BRONZE_HOMMES_REELS = List.of(
+            reel(1, "2026-11-22T08:30", "DON BOSCO", 62, 64, "OBCA"),
+            reel(1, "2026-11-22T08:30", "ASEA", 90, 80, "BBC2P"),
+            reel(1, "2026-11-22T08:30", "COMPASSION", 38, 58, "CYBOC"),
+            reel(1, "2026-11-22T10:30", "AEC", 61, 46, "MBA"),
+            reel(1, "2026-11-22T10:30", "CIFB", 64, 42, "JBC"),
+            reel(1, "2026-11-22T10:30", "YOP 4 PANIERS", 97, 33, "AFRICA"),
+            reel(1, "2026-11-22T12:30", "MBBC", 95, 51, "UE3A"),
+            reel(1, "2026-11-22T12:30", "YOUNGSONICS", 40, 31, "CO DESCARTES"),
+            reel(2, "2026-11-29T10:30", "CYBOC", 79, 56, "JBC"),
+            reel(2, "2026-11-29T10:30", "COMPASSION", 49, 47, "MBA"),
+            reel(2, "2026-11-29T10:30", "YOP 4 PANIERS", 57, 28, "BBC2P"),
+            reel(2, "2026-11-29T10:30", "MBBC", 58, 55, "DON BOSCO"),
+            reel(2, "2026-11-29T12:30", "ASEA", 57, 42, "CO DESCARTES"),
+            reel(2, "2026-11-29T12:30", "AEC", 53, 36, "UE3A"),
+            reel(2, "2026-11-29T12:30", "CIFB", 56, 51, "AFRICA"),
+            reporte(2, "2026-11-29T12:30", "YOUNGSONICS", "OBCA"),
+            reel(3, "2026-12-06T10:30", "ASEA", 50, 41, "CIFB"),
+            reel(3, "2026-12-06T10:30", "UE3A", 58, 55, "JBC"),
+            reel(3, "2026-12-06T10:30", "BBC2P", 55, 50, "AEC"),
+            reel(3, "2026-12-06T10:30", "DON BOSCO", 41, 55, "YOP 4 PANIERS"),
+            reel(3, "2026-12-06T12:30", "YOUNGSONICS", 62, 29, "AFRICA"),
+            reel(3, "2026-12-06T12:30", "COMPASSION", 22, 50, "OBCA"),
+            reel(3, "2026-12-06T12:30", "MBBC", 67, 45, "CO DESCARTES"),
+            reel(3, "2026-12-06T12:30", "CYBOC", 63, 45, "MBA"),
+            reel(4, "2026-12-13T10:30", "ASEA", 77, 56, "CYBOC"),
+            reel(4, "2026-12-13T10:30", "UE3A", 59, 39, "MBA"),
+            reel(4, "2026-12-13T10:30", "BBC2P", 41, 39, "AFRICA"),
+            reel(4, "2026-12-13T10:30", "CIFB", 48, 59, "YOUNGSONICS"),
+            reel(4, "2026-12-13T12:30", "COMPASSION", 48, 56, "MBBC"),
+            reel(4, "2026-12-13T12:30", "OBCA", 54, 51, "YOP 4 PANIERS"),
+            reel(4, "2026-12-13T12:30", "JBC", 39, 45, "CO DESCARTES"),
+            reel(4, "2026-12-13T12:30", "DON BOSCO", 61, 56, "AEC"));
+    private static final String NOTE_BRONZE_HOMMES = "Scores réels des quatre premières journées, publiés par la FIBB ; "
+            + "feuilles de match et suite de la saison simulées.";
+
+    /**
+     * Ligue de Bronze Dames : 2e et 3e journées publiées par la FIBB (6 et 13 déc., 8 h 30). La 1re journée
+     * (29 nov.) n'a pas été publiée : affiches et résultats de démonstration, choisis parmi les paires restantes.
+     */
+    private static final List<Reel> BRONZE_DAMES_REELS = List.of(
+            simule(1, "2026-11-29T08:30", "OBC", "BBC T"),
+            simule(1, "2026-11-29T08:30", "ASCAB", "CYBOC"),
+            simule(1, "2026-11-29T08:30", "ASEA", "YOUNG BC"),
+            simule(1, "2026-11-29T08:30", "CITADELLE", "BEACH BASKET"),
+            reel(2, "2026-12-06T08:30", "OBC", 20, 41, "ASEA"),
+            reel(2, "2026-12-06T08:30", "ASCAB", 39, 16, "CITADELLE"),
+            reel(2, "2026-12-06T08:30", "BBC T", 74, 16, "YOUNG BC"),
+            reel(2, "2026-12-06T08:30", "CYBOC", 16, 8, "BEACH BASKET"),
+            reel(3, "2026-12-13T08:30", "CYBOC", 15, 50, "OBC"),
+            forfait(3, "2026-12-13T08:30", "BBC T", "BEACH BASKET", "BEACH BASKET"),
+            reel(3, "2026-12-13T08:30", "ASCAB", 38, 17, "YOUNG BC"),
+            reel(3, "2026-12-13T08:30", "ASEA", 53, 13, "CITADELLE"));
+    private static final String NOTE_BRONZE_DAMES = "Scores réels des 2e et 3e journées, publiés par la FIBB ; "
+            + "1re journée, feuilles de match et suite de la saison simulées.";
+
     /** Clubs du site de 2022-2023 renommés en 2026-2027 d'après la FIBB : nouveau sigle → {ancien sigle, nom}. */
     private static final Map<String, String[]> RENOMMES = Map.of(
             "HYPERSONICS", new String[]{"HYPER SONIC", "Hypersonics"},
@@ -246,15 +318,16 @@ public class SaisonDemo {
     }
 
     /**
-     * Un championnat de la saison : division, genre, nom, engagés, qualifiés, premier samedi simulé, nombre de phases
-     * (1 aller, 2 aller-retour, 3 aller-retour-aller), salles, matchs réels déjà connus (premières journées).
+     * Un championnat de la saison : division, genre, nom, engagés, qualifiés, premier samedi simulé (après les
+     * journées réelles), nombre de phases (1 aller, 2 aller-retour, 3 aller-retour-aller), salles, matchs réels déjà
+     * connus (premières journées) et note affichée sous le titre quand il y en a.
      */
     record Ligue(String division, String genre, String nom, List<Engage> engages, int qualifies, LocalDate debut,
-                 int phases, List<String> salles, List<Reel> reels) {
+                 int phases, List<String> salles, List<Reel> reels, String note) {
 
         Ligue(String division, String genre, String nom, List<Engage> engages, int qualifies, LocalDate debut,
               int phases, List<String> salles) {
-            this(division, genre, nom, engages, qualifies, debut, phases, salles, List.of());
+            this(division, genre, nom, engages, qualifies, debut, phases, salles, List.of(), null);
         }
     }
 
@@ -269,18 +342,19 @@ public class SaisonDemo {
         LocalDate samedi19Decembre = LocalDate.of(2026, 12, 19);
         List<Ligue> ligues = List.of(
                 new Ligue("N1", "HOMMES", "Ligue d'Or Hommes", OR_HOMMES, 8, samedi19Decembre, 2, List.of(DOME),
-                        OR_HOMMES_REELS),
+                        OR_HOMMES_REELS, NOTE_OR),
                 // Format annoncé par la FIBB : aller-retour-aller, demi-finales et finale entre les 4 premières.
                 new Ligue("N1", "DAMES", "Ligue d'Or Dames", OR_DAMES, 4, samedi19Decembre, 3, List.of(DOME),
-                        OR_DAMES_REELS),
+                        OR_DAMES_REELS, NOTE_OR),
                 new Ligue("N2", "HOMMES", "Ligue d'Argent Hommes", ARGENT_HOMMES, 8, samedi21Novembre, 2,
                         List.of(DOME, HALL_2)),
                 new Ligue("N2", "DAMES", "Ligue d'Argent Dames", ARGENT_DAMES, 4, samedi21Novembre, 2,
                         List.of(DOME, HALL_2)),
-                new Ligue("N3", "HOMMES", "Ligue de Bronze Hommes", BRONZE_HOMMES, 8, samedi21Novembre, 2,
-                        List.of(LYCEE_CLASSIQUE)),
-                new Ligue("N3", "DAMES", "Ligue de Bronze Dames", BRONZE_DAMES, 4, samedi28Novembre, 2,
-                        List.of(LYCEE_CLASSIQUE)),
+                // Ligue de Bronze : journées réelles jusqu'au 13 décembre, suite simulée à partir du 19.
+                new Ligue("N3", "HOMMES", "Ligue de Bronze Hommes", BRONZE_HOMMES, 8, samedi19Decembre, 2,
+                        List.of(LYCEE_CLASSIQUE), BRONZE_HOMMES_REELS, NOTE_BRONZE_HOMMES),
+                new Ligue("N3", "DAMES", "Ligue de Bronze Dames", BRONZE_DAMES, 4, samedi19Decembre, 2,
+                        List.of(LYCEE_CLASSIQUE), BRONZE_DAMES_REELS, NOTE_BRONZE_DAMES),
                 new Ligue("N4", "HOMMES", "Ligue de Platine Hommes", PLATINE_HOMMES, 4, samedi21Novembre, 2,
                         List.of(PARC_DES_SPORTS, HALL_2)),
                 // 24 équipes : une seule phase aller dans la démo (le format réel n'est pas encore publié).
@@ -419,8 +493,8 @@ public class SaisonDemo {
         List<List<int[]>> tours = toursReels.isEmpty() ? rotation(n) : completer(n, toursReels);
         int journees = tours.size() * ligue.phases();
         ecriture.competition(id, SAISON, division, genre, nom, journees, ligue.qualifies(), true, null);
-        if (!reels.isEmpty()) {
-            jdbc.sql("update competition set note = ? where id = ?").params(NOTE_OR, id).update();
+        if (ligue.note() != null) {
+            jdbc.sql("update competition set note = ? where id = ?").params(ligue.note(), id).update();
         }
         for (EquipeDemo e : equipes) {
             ecriture.participation(id, e.id(), null);
@@ -449,6 +523,14 @@ public class SaisonDemo {
                 LocalDateTime date;
                 if (reel != null) {
                     date = reel.date();
+                    if (reel.simule()) {
+                        reel = null; // journée non publiée : affiche et résultat de démonstration
+                    }
+                } else if (division.equals("N3") && !reels.isEmpty()) {
+                    // Suite de la Ligue de Bronze au Lycée classique, le dimanche sur quatre terrains : les Dames à
+                    // 8 h 30, les Hommes à 10 h 30 puis 12 h 30
+                    LocalDate jour = samedi.with(DayOfWeek.SUNDAY);
+                    date = jour.atTime(genre.equals("DAMES") ? LocalTime.of(8, 30) : LocalTime.of(k < 4 ? 10 : 12, 30));
                 } else if (!reels.isEmpty()) {
                     // Suite de la Ligue d'Or au Dôme : les Dames le samedi, les Hommes le dimanche
                     LocalDate jour = genre.equals("DAMES") ? samedi : samedi.with(DayOfWeek.SUNDAY);

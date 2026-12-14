@@ -31,7 +31,16 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   de démo). Score encore non publié : `reel(…, null, null, …)`, laissé « à saisir » au back-office. Suite de la saison
   complétée par `completer()` (chaque paire une fois par phase) à partir du week-end du 19 décembre : Hommes en
   aller-retour (22 journées), Dames en aller-retour-aller (21 journées, format FIBB). Note affichée sous le titre du
-  championnat : colonne `competition.note` (V4). Les autres ligues restent entièrement simulées.
+  championnat : colonne `competition.note` (V4), passée par `Ligue.note`.
+- Ligue de Bronze (Lycée classique, le dimanche, terrains 1 à 4) : **scores réels des journées 1 à 4 Hommes et 2-3
+  Dames** (`BRONZE_HOMMES_REELS`, `BRONZE_DAMES_REELS`, publiés jusqu'au 13 déc. 2026). La FIBB n'a publié que 5
+  matchs de la J1 Hommes et rien de la J2 Hommes (29 nov.) : les 3 + 7 matchs manquants sont déduits du classement
+  officiel après la J3 (victoires, points pour et contre : une seule solution), domicile et heure de démo ;
+  Youngsonics-OBCA (J2) n'a pas eu lieu (`reporte`). Le classement calculé après J3 retombe exactement sur l'officiel.
+  J1 Dames (29 nov.) non publiée : `simule(…)`, affiches choisies parmi les paires restantes, résultat de démo (dit
+  dans la note). J3 Dames : BBC T gagne par forfait de Beach Basket. « AEG » des affiches = AEC. Suite simulée à
+  partir du 20 déc. (Dames 8 h 30, Hommes 10 h 30 / 12 h 30). Les autres ligues (Argent, Platine, Espoirs) restent
+  entièrement simulées.
 - Clubs renommés depuis 2022-2023 (`RENOMMES`) : HYPER SONIC → Hypersonics, ABI SNIPER → ABI Snipers ; slugs
   `hypersonics-hommes`, `abi-snipers-hommes`. Pas d'autre doublon d'équipe (un club = Hommes, Dames, Espoirs…) ;
   seule question ouverte : « U16 » (Espoirs Hommes) et « U16/17 » (Ligue d'Argent Dames), peut-être la même structure.
@@ -176,6 +185,7 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   `lib/admin/serveur.ts` (lectures serveur, cookie relayé, `no-store`), `lib/admin/client.ts` (CSRF + nouvel essai),
   `components/admin/EditeurFeuille.tsx`. Après publication, `POST /admin/revalidation` (route Next) recalcule le
   cache du site. Pages jamais indexées.
-- Démo : le dernier week-end joué n'est publié qu'en N1 ; un brouillon par autre championnat (celui de N2 Hommes a
-  une faute de frappe : +2 paniers à 2 points sur la première ligne → publication bloquée), le reste à saisir.
+- Démo : le dernier week-end joué n'est publié qu'en Ligue d'Or et en Ligue de Bronze (vrais scores) ; un brouillon
+  par autre championnat (celui de N2 Hommes a une faute de frappe : +2 paniers à 2 points sur la première ligne →
+  publication bloquée), le reste à saisir.
   Journal amorcé (brouillons, publications N1). Après un changement de `SaisonDemo` : régénérer la base.
