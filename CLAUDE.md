@@ -24,11 +24,12 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
 - Équipes engagées, lieux et dates de reprise relevés sur https://www.facebook.com/fibbciv (classements Ligue d'Or
   J4/J5, programmes et résultats des autres ligues) : listes en tête de `SaisonDemo`. La lecture de Facebook demande
   une connexion (sans compte : 6 publications seulement).
-- Ligue d'Or : calendrier et **scores réels des journées 1 à 5** (`OR_HOMMES_REELS`, `OR_DAMES_REELS` dans
-  `SaisonDemo`, publiés par la FIBB jusqu'au 6 déc. 2026). Feuilles de match simulées pour retomber sur le vrai score
-  (`ajuster`), joueurs fictifs. Quatre matchs de la J5 Hommes (JCA-GLOBAL, FUSION-ABI, CBA-HYP, AZUR-ASA) sans score
-  publié : laissés « à saisir » au back-office, d'où ABC 1er au classement (5 matchs joués contre 4). Suite de la saison
-  complétée par `completer()` (chaque paire une fois par phase) à partir du week-end du 12 décembre : Hommes en
+- Ligue d'Or : calendrier et **scores réels des journées 1 à 6** (`OR_HOMMES_REELS`, `OR_DAMES_REELS` dans
+  `SaisonDemo`, publiés par la FIBB jusqu'au 13 déc. 2026, relevés match par match puis vérifiés sur les
+  récapitulatifs de journée). Feuilles de match simulées pour retomber sur le vrai score (`ajuster`), joueurs fictifs.
+  J6 Dames : NCA-GSPM gagné par forfait (`forfait(…)`, 20-0) et FBA-ABC reporté (`reporte(…)`, FBA à la WBLA ; heure
+  de démo). Score encore non publié : `reel(…, null, null, …)`, laissé « à saisir » au back-office. Suite de la saison
+  complétée par `completer()` (chaque paire une fois par phase) à partir du week-end du 19 décembre : Hommes en
   aller-retour (22 journées), Dames en aller-retour-aller (21 journées, format FIBB). Note affichée sous le titre du
   championnat : colonne `competition.note` (V4). Les autres ligues restent entièrement simulées.
 - Clubs renommés depuis 2022-2023 (`RENOMMES`) : HYPER SONIC → Hypersonics, ABI SNIPER → ABI Snipers ; slugs
@@ -84,7 +85,8 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
 - Moteur de stats dans le domaine (`models/stats`) : classement FIBA (2/1/0, départage D.1.3 récursif), évaluation,
   eFG%, TS%, leaders (≥ 40 % des matchs), records, tableau final déduit des matchs, contrôles des feuilles
   (`ControleFeuille` : ERREUR bloque la publication, ALERTE prévient).
-- Tests : `mvn test` (Testcontainers, Docker requis ; horloge figée au 2026-12-07 dans `TestcontainersConfiguration`).
+- Tests : `mvn test` (Testcontainers, Docker requis ; horloge figée au 2026-12-14 dans `TestcontainersConfiguration`,
+  lendemain de la dernière journée réelle : à avancer quand on ajoute une journée).
 - Java 17 : pas de `Math.clamp`, `List.getFirst()`… Écrire les fichiers Java contenant des `\` avec l'outil Write,
   pas avec un heredoc.
 

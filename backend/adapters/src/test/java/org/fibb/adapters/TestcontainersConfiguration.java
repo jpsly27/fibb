@@ -17,7 +17,7 @@ import java.time.ZoneId;
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
-    public static final Instant AUJOURDHUI = Instant.parse("2026-12-07T12:00:00Z");
+    public static final Instant AUJOURDHUI = Instant.parse("2026-12-14T12:00:00Z");
 
     @Bean
     @ServiceConnection

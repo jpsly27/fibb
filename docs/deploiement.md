@@ -133,6 +133,17 @@ Le back-office ne gère que les matchs : actualités et événements sont écrit
    l'API.
 3. `git push` (avec les fichiers de `data/web`), puis « Mettre à jour les contenus » une fois Render redéployé.
 
+### Ajouter les scores d'une journée de Ligue d'Or
+
+Les vrais résultats de la Ligue d'Or sont écrits dans
+`backend/adapters/src/main/java/org/fibb/adapters/imports/SaisonDemo.java`, listes `OR_HOMMES_REELS` et
+`OR_DAMES_REELS` : une ligne `reel(journée, "date", domicile, score, score, extérieur)` par match, `forfait(…)` ou
+`reporte(…)` au besoin. Avancez aussi la date de reprise de la suite simulée (`samedi19Decembre` dans `generer`).
+Les journées suivantes restent simulées et sont recalculées pour que chaque équipe rencontre toutes les autres.
+
+Les affiches simulées ne sont pas les vraies : ces scores ne se saisissent pas au back-office de la démo. Après le
+`git push` et le redéploiement Render, faites « Repartir de zéro ».
+
 ### Mettre à jour les contenus (actualités, événements, sélections, pages)
 
 Les matchs et les saisies du back-office ne sont pas touchés.

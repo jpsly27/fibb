@@ -123,16 +123,14 @@ class AdminApiTest {
         MockHttpSession session = connecter(emailStatisticien, motDePasseStatisticien);
         SemaineDto semaine = lire(mvc.perform(get(API + "/admin/semaine").session(session)).andReturn(), 200,
                 SemaineDto.class);
-        assertThat(semaine.debut()).hasToString("2026-11-30");
+        assertThat(semaine.debut()).hasToString("2026-12-07");
         assertThat(semaine.matchs()).extracting(LigneSemaineDto::etat)
                 .contains("PUBLIE", "BROUILLON", "A_SAISIR");
-        // Ligue d'Or : feuilles publiées le soir même, sauf les 4 matchs de la 5e journée Hommes dont la FIBB n'a pas
-        // encore publié le score.
+        // Ligue d'Or, 6e journée : résultats publiés le soir même (un forfait compris), FBA-ABC Dames reporté.
         assertThat(semaine.matchs()).filteredOn(l -> l.match().competitionId().startsWith("n1-dames"))
-                .extracting(LigneSemaineDto::etat).containsOnly("PUBLIE").hasSize(4);
+                .extracting(LigneSemaineDto::etat).containsExactlyInAnyOrder("PUBLIE", "PUBLIE", "PUBLIE", "REPORTE");
         assertThat(semaine.matchs()).filteredOn(l -> l.match().competitionId().startsWith("n1-hommes"))
-                .extracting(LigneSemaineDto::etat)
-                .containsExactlyInAnyOrder("PUBLIE", "PUBLIE", "A_SAISIR", "A_SAISIR", "A_SAISIR", "A_SAISIR");
+                .extracting(LigneSemaineDto::etat).containsOnly("PUBLIE").hasSize(6);
 
         // Le brouillon de N2 Hommes contient une faute de frappe : la publication est refusée.
         LigneSemaineDto bloque = semaine.matchs().stream().filter(l -> l.erreurs() > 0).findFirst().orElseThrow();
@@ -241,7 +239,7 @@ class AdminApiTest {
     @Test
     void l_administrateur_gere_le_calendrier() throws Exception {
         MockHttpSession statisticien = connecter(emailStatisticien, motDePasseStatisticien);
-        LigneSemaineDto aVenir = semaine(statisticien, "2026-12-12").matchs().stream()
+        LigneSemaineDto aVenir = semaine(statisticien, "2026-12-19").matchs().stream()
                 .filter(l -> l.etat().equals("A_VENIR") && l.match().competitionId().startsWith("n2-dames"))
                 .findFirst().orElseThrow();
         String url = API + "/admin/matchs/" + aVenir.match().id();
@@ -252,7 +250,7 @@ class AdminApiTest {
         assertThat(lire(mvc.perform(get(API + "/matchs/" + aVenir.match().id())).andReturn(), 200, FicheMatchDto.class)
                 .match().statut()).isEqualTo("REPORTE");
 
-        LocalDateTime nouvelle = LocalDateTime.of(2026, 12, 19, 18, 0);
+        LocalDateTime nouvelle = LocalDateTime.of(2027, 1, 9, 18, 0);
         assertThat(ecrire(put(url + "/programmation"), admin, new ProgrammationRequete(nouvelle, null))
                 .getResponse().getStatus()).isEqualTo(204);
         FicheMatchDto fiche = lire(mvc.perform(get(API + "/matchs/" + aVenir.match().id())).andReturn(), 200,

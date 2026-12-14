@@ -32,14 +32,14 @@ import java.util.Set;
  * Saison 2026-2027 de DÉMONSTRATION, sur la structure réelle relevée sur la page Facebook de la FIBB (octobre à
  * décembre 2026) : Ligue d'Or (N1), Ligue d'Argent (N2), Ligue de Bronze (N3) en Hommes et Dames, Ligue de Platine
  * (N4, Hommes seulement), championnat Espoirs garçons et filles. Les équipes engagées, les lieux et les dates de
- * reprise sont ceux annoncés par la FIBB. En Ligue d'Or, le calendrier et les scores des cinq premières journées sont
- * les vrais (publiés par la FIBB jusqu'au 6 déc. 2026) ; ailleurs, et pour la suite de la Ligue d'Or, les résultats
+ * reprise sont ceux annoncés par la FIBB. En Ligue d'Or, le calendrier et les scores des six premières journées sont
+ * les vrais (publiés par la FIBB jusqu'au 13 déc. 2026) ; ailleurs, et pour la suite de la Ligue d'Or, les résultats
  * sont simulés. Les feuilles de match sont toujours simulées (points = score, quarts-temps = score, 200 minutes par
  * équipe) et marquées demo = true : les joueurs sont fictifs, aucune performance inventée n'est attribuée à un vrai
  * joueur. Graine fixe : la même saison est générée à chaque import.
  * <p>
- * Le dernier week-end avant la date du jour montre le travail du lundi au back-office : la Ligue d'Or est saisie,
- * sauf les quatre matchs de la 5e journée Hommes dont la FIBB n'a pas encore publié le score ; dans chaque autre
+ * Le dernier week-end avant la date du jour montre le travail du lundi au back-office : la Ligue d'Or est saisie
+ * (scores publiés par la FIBB, dont un forfait et un match reporté chez les Dames) ; dans chaque autre
  * championnat, un match attend en brouillon (celui de la Ligue d'Argent Hommes contient une faute de frappe que les
  * contrôles bloquent) et les autres sont à saisir.
  */
@@ -106,18 +106,31 @@ public class SaisonDemo {
     private static final List<Engage> ESPOIRS_DAMES = List.of(e("INJS", 1.0), e("UA", 0.9), e("UE3A", 0.98),
             e("NCA", 1.0), e("CSA T", 1.08), e("VOLTAIRE", 0.86), e("FBA", 1.04), e("SOA", 1.1));
 
-    /** Match de Ligue d'Or publié par la FIBB ; score null : résultat pas encore publié. */
+    /**
+     * Match de Ligue d'Or publié par la FIBB ; score null : résultat pas encore publié. {@code forfaitDe} : sigle de
+     * l'équipe déclarée forfait (score 20-0, règlement FIBA) ; {@code reporte} : match reporté sans nouvelle date.
+     */
     record Reel(int journee, LocalDateTime date, String domicile, Integer scoreDomicile, Integer scoreExterieur,
-                String exterieur) {
+                String exterieur, String forfaitDe, boolean reporte) {
     }
 
     private static Reel reel(int journee, String date, String domicile, Integer sd, Integer se, String exterieur) {
-        return new Reel(journee, LocalDateTime.parse(date), domicile, sd, se, exterieur);
+        return new Reel(journee, LocalDateTime.parse(date), domicile, sd, se, exterieur, null, false);
+    }
+
+    private static Reel forfait(int journee, String date, String domicile, String exterieur, String forfaitDe) {
+        boolean domicileForfait = forfaitDe.equals(domicile);
+        return new Reel(journee, LocalDateTime.parse(date), domicile, domicileForfait ? 0 : 20, domicileForfait ? 20 : 0,
+                exterieur, forfaitDe, false);
+    }
+
+    private static Reel reporte(int journee, String date, String domicile, String exterieur) {
+        return new Reel(journee, LocalDateTime.parse(date), domicile, null, null, exterieur, null, true);
     }
 
     /**
-     * Ligue d'Or Hommes, journées 1 à 5 (page Facebook de la FIBB, résultats et classement officiel après la 4e
-     * journée). Heures : celles du programme quand la FIBB les donne (5e journée), sinon heures de démo.
+     * Ligue d'Or Hommes, journées 1 à 6 (page Facebook de la FIBB : résultats match par match et récapitulatifs des
+     * journées). Heures : celles du programme quand la FIBB les donne (5e et 6e journées), sinon heures de démo.
      */
     private static final List<Reel> OR_HOMMES_REELS = List.of(
             reel(1, "2026-11-01T13:00", "CBA", 66, 75, "SOA"),
@@ -145,12 +158,21 @@ public class SaisonDemo {
             reel(4, "2026-11-29T15:00", "INJS", 62, 67, "HYPERSONICS"),
             reel(4, "2026-11-29T17:00", "ABI SNIPERS", 53, 54, "AZUR"),
             reel(5, "2026-12-06T09:00", "WARRIORS", 50, 59, "INJS"),
-            reel(5, "2026-12-06T11:00", "JCA", null, null, "GLOBAL"),
-            reel(5, "2026-12-06T13:00", "FUSION", null, null, "ABI SNIPERS"),
-            reel(5, "2026-12-06T15:00", "CBA", null, null, "HYPERSONICS"),
+            reel(5, "2026-12-06T11:00", "JCA", 72, 43, "GLOBAL"),
+            reel(5, "2026-12-06T13:00", "FUSION", 56, 69, "ABI SNIPERS"),
+            reel(5, "2026-12-06T15:00", "CBA", 42, 56, "HYPERSONICS"),
             reel(5, "2026-12-06T17:00", "SOA", 65, 69, "ABC"),
-            reel(5, "2026-12-06T19:00", "AZUR", null, null, "ASA"));
-    /** Ligue d'Or Dames, journées 1 à 5 (page Facebook de la FIBB). */
+            reel(5, "2026-12-06T19:00", "AZUR", 62, 77, "ASA"),
+            reel(6, "2026-12-12T15:30", "INJS", 54, 69, "AZUR"),
+            reel(6, "2026-12-12T17:30", "ASA", 77, 48, "ABI SNIPERS"),
+            reel(6, "2026-12-12T19:30", "HYPERSONICS", 73, 67, "SOA"),
+            reel(6, "2026-12-13T13:30", "CBA", 79, 56, "WARRIORS"),
+            reel(6, "2026-12-13T15:30", "GLOBAL", 51, 76, "FUSION"),
+            reel(6, "2026-12-13T17:30", "ABC", 59, 58, "JCA"));
+    /**
+     * Ligue d'Or Dames, journées 1 à 6 (page Facebook de la FIBB). 6e journée : NCA gagne par forfait de GSPM ;
+     * FBA-ABC reporté (FBA dispute la WBLA en Égypte), heure de démo.
+     */
     private static final List<Reel> OR_DAMES_REELS = List.of(
             reel(1, "2026-11-01T09:00", "DIGITAL", 49, 85, "NCA"),
             reel(1, "2026-11-01T11:00", "INJS", 47, 56, "CSA T"),
@@ -171,8 +193,12 @@ public class SaisonDemo {
             reel(5, "2026-12-02T13:00", "CSA T", 36, 109, "FBA"),
             reel(5, "2026-12-02T15:00", "NCA", 45, 63, "SOA"),
             reel(5, "2026-12-02T17:00", "GSPM", 70, 74, "DIGITAL"),
-            reel(5, "2026-12-02T19:00", "ABC", 55, 34, "INJS"));
-    private static final String NOTE_OR = "Scores réels des cinq premières journées, publiés par la FIBB ; feuilles de "
+            reel(5, "2026-12-02T19:00", "ABC", 55, 34, "INJS"),
+            reel(6, "2026-12-12T11:30", "SOA", 62, 33, "CSA T"),
+            reel(6, "2026-12-12T13:30", "DIGITAL", 38, 61, "INJS"),
+            forfait(6, "2026-12-13T11:30", "NCA", "GSPM", "GSPM"),
+            reporte(6, "2026-12-13T09:30", "FBA", "ABC"));
+    private static final String NOTE_OR = "Scores réels des six premières journées, publiés par la FIBB ; feuilles de "
             + "match et suite de la saison simulées.";
 
     /** Clubs du site de 2022-2023 renommés en 2026-2027 d'après la FIBB : nouveau sigle → {ancien sigle, nom}. */
@@ -239,13 +265,13 @@ public class SaisonDemo {
         // mi-novembre, Espoirs le 21 novembre (filles le 29).
         LocalDate samedi21Novembre = LocalDate.of(2026, 11, 21);
         LocalDate samedi28Novembre = LocalDate.of(2026, 11, 28);
-        // Ligue d'Or : journées 1 à 5 réelles ; la suite (dates de démo) reprend le week-end du 12 décembre.
-        LocalDate samedi12Decembre = LocalDate.of(2026, 12, 12);
+        // Ligue d'Or : journées 1 à 6 réelles ; la suite (dates de démo) reprend le week-end du 19 décembre.
+        LocalDate samedi19Decembre = LocalDate.of(2026, 12, 19);
         List<Ligue> ligues = List.of(
-                new Ligue("N1", "HOMMES", "Ligue d'Or Hommes", OR_HOMMES, 8, samedi12Decembre, 2, List.of(DOME),
+                new Ligue("N1", "HOMMES", "Ligue d'Or Hommes", OR_HOMMES, 8, samedi19Decembre, 2, List.of(DOME),
                         OR_HOMMES_REELS),
                 // Format annoncé par la FIBB : aller-retour-aller, demi-finales et finale entre les 4 premières.
-                new Ligue("N1", "DAMES", "Ligue d'Or Dames", OR_DAMES, 4, samedi12Decembre, 3, List.of(DOME),
+                new Ligue("N1", "DAMES", "Ligue d'Or Dames", OR_DAMES, 4, samedi19Decembre, 3, List.of(DOME),
                         OR_DAMES_REELS),
                 new Ligue("N2", "HOMMES", "Ligue d'Argent Hommes", ARGENT_HOMMES, 8, samedi21Novembre, 2,
                         List.of(DOME, HALL_2)),
@@ -435,6 +461,17 @@ public class SaisonDemo {
                 boolean joue = date.toLocalDate().isBefore(aujourdhui);
                 boolean dernierWeekEnd = joue && !date.toLocalDate().isBefore(aujourdhui.minusDays(7));
                 nombre++;
+                if (reel != null && reel.reporte()) {
+                    ecriture.rencontre(id, "SAISON_REGULIERE", j + 1, "Journée " + (j + 1), date, salle, dom.id(), ext.id(),
+                            "REPORTE", null, null, null, true, null);
+                    continue;
+                }
+                if (reel != null && reel.forfaitDe() != null) {
+                    long forfait = reel.forfaitDe().equals(dom.sigle()) ? dom.id() : ext.id();
+                    ecriture.rencontre(id, "SAISON_REGULIERE", j + 1, "Journée " + (j + 1), date, salle, dom.id(), ext.id(),
+                            "FORFAIT", reel.scoreDomicile(), reel.scoreExterieur(), forfait, true, null);
+                    continue;
+                }
                 if (reel != null && reel.scoreDomicile() == null) {
                     // Score pas encore publié par la FIBB : à saisir au back-office
                     ecriture.rencontre(id, "SAISON_REGULIERE", j + 1, "Journée " + (j + 1), date, salle, dom.id(), ext.id(),

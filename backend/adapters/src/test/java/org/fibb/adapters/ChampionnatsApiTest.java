@@ -99,9 +99,37 @@ class ChampionnatsApiTest {
             assertThat(m.scoreDomicile()).isEqualTo(66);
             assertThat(m.scoreExterieur()).isEqualTo(75);
         });
+        List<MatchDto> journee6 = lire("/competitions/" + N1_HOMMES + "/matchs?journee=6", new TypeReference<>() {
+        });
+        assertThat(journee6).hasSize(6).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("ABC");
+            assertThat(m.exterieur().nomCourt()).isEqualTo("JCA");
+            assertThat(m.scoreDomicile()).isEqualTo(59);
+            assertThat(m.scoreExterieur()).isEqualTo(58);
+        });
+        ClassementDto hommes = lire("/competitions/" + N1_HOMMES + "/classement", ClassementDto.class);
+        assertThat(hommes.groupes().get(0).lignes().get(0)).satisfies(l -> {
+            assertThat(l.equipe().nomCourt()).isEqualTo("HYPERSONICS");
+            assertThat(l.victoires()).isEqualTo(6);
+            assertThat(l.defaites()).isZero();
+        });
+
+        // 6e journée Dames : NCA gagne par forfait de GSPM, FBA-ABC reporté.
+        List<MatchDto> dames6 = lire("/competitions/n1-dames-2026-2027/matchs?journee=6", new TypeReference<>() {
+        });
+        assertThat(dames6).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("NCA");
+            assertThat(m.statut()).isEqualTo("FORFAIT");
+            assertThat(m.scoreDomicile()).isEqualTo(20);
+            assertThat(m.forfaitEquipeId()).isEqualTo(m.exterieur().id());
+        }).anySatisfy(m -> {
+            assertThat(m.domicile().nomCourt()).isEqualTo("FBA");
+            assertThat(m.exterieur().nomCourt()).isEqualTo("ABC");
+            assertThat(m.statut()).isEqualTo("REPORTE");
+        });
         ClassementDto dames = lire("/competitions/n1-dames-2026-2027/classement", ClassementDto.class);
         assertThat(dames.groupes().get(0).lignes()).extracting(l -> l.equipe().nomCourt())
-                .startsWith("FBA", "ABC").endsWith("INJS");
+                .startsWith("SOA").endsWith("GSPM");
         CompetitionDto competition = lire("/competitions/n1-dames-2026-2027", CompetitionDto.class);
         assertThat(competition.resume().competition().journeesPrevues()).as("aller-retour-aller").isEqualTo(21);
         assertThat(competition.resume().matchsTotal()).isEqualTo(84);
