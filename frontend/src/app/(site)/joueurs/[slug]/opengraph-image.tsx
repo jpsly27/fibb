@@ -60,9 +60,15 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 16 }}>
             <div style={{ display: "flex", gap: 16 }}>
               <Stat valeur={nombre(s.moyennes.points)} libelle="points" accent />
-              <Stat valeur={nombre(s.moyennes.rebonds)} libelle="rebonds" />
-              <Stat valeur={nombre(s.moyennes.passes)} libelle="passes" />
-              <Stat valeur={nombre(s.moyennes.evaluation)} libelle="évaluation" />
+              {(s.totaux?.matchsDetailles ?? 0) > 0 ? (
+                <>
+                  <Stat valeur={nombre(s.moyennes.rebonds)} libelle="rebonds" />
+                  <Stat valeur={nombre(s.moyennes.passes)} libelle="passes" />
+                  <Stat valeur={nombre(s.moyennes.evaluation)} libelle="évaluation" />
+                </>
+              ) : (
+                <Stat valeur={String(s.totaux?.matchs ?? 0)} libelle="matchs" />
+              )}
             </div>
             <div style={{ display: "flex", fontSize: 24, color: "rgba(255,255,255,0.6)" }}>
               Moyennes par match · {s.competition.nom} {s.competition.saisonId}

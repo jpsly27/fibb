@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 
 /** Statistiques individuelles et collectives, leaders et records, à partir des matchs et des feuilles de match. */
@@ -40,18 +41,22 @@ public final class CalculStats {
 
     /**
      * Leaders d'une catégorie. Pour être classé, un joueur doit avoir joué au moins 40 % des matchs de son équipe
-     * dont la feuille est saisie (et respecter le seuil de tentatives des catégories d'adresse).
+     * dont la feuille est saisie (et respecter le seuil de tentatives des catégories d'adresse). Hors points, seules
+     * les feuilles complètes comptent : {@code feuillesParEquipe} est alors calculé sur celles-ci.
      */
     public static List<Leader> leaders(CategorieStat categorie, List<StatsJoueur> stats,
                                        Map<Long, Integer> feuillesParEquipe, int nombre) {
+        ToIntFunction<StatsJoueur> matchs = categorie.demandeFeuilleComplete()
+                ? s -> s.totaux().matchsDetailles() : StatsJoueur::matchs;
         List<StatsJoueur> classables = stats.stream()
-                .filter(s -> s.matchs() > 0)
-                .filter(s -> s.matchs() >= Math.max(1, (int) Math.ceil(0.4 * feuillesParEquipe.getOrDefault(s.equipeId(), 0))))
+                .filter(s -> matchs.applyAsInt(s) > 0)
+                .filter(s -> matchs.applyAsInt(s) >= Math.max(1,
+                        (int) Math.ceil(0.4 * feuillesParEquipe.getOrDefault(s.equipeId(), 0))))
                 .filter(s -> categorie.qualifie(s.totaux()))
                 .filter(s -> categorie.valeur(s.totaux()) != null)
                 .sorted(Comparator.comparingDouble((StatsJoueur s) -> CategorieStat.tri(categorie).applyAsDouble(s.totaux()))
                         .reversed()
-                        .thenComparing(StatsJoueur::matchs, Comparator.reverseOrder()))
+                        .thenComparing(s -> matchs.applyAsInt(s), Comparator.reverseOrder()))
                 .limit(nombre)
                 .toList();
         List<Leader> leaders = new ArrayList<>();
@@ -64,21 +69,24 @@ public final class CalculStats {
                 rang = i + 1;
             }
             precedent = v;
-            leaders.add(new Leader(rang, s.joueurId(), s.equipeId(), v, s.matchs()));
+            leaders.add(new Leader(rang, s.joueurId(), s.equipeId(), v, matchs.applyAsInt(s)));
         }
         return leaders;
     }
 
+    /** Leaders de toutes les catégories ; une catégorie absente des feuilles saisies n'a aucun leader. */
     public static Map<CategorieStat, List<Leader>> tousLesLeaders(List<StatsJoueur> stats,
-                                                                  Map<Long, Integer> feuillesParEquipe, int nombre) {
+                                                                  Collection<LigneStat> lignes, int nombre) {
+        Map<Long, Integer> feuilles = feuillesParEquipe(lignes);
+        Map<Long, Integer> completes = feuillesParEquipe(lignes.stream().filter(LigneStat::detaillee).toList());
         Map<CategorieStat, List<Leader>> res = new EnumMap<>(CategorieStat.class);
         for (CategorieStat c : CategorieStat.values()) {
-            res.put(c, leaders(c, stats, feuillesParEquipe, nombre));
+            res.put(c, leaders(c, stats, c.demandeFeuilleComplete() ? completes : feuilles, nombre));
         }
         return res;
     }
 
-    /** Nombre de matchs avec feuille saisie, par équipe. */
+    /** Nombre de matchs avec feuille saisie, par équipe (selon les lignes données). */
     public static Map<Long, Integer> feuillesParEquipe(Collection<LigneStat> lignes) {
         Map<Long, java.util.Set<Long>> m = new HashMap<>();
         for (LigneStat l : lignes) {
@@ -133,10 +141,15 @@ public final class CalculStats {
         return res;
     }
 
-    /** Équipe type d'une journée : les meilleures évaluations des matchs de cette journée. */
+    /**
+     * Équipe type d'une journée : les meilleures évaluations des matchs de cette journée ; les meilleurs marqueurs
+     * quand les feuilles ne donnent que les points.
+     */
     public static List<Performance> meilleursDeLaJournee(Collection<LigneStat> lignes, Map<Long, Match> matchs,
                                                          int nombre) {
-        return recordsIndividuels(lignes, matchs, nombre).getOrDefault(CategorieStat.EVALUATION, List.of());
+        CategorieStat critere = lignes.stream().anyMatch(LigneStat::detaillee)
+                ? CategorieStat.EVALUATION : CategorieStat.POINTS;
+        return recordsIndividuels(lignes, matchs, nombre).getOrDefault(critere, List.of());
     }
 
     /** Totaux d'une équipe sur chacun de ses matchs avec feuille, cumulés (attaque) et ceux de ses adversaires (défense). */

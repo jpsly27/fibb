@@ -65,6 +65,8 @@ export interface LigneSaisie {
   fautes?: number;
   fautesProvoquees?: number;
   plusMoins?: number;
+  /** Feuille « points par joueur » : seuls les points du joueur, le reste est ignoré. */
+  points?: number;
 }
 
 export interface Saisie {

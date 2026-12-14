@@ -135,4 +135,22 @@ class ControleSaisieTest {
         assertThat(EtatSaisie.de(SAMEDI, true, LUNDI)).isEqualTo(EtatSaisie.BROUILLON);
         assertThat(EtatSaisie.de(SAMEDI, false, SAMEDI.dateHeure().minusDays(1))).isEqualTo(EtatSaisie.A_VENIR);
     }
+
+    @Test
+    void une_feuille_points_par_joueur_se_publie() {
+        List<LigneStat> lignes = List.of(LigneStat.pointsSeulement(null, DOM, 100L, 40),
+                LigneStat.pointsSeulement(null, DOM, 101L, 21), LigneStat.pointsSeulement(null, EXT, 200L, 0),
+                LigneStat.pointsSeulement(null, EXT, 201L, 57));
+        SaisieFeuille s = new SaisieFeuille(StatutMatch.TERMINE, 61, 57, null, quarts(61, 57), lignes);
+        ControleSaisie.exigerValide(SAMEDI, s, Set.of(100L, 101L), Set.of(200L, 201L));
+        assertThat(ControleSaisie.verifier(SAMEDI, s, LUNDI)).isEmpty();
+    }
+
+    @Test
+    void une_feuille_ne_melange_pas_lignes_completes_et_points_seuls() {
+        List<LigneStat> lignes = List.of(ligne(DOM, 100L, 61), LigneStat.pointsSeulement(null, EXT, 200L, 57));
+        SaisieFeuille s = new SaisieFeuille(StatutMatch.TERMINE, 61, 57, null, quarts(61, 57), lignes);
+        assertThatThrownBy(() -> ControleSaisie.exigerValide(SAMEDI, s, Set.of(100L), Set.of(200L)))
+                .isInstanceOf(DonneesInvalidesException.class).hasMessageContaining("pas les deux");
+    }
 }

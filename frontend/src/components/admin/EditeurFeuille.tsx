@@ -9,6 +9,7 @@ import {
   CircleX,
   ClipboardList,
   Flag,
+  ListOrdered,
   Loader2,
   Lock,
   Minus,
@@ -17,6 +18,7 @@ import {
   Send,
   Trash2,
   Trophy,
+  type LucideIcon,
 } from "lucide-react";
 import { LogoEquipe } from "@/components/LogoEquipe";
 import { appel, ErreurAdmin, revaliderSite } from "@/lib/admin/client";
@@ -24,8 +26,8 @@ import type { EquipeFeuille, FeuilleSaisie, LigneSaisie, ResultatSaisie, Role, S
 import { heure, jourCourt, nomEquipe } from "@/lib/format";
 import type { Anomalie } from "@/lib/types";
 
-type Mode = "FEUILLE" | "SCORE" | "FORFAIT";
-type Champ = Exclude<keyof LigneSaisie, "equipeId" | "joueurId" | "titulaire" | "plusMoins">;
+type Mode = "FEUILLE" | "POINTS" | "SCORE" | "FORFAIT";
+type Champ = Exclude<keyof LigneSaisie, "equipeId" | "joueurId" | "titulaire" | "plusMoins" | "points">;
 
 /** Colonnes de la feuille de match FIBA, dans l'ordre du papier. */
 const colonnes: { cle: Champ; libelle: string; titre: string }[] = [
@@ -88,14 +90,36 @@ function points(l?: LigneForm): number {
   return 2 * n0(l.valeurs.tirs2Reussis) + 3 * n0(l.valeurs.tirs3Reussis) + n0(l.valeurs.lfReussis);
 }
 
+const types: Record<Mode, { valeur: Mode; libelle: string; icone: LucideIcon }> = {
+  FEUILLE: { valeur: "FEUILLE", libelle: "Feuille complète", icone: ClipboardList },
+  POINTS: { valeur: "POINTS", libelle: "Points par joueur", icone: ListOrdered },
+  SCORE: { valeur: "SCORE", libelle: "Score seul", icone: Trophy },
+  FORFAIT: { valeur: "FORFAIT", libelle: "Forfait", icone: Flag },
+};
+
+/** La feuille attendue dans le championnat en premier : complète en Ligue d'Or, points par joueur ailleurs. */
+function typesDeSaisie(feuillesDetaillees: boolean) {
+  const ordre: Mode[] = feuillesDetaillees ? ["FEUILLE", "POINTS", "SCORE", "FORFAIT"] : ["POINTS", "FEUILLE", "SCORE", "FORFAIT"];
+  return ordre.map((m) => types[m]);
+}
+
 function libellePeriode(numero: number): string {
   return numero <= 4 ? `Q${numero}` : `P${numero - 4}`;
 }
 
+/**
+ * Type de saisie à l'ouverture : celui de la saisie reprise, sinon celui du championnat (feuille complète en Ligue
+ * d'Or, points par joueur ailleurs).
+ */
 function modeInitial(f: FeuilleSaisie): Mode {
   if (f.saisie.statut === "FORFAIT") return "FORFAIT";
   if (f.source !== "NOUVELLE" && f.saisie.lignes.length === 0) return "SCORE";
-  return "FEUILLE";
+  if (f.saisie.lignes.length > 0) return f.saisie.lignes.some((l) => l.points != null) ? "POINTS" : "FEUILLE";
+  return f.competition.feuillesDetaillees ? "FEUILLE" : "POINTS";
+}
+
+function pointsInitiaux(f: FeuilleSaisie): Record<number, string> {
+  return Object.fromEntries(f.saisie.lignes.filter((l) => l.points != null).map((l) => [l.joueurId, texte(l.points)]));
 }
 
 function periodesInitiales(f: FeuilleSaisie): PeriodeForm[] {
@@ -141,6 +165,8 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
   const [forfait, setForfait] = useState<number | undefined>(feuille.saisie.forfaitEquipeId);
   const [periodes, setPeriodes] = useState<PeriodeForm[]>(() => periodesInitiales(feuille));
   const [lignes, setLignes] = useState<Record<number, LigneForm>>(() => lignesInitiales(feuille));
+  // Feuille « points par joueur » : points marqués par joueur, vide = pas entré en jeu.
+  const [pointsJoueurs, setPointsJoueurs] = useState<Record<number, string>>(() => pointsInitiaux(feuille));
 
   const [modifie, setModifie] = useState(false);
   const [controle, setControle] = useState<Controle>(() =>
@@ -159,7 +185,13 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
       .filter((p) => p.domicile !== "" || p.exterieur !== "")
       .map((p) => ({ numero: p.numero, domicile: nombre(p.domicile), exterieur: nombre(p.exterieur) }));
     const lignesSaisies: LigneSaisie[] =
-      mode !== "FEUILLE"
+      mode === "POINTS"
+        ? [domicile, exterieur].flatMap((eq) =>
+            eq.effectif
+              .filter((j) => (pointsJoueurs[j.joueur.id] ?? "") !== "")
+              .map((j) => ({ equipeId: eq.equipe.id, joueurId: j.joueur.id, points: n0(pointsJoueurs[j.joueur.id]) })),
+          )
+        : mode !== "FEUILLE"
         ? []
         : [domicile, exterieur].flatMap((eq) =>
             eq.effectif
@@ -182,7 +214,7 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
       periodes: saisies,
       lignes: lignesSaisies,
     };
-  }, [mode, forfait, periodes, lignes, scoreDom, scoreExt, domicile, exterieur]);
+  }, [mode, forfait, periodes, lignes, pointsJoueurs, scoreDom, scoreExt, domicile, exterieur]);
 
   // Contrôle en direct : 600 ms après la dernière frappe, la saisie part au serveur (mêmes règles qu'à la publication).
   const derniereSaisie = useRef(saisie);
@@ -228,6 +260,11 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
       const l = ls[joueurId] ?? { titulaire: false, valeurs: {} };
       return { ...ls, [joueurId]: { ...l, valeurs: { ...l.valeurs, [cle]: chiffres(valeur) } } };
     });
+    aChange();
+  }
+
+  function changerPoints(joueurId: number, valeur: string) {
+    setPointsJoueurs((ps) => ({ ...ps, [joueurId]: chiffres(valeur) }));
     aChange();
   }
 
@@ -335,13 +372,7 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
 
         {/* Type de saisie */}
         <div role="radiogroup" aria-label="Type de saisie" className="inline-flex flex-wrap gap-1 rounded-full bg-white p-1 ring-1 ring-ligne">
-          {(
-            [
-              { valeur: "FEUILLE", libelle: "Feuille complète", icone: ClipboardList },
-              { valeur: "SCORE", libelle: "Score seul", icone: Trophy },
-              { valeur: "FORFAIT", libelle: "Forfait", icone: Flag },
-            ] as const
-          ).map(({ valeur, libelle, icone: Icone }) => (
+          {typesDeSaisie(feuille.competition.feuillesDetaillees).map(({ valeur, libelle, icone: Icone }) => (
             <button
               key={valeur}
               type="button"
@@ -478,7 +509,7 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
         {mode === "SCORE" && (
           <p className="rounded-xl bg-white px-4 py-3 text-sm text-encre-douce ring-1 ring-ligne">
             Le score suffit pour mettre le classement à jour. Les statistiques individuelles du match s&apos;ajouteront
-            quand la feuille complète sera saisie.
+            quand la feuille de match sera saisie.
           </p>
         )}
 
@@ -529,6 +560,24 @@ export function EditeurFeuille({ feuille, role }: { feuille: FeuilleSaisie; role
             </p>
           )}
         </section>
+
+        {mode === "POINTS" && (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {[
+              { feuilleEquipe: domicile, score: scoreDom },
+              { feuilleEquipe: exterieur, score: scoreExt },
+            ].map(({ feuilleEquipe, score }) => (
+              <TablePoints
+                key={feuilleEquipe.equipe.id}
+                feuilleEquipe={feuilleEquipe}
+                score={score}
+                points={pointsJoueurs}
+                signales={joueursSignales}
+                onPoints={changerPoints}
+              />
+            ))}
+          </div>
+        )}
 
         {mode === "FEUILLE" &&
           [
@@ -849,6 +898,121 @@ function TableEquipe({
       <p className="border-t border-ligne px-5 py-2 text-xs text-encre-douce">
         R / T : réussis / tentés. Une ligne laissée vide = joueur qui n&apos;est pas entré en jeu. Flèches ↑ ↓ ou Entrée
         pour passer d&apos;un joueur à l&apos;autre dans la même colonne.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Feuille « points par joueur » (ligues sans FIBA LiveStats) : on recopie les points de chaque joueur entré en jeu,
+ * dans l'ordre des numéros, comme sur la feuille remplie à la main.
+ */
+function TablePoints({
+  feuilleEquipe,
+  score,
+  points,
+  signales,
+  onPoints,
+}: {
+  feuilleEquipe: EquipeFeuille;
+  score: string;
+  points: Record<number, string>;
+  signales: Map<number, Anomalie["gravite"]>;
+  onPoints: (joueurId: number, valeur: string) => void;
+}) {
+  const { equipe, effectif } = feuilleEquipe;
+  const joues = effectif.filter((j) => (points[j.joueur.id] ?? "") !== "");
+  const total = joues.reduce((s, j) => s + n0(points[j.joueur.id]), 0);
+  const accord = score !== "" && joues.length > 0 ? total === Number(score) : null;
+
+  return (
+    <section className="overflow-hidden rounded-xl border border-ligne bg-white">
+      <h2 className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ligne px-5 py-3">
+        <span className="flex min-w-0 items-center gap-2.5">
+          <LogoEquipe equipe={equipe} taille={32} />
+          <span className="titre truncate text-2xl font-bold italic">{equipe.nom}</span>
+        </span>
+        <span className="ml-auto flex flex-wrap items-center gap-3 text-sm">
+          <span className="text-encre-douce">
+            {joues.length} joueur{joues.length > 1 ? "s" : ""}
+          </span>
+          {accord !== null && (
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                accord ? "bg-vert-doux text-vert" : "bg-rouge-doux text-rouge"
+              }`}
+            >
+              {accord ? <Check className="size-3.5" aria-hidden /> : <CircleX className="size-3.5" aria-hidden />}
+              {total} pts {accord ? "= score" : `≠ score (${score})`}
+            </span>
+          )}
+        </span>
+      </h2>
+      <table className="w-full text-sm">
+        <caption className="sr-only">Points marqués par les joueurs de {equipe.nom}</caption>
+        <thead>
+          <tr className="border-b border-ligne text-xs text-encre-douce">
+            <th scope="col" className="w-12 py-2 pl-5 text-left font-semibold">
+              N°
+            </th>
+            <th scope="col" className="py-2 pl-2 text-left font-semibold">
+              Joueur
+            </th>
+            <th scope="col" className="w-24 py-2 pr-5 font-bold text-encre">
+              PTS
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {effectif.map((j, indice) => {
+            const valeur = points[j.joueur.id] ?? "";
+            const signal = signales.get(j.joueur.id);
+            const fond = signal === "ERREUR" ? "bg-rouge-doux" : signal === "ALERTE" ? "bg-ambre-doux" : "";
+            return (
+              <tr
+                key={j.joueur.id}
+                id={`joueur-${j.joueur.id}`}
+                className={`scroll-mt-28 border-b border-ligne/70 ${fond} ${valeur === "" ? "text-encre-douce" : ""}`}
+              >
+                <td className="titre chiffres py-1 pl-5 text-base font-bold">{j.numero ?? "–"}</td>
+                <th scope="row" className="py-1 pl-2 text-left font-medium">
+                  <span className="block max-w-64 truncate" title={j.joueur.nom}>
+                    {j.joueur.nom}
+                  </span>
+                </th>
+                <td className="py-1 pr-5 text-center">
+                  <input
+                    inputMode="numeric"
+                    aria-label={`Points de ${j.joueur.nom}`}
+                    value={valeur}
+                    onChange={(e) => onPoints(j.joueur.id, e.target.value)}
+                    onFocus={(e) => e.currentTarget.select()}
+                    onKeyDown={naviguer}
+                    data-equipe={equipe.id}
+                    data-ligne={indice}
+                    data-colonne="points"
+                    className="champ titre w-16 text-lg font-bold"
+                  />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+        <tfoot>
+          <tr className="bg-surface-douce font-semibold">
+            <td className="py-2 pl-5" />
+            <th scope="row" className="py-2 pl-2 text-left">
+              Total équipe
+            </th>
+            <td className={`titre chiffres py-2 pr-5 text-center text-lg font-bold ${accord === false ? "text-rouge" : ""}`}>
+              {total}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+      <p className="border-t border-ligne px-5 py-2 text-xs text-encre-douce">
+        Une case vide = joueur qui n&apos;est pas entré en jeu ; 0 = entré en jeu sans marquer. Flèches ↑ ↓ ou Entrée
+        pour passer au joueur suivant.
       </p>
     </section>
   );

@@ -4,8 +4,12 @@ import { nomEquipe, pct, signe, tirs } from "@/lib/format";
 import { LogoEquipe } from "./LogoEquipe";
 import { BadgeDemo } from "./BandeauDemo";
 
-/** Feuille de match d'une équipe (box score) avec la ligne des totaux. */
+/**
+ * Feuille de match d'une équipe (box score) avec la ligne des totaux. Feuille « points par joueur » (ligues sans
+ * statistiques complètes) : seuls les points de chaque joueur.
+ */
 export function FeuilleMatch({ feuille }: { feuille: FeuilleEquipe }) {
+  if (!feuille.joueurs.some((l) => l.detaillee)) return <FeuillePoints feuille={feuille} />;
   const t = feuille.totaux;
   return (
     <section>
@@ -104,6 +108,53 @@ export function FeuilleMatch({ feuille }: { feuille: FeuilleEquipe }) {
               </tr>
             </tfoot>
           )}
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function FeuillePoints({ feuille }: { feuille: FeuilleEquipe }) {
+  const joueurs = [...feuille.joueurs].sort((a, b) => b.points - a.points);
+  return (
+    <section>
+      <h3 className="titre mb-3 flex items-center gap-3 text-2xl font-bold italic">
+        <LogoEquipe equipe={feuille.equipe} taille={32} />
+        {feuille.equipe.nomClub ?? nomEquipe(feuille.equipe)}
+      </h3>
+      <div className="defile rounded-xl border border-ligne">
+        <table className="table-stats text-sm">
+          <thead>
+            <tr>
+              <th className="gauche">#</th>
+              <th className="gauche">Joueur</th>
+              <th className="tri" title="Points">
+                Pts
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {joueurs.map((l) => (
+              <tr key={l.joueur.id}>
+                <td className="gauche chiffres">{l.numero ?? ""}</td>
+                <td className="gauche">
+                  <Link href={`/joueurs/${l.joueur.slug}`} className="font-semibold hover:text-orange-fonce">
+                    {l.joueur.nom}
+                  </Link>
+                  {l.joueur.demo && <BadgeDemo className="ml-1.5" />}
+                </td>
+                <td className="tri">{l.points}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="bg-surface-douce font-bold">
+              <td className="gauche" colSpan={2}>
+                Équipe
+              </td>
+              <td className="tri">{joueurs.reduce((s, l) => s + l.points, 0)}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>

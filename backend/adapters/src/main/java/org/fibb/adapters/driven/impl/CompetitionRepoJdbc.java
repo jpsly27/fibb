@@ -34,7 +34,7 @@ public class CompetitionRepoJdbc implements CompetitionRepo {
     private static final RowMapper<Competition> COMPETITION_MAPPER = (rs, i) -> new Competition(rs.getString("id"),
             rs.getString("saison_id"), Division.valueOf(rs.getString("division")), Genre.valueOf(rs.getString("genre")),
             rs.getString("nom"), (Integer) rs.getObject("journees_prevues"), rs.getInt("qualifies_playoffs"),
-            rs.getBoolean("demo"), rs.getString("note"));
+            rs.getBoolean("demo"), rs.getString("note"), rs.getBoolean("feuilles_detaillees"));
 
     private static final String MATCH = """
             select r.*, exists(select 1 from ligne_stat l where l.rencontre_id = r.id) as feuille
@@ -196,6 +196,6 @@ public class CompetitionRepoJdbc implements CompetitionRepo {
                 rs.getInt("tirs3_reussis"), rs.getInt("tirs3_tentes"), rs.getInt("lf_reussis"), rs.getInt("lf_tentes"),
                 rs.getInt("rebonds_offensifs"), rs.getInt("rebonds_defensifs"), rs.getInt("passes"),
                 rs.getInt("balles_perdues"), rs.getInt("interceptions"), rs.getInt("contres"), rs.getInt("fautes"),
-                rs.getInt("fautes_provoquees"), (Integer) rs.getObject("plus_moins"));
+                rs.getInt("fautes_provoquees"), (Integer) rs.getObject("plus_moins"), (Integer) rs.getObject("points"));
     }
 }

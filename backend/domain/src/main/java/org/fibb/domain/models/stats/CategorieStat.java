@@ -6,7 +6,8 @@ import org.fibb.domain.models.competitions.LigneStat;
 
 /**
  * Catégories de leaders et de records. Pour les moyennes, {@link #valeur} lit les totaux d'un joueur ;
- * pour les records sur un match, {@link #surMatch} lit une ligne de feuille de match.
+ * pour les records sur un match, {@link #surMatch} lit une ligne de feuille de match. Seuls les points existent sur
+ * une feuille « points par joueur » : les autres catégories ne lisent que les feuilles complètes.
  */
 public enum CategorieStat {
     POINTS("Points", "pts", false),
@@ -43,17 +44,25 @@ public enum CategorieStat {
         return pourcentage;
     }
 
+    /** Catégorie qui demande une feuille complète (toutes sauf les points). */
+    public boolean demandeFeuilleComplete() {
+        return this != POINTS;
+    }
+
     /** Valeur d'un joueur sur la saison : moyenne par match, ou pourcentage. Null si non classable. */
     public Double valeur(Totaux t) {
+        if (demandeFeuilleComplete() && !t.detaille()) {
+            return null;
+        }
         return switch (this) {
             case POINTS -> t.parMatch(t.points());
-            case REBONDS -> t.parMatch(t.rebonds());
-            case PASSES -> t.parMatch(t.passes());
-            case INTERCEPTIONS -> t.parMatch(t.interceptions());
-            case CONTRES -> t.parMatch(t.contres());
-            case EVALUATION -> t.parMatch(t.evaluation());
-            case TROIS_POINTS -> t.parMatch(t.tirs3Reussis());
-            case MINUTES -> t.parMatch(t.minutes());
+            case REBONDS -> t.parMatchDetaille(t.rebonds());
+            case PASSES -> t.parMatchDetaille(t.passes());
+            case INTERCEPTIONS -> t.parMatchDetaille(t.interceptions());
+            case CONTRES -> t.parMatchDetaille(t.contres());
+            case EVALUATION -> t.parMatchDetaille(t.evaluation());
+            case TROIS_POINTS -> t.parMatchDetaille(t.tirs3Reussis());
+            case MINUTES -> t.parMatchDetaille(t.minutes());
             case PCT_TIRS -> t.pctTirs();
             case PCT_3PTS -> t.pct3();
             case PCT_LF -> t.pctLf();
@@ -66,15 +75,21 @@ public enum CategorieStat {
      */
     public boolean qualifie(Totaux t) {
         return switch (this) {
-            case PCT_TIRS -> t.tirsReussis() >= 2.5 * t.matchs();
-            case PCT_3PTS -> t.tirs3Reussis() >= 0.8 * t.matchs();
-            case PCT_LF -> t.lfReussis() >= 1.2 * t.matchs();
+            case PCT_TIRS -> t.tirsReussis() >= 2.5 * t.matchsDetailles();
+            case PCT_3PTS -> t.tirs3Reussis() >= 0.8 * t.matchsDetailles();
+            case PCT_LF -> t.lfReussis() >= 1.2 * t.matchsDetailles();
             default -> true;
         };
     }
 
-    /** Valeur sur un match (records). Null pour les pourcentages, non retenus comme records. */
+    /**
+     * Valeur sur un match (records). Null pour les pourcentages, non retenus comme records, et pour une catégorie
+     * absente de la feuille (« points par joueur »).
+     */
     public Integer surMatch(LigneStat l) {
+        if (demandeFeuilleComplete() && !l.detaillee()) {
+            return null;
+        }
         ToIntFunction<LigneStat> f = switch (this) {
             case POINTS -> LigneStat::points;
             case REBONDS -> LigneStat::rebonds;

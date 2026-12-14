@@ -70,6 +70,10 @@ public final class ControleSaisie {
                 throw new DonneesInvalidesException("PERIODES_INVALIDES", "Les périodes doivent se suivre (Q1, Q2…).");
             }
         }
+        if (s.lignes().stream().map(LigneStat::detaillee).distinct().count() > 1) {
+            throw new DonneesInvalidesException("FEUILLE_MIXTE",
+                    "Une feuille est soit complète, soit « points par joueur » : pas les deux à la fois.");
+        }
         Set<Long> vus = new HashSet<>();
         for (LigneStat l : s.lignes()) {
             Set<Long> effectif = Objects.equals(l.equipeId(), m.domicileId()) ? effectifDomicile
@@ -82,6 +86,10 @@ public final class ControleSaisie {
             if (!vus.add(l.joueurId())) {
                 throw new DonneesInvalidesException("JOUEUR_EN_DOUBLE", "Un joueur figure deux fois sur la feuille.",
                         Map.of("joueurId", String.valueOf(l.joueurId())));
+            }
+            if (!l.detaillee() && horsBornes(l.pointsSeuls(), VALEUR_MAX)) {
+                throw new DonneesInvalidesException("VALEUR_INVALIDE",
+                        "Points invalides (entre 0 et " + VALEUR_MAX + ").");
             }
             if (horsBornes(l.minutes(), MINUTES_MAX)) {
                 throw new DonneesInvalidesException("VALEUR_INVALIDE",

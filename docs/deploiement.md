@@ -145,6 +145,22 @@ Les journées suivantes restent simulées et sont recalculées pour que chaque �
 Les affiches simulées ne sont pas les vraies : ces scores ne se saisissent pas au back-office de la démo. Après le
 `git push` et le redéploiement Render, faites « Repartir de zéro ».
 
+### Feuilles « points par joueur » (hors Ligue d'Or)
+
+Hors Ligue d'Or, la feuille de match fournie par la fédération ne donne que les points de chaque joueur. Une
+compétition a donc un type de feuille par défaut (colonne `competition.feuilles_detaillees`, migration `V5`) : `true`
+en Ligue d'Or (feuille complète FIBA LiveStats), `false` ailleurs dans la démo. Au back-office, l'éditeur propose
+alors d'abord « Points par joueur » : points de chaque joueur et quarts-temps, publication bloquée si le total ne
+donne pas le score. Le site n'affiche que ce qui existe : points, moyenne, meilleurs marqueurs et records de points,
+sans rebonds ni évaluation à zéro. Pour changer le type par défaut d'un championnat (si la fédération fournit un
+jour la feuille FIBA complète) :
+
+```sql
+update competition set feuilles_detaillees = true where id = 'n2-hommes-2026-2027';
+```
+
+Les feuilles déjà publiées gardent leur forme ; l'éditeur permet de choisir l'autre type match par match.
+
 ### Mettre à jour les contenus (actualités, événements, sélections, pages)
 
 Les matchs et les saisies du back-office ne sont pas touchés.

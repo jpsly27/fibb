@@ -78,7 +78,7 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
 - Java 17, Spring Boot 4.1, Maven multi-module `domain` (Java pur) + `adapters`, architecture hexagonale (mêmes
   conventions qu'etudiants-ci / mon-resto) : `@DomaineService` + transaction par appel de service (AOP).
 - Accès aux données en **Spring JDBC (JdbcClient)**, pas de JPA. PostgreSQL 16 + Flyway (`V1__championnats`,
-  `V2__contenus`, `V3__back_office`). Jackson 3 (`tools.jackson`).
+  `V2__contenus`, `V3__back_office`, `V4` note de championnat, `V5__feuilles_points`). Jackson 3 (`tools.jackson`).
 - Ports : API **8086**, PostgreSQL **5436** (`docker compose up -d` à la racine du dépôt), frontend **3002**.
 - Lancer : configuration `fibb-api` du launch.json, ou `mvn -pl adapters -am spring-boot:run` depuis `backend/`.
   Swagger : http://localhost:8086/api/v1/docs/ui. Médias servis sous `/media/**` (cache 1 an, noms à empreinte).
@@ -94,6 +94,14 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
 - Moteur de stats dans le domaine (`models/stats`) : classement FIBA (2/1/0, départage D.1.3 récursif), évaluation,
   eFG%, TS%, leaders (≥ 40 % des matchs), records, tableau final déduit des matchs, contrôles des feuilles
   (`ControleFeuille` : ERREUR bloque la publication, ALERTE prévient).
+- Feuilles « points par joueur » (hors Ligue d'Or, la FIBB ne fournit que les points) : `LigneStat.pointsSeuls`
+  (colonne `ligne_stat.points`, V5 ; nul = ligne complète, `detaillee()`), `LigneStat.pointsSeulement(…)`. Une
+  feuille est soit complète, soit en points seuls (`FEUILLE_MIXTE`). `Totaux.matchsDetailles` : les points se
+  moyennent sur tous les matchs, le reste sur les seules feuilles complètes ; catégories autres que POINTS
+  (`demandeFeuilleComplete()`) sans valeur ni leader ni record sans feuille complète ; meilleurs de la journée à
+  l'évaluation, ou aux points si aucune feuille complète. `competition.feuilles_detaillees` (V5) : type proposé
+  d'abord par l'éditeur. Le site choisit ses colonnes d'après les données (`totaux.matchsDetailles > 0`,
+  `ligne.detaillee`), pas d'après la ligue : statistiques, équipe, joueur, feuille et carte de partage.
 - Tests : `mvn test` (Testcontainers, Docker requis ; horloge figée au 2026-12-14 dans `TestcontainersConfiguration`,
   lendemain de la dernière journée réelle : à avancer quand on ajoute une journée).
 - Java 17 : pas de `Math.clamp`, `List.getFirst()`… Écrire les fichiers Java contenant des `\` avec l'outil Write,
@@ -155,6 +163,8 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   listés à part), feuille de match `/admin/matchs/{id}` (feuille complète, score seul ou forfait 20-0), contrôles en
   direct (`ControleSaisie` + `ControleFeuille` : ERREUR bloque la publication, ALERTE prévient), brouillon invisible
   du site, publication → seuls `rencontre`, `periode`, `ligne_stat` sont écrits, tout le reste se recalcule.
+  Types de feuille (`EditeurFeuille`) : complète, points par joueur (`TablePoints` : numéro, joueur, points, total
+  comparé au score), score seul, forfait ; le type par défaut suit `competition.feuillesDetaillees`.
   Journal de toutes les actions (`/admin/journal`, historique par match).
 - Rôles : STATISTICIEN saisit et publie les nouveaux résultats ; ADMINISTRATEUR (secrétariat) corrige aussi un
   résultat publié, reporte et reprogramme. Règles dans le domaine (`SaisieService`), compte relu à chaque appel.
@@ -186,6 +196,7 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   `components/admin/EditeurFeuille.tsx`. Après publication, `POST /admin/revalidation` (route Next) recalcule le
   cache du site. Pages jamais indexées.
 - Démo : le dernier week-end joué n'est publié qu'en Ligue d'Or et en Ligue de Bronze (vrais scores) ; un brouillon
-  par autre championnat (celui de N2 Hommes a une faute de frappe : +2 paniers à 2 points sur la première ligne →
-  publication bloquée), le reste à saisir.
+  par autre championnat (celui de N2 Hommes a une faute de frappe : 4 points de trop sur la première ligne →
+  publication bloquée), le reste à saisir. Feuilles simulées complètes en Ligue d'Or seulement, réduites aux points
+  ailleurs (`feuillesCompletes`, `pointsSeulement` dans `SaisonDemo`).
   Journal amorcé (brouillons, publications N1). Après un changement de `SaisonDemo` : régénérer la base.

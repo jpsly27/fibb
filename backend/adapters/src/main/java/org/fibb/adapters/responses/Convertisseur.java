@@ -63,7 +63,7 @@ public final class Convertisseur {
         return c == null ? null
                 : new CompetitionRef(c.id(), c.nom(), c.saisonId(), c.division().name(), c.division().libelle(),
                 c.genre().name(), c.genre().libelle(), c.journeesPrevues(), c.qualifiesPlayoffs(), c.demo(),
-                c.note());
+                c.note(), c.feuillesDetaillees());
     }
 
     public static SaisonDto saison(Saison s) {
@@ -148,7 +148,7 @@ public final class Convertisseur {
     // ---- Statistiques -----------------------------------------------------------------------------------------
 
     public static TotauxDto totaux(Totaux t) {
-        return new TotauxDto(t.matchs(), t.titularisations(), t.minutes(), t.points(), t.tirsReussis(),
+        return new TotauxDto(t.matchs(), t.matchsDetailles(), t.titularisations(), t.minutes(), t.points(), t.tirsReussis(),
                 t.tirsTentes(), t.tirs2Reussis(), t.tirs2Tentes(), t.tirs3Reussis(), t.tirs3Tentes(), t.lfReussis(),
                 t.lfTentes(), t.rebondsOffensifs(), t.rebondsDefensifs(), t.rebonds(), t.passes(),
                 t.ballesPerdues(), t.interceptions(), t.contres(), t.fautes(), t.fautesProvoquees(), t.plusMoins(),
@@ -156,11 +156,13 @@ public final class Convertisseur {
                 t.pctEffectif(), t.pctReel());
     }
 
+    /** Moyennes par match : les points sur tous les matchs, le reste sur les seules feuilles complètes. */
     public static MoyennesDto moyennes(Totaux t) {
-        return new MoyennesDto(t.parMatch(t.minutes()), t.parMatch(t.points()), t.parMatch(t.rebonds()),
-                t.parMatch(t.rebondsOffensifs()), t.parMatch(t.passes()), t.parMatch(t.interceptions()),
-                t.parMatch(t.contres()), t.parMatch(t.ballesPerdues()), t.parMatch(t.fautes()),
-                t.parMatch(t.tirs3Reussis()), t.parMatch(t.evaluation()));
+        return new MoyennesDto(t.parMatchDetaille(t.minutes()), t.parMatch(t.points()), t.parMatchDetaille(t.rebonds()),
+                t.parMatchDetaille(t.rebondsOffensifs()), t.parMatchDetaille(t.passes()),
+                t.parMatchDetaille(t.interceptions()), t.parMatchDetaille(t.contres()),
+                t.parMatchDetaille(t.ballesPerdues()), t.parMatchDetaille(t.fautes()),
+                t.parMatchDetaille(t.tirs3Reussis()), t.parMatchDetaille(t.evaluation()));
     }
 
     public StatsJoueurDto stats(StatsJoueur s, Map<Long, Integer> numeros) {
@@ -239,7 +241,7 @@ public final class Convertisseur {
                 l.titulaire(), l.minutes(), l.points(), l.tirs2Reussis(), l.tirs2Tentes(), l.tirs3Reussis(),
                 l.tirs3Tentes(), l.lfReussis(), l.lfTentes(), l.rebondsOffensifs(), l.rebondsDefensifs(),
                 l.rebonds(), l.passes(), l.ballesPerdues(), l.interceptions(), l.contres(), l.fautes(),
-                l.fautesProvoquees(), l.plusMoins(), l.evaluation());
+                l.fautesProvoquees(), l.plusMoins(), l.evaluation(), l.detaillee());
     }
 
     public FicheMatchDto ficheMatch(Vues.FicheMatch f) {

@@ -11,8 +11,8 @@ import java.util.Objects;
 
 /**
  * Ce que le statisticien saisit pour un match : le résultat officiel (ou le forfait), les scores par période et la
- * feuille de match, une ligne par joueur. Les lignes sont facultatives : sans elles, le classement est à jour mais pas
- * les statistiques individuelles.
+ * feuille de match, une ligne par joueur : complète, ou les seuls points du joueur (feuille « points par joueur »).
+ * Les lignes sont facultatives : sans elles, le classement est à jour mais pas les statistiques individuelles.
  */
 public record SaisieFeuille(StatutMatch statut, Integer scoreDomicile, Integer scoreExterieur, Long forfaitEquipeId,
                             List<Periode> periodes, List<LigneStat> lignes) {

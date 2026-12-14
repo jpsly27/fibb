@@ -76,7 +76,8 @@ public final class ConvertisseurAdmin {
                 s.lignes().stream().map(l -> new LigneSaisieDto(l.equipeId(), l.joueurId(), l.titulaire(), l.minutes(),
                         l.tirs2Reussis(), l.tirs2Tentes(), l.tirs3Reussis(), l.tirs3Tentes(), l.lfReussis(),
                         l.lfTentes(), l.rebondsOffensifs(), l.rebondsDefensifs(), l.passes(), l.ballesPerdues(),
-                        l.interceptions(), l.contres(), l.fautes(), l.fautesProvoquees(), l.plusMoins())).toList());
+                        l.interceptions(), l.contres(), l.fautes(), l.fautesProvoquees(), l.plusMoins(),
+                        l.pointsSeuls())).toList());
     }
 
     public static SaisieFeuille saisie(SaisieDto d) {
@@ -93,7 +94,8 @@ public final class ConvertisseurAdmin {
                 .map(p -> new Periode(p.numero() == null ? -1 : p.numero(), n(p.domicile()), n(p.exterieur())))
                 .toList();
         List<LigneStat> lignes = d.lignes() == null ? List.of() : d.lignes().stream()
-                .map(l -> new LigneStat(null, l.equipeId(), l.joueurId(), Boolean.TRUE.equals(l.titulaire()),
+                .map(l -> l.points() != null ? LigneStat.pointsSeulement(null, l.equipeId(), l.joueurId(), l.points())
+                        : new LigneStat(null, l.equipeId(), l.joueurId(), Boolean.TRUE.equals(l.titulaire()),
                         n(l.minutes()), n(l.tirs2Reussis()), n(l.tirs2Tentes()), n(l.tirs3Reussis()),
                         n(l.tirs3Tentes()), n(l.lfReussis()), n(l.lfTentes()), n(l.rebondsOffensifs()),
                         n(l.rebondsDefensifs()), n(l.passes()), n(l.ballesPerdues()), n(l.interceptions()),

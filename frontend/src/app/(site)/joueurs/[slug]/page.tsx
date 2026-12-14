@@ -41,6 +41,13 @@ export default async function PageJoueur({ params }: Props) {
   const saison = f.saisons[0];
   const moy = saison?.moyennes;
   const journal = [...f.journal].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  // Hors Ligue d'Or, la feuille de match ne donne que les points : rebonds, passes, adresse… restent inconnus.
+  const detailSaison = (saison?.totaux?.matchsDetailles ?? 0) > 0;
+  const detailCarriere = f.saisons.some((s) => (s.totaux?.matchsDetailles ?? 0) > 0);
+  const detailJournal = journal.some((l) => l.stats.detaillee);
+  const recordSaison = saison
+    ? Math.max(0, ...journal.filter((l) => l.competitionId === saison.competition.id).map((l) => l.stats.points))
+    : 0;
 
   return (
     <>
@@ -85,12 +92,21 @@ export default async function PageJoueur({ params }: Props) {
             </p>
           </div>
           {moy && (
-            <dl className="grid grid-cols-4 gap-5 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-              <Moyenne libelle="Points" valeur={moy.points} />
-              <Moyenne libelle="Rebonds" valeur={moy.rebonds} />
-              <Moyenne libelle="Passes" valeur={moy.passes} />
-              <Moyenne libelle="Éval" valeur={moy.evaluation} />
-              <p className="col-span-4 text-center text-xs text-white/55">
+            <dl className={`grid gap-5 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 ${detailSaison ? "grid-cols-4" : "grid-cols-3"}`}>
+              <Moyenne libelle={detailSaison ? "Points" : "Points / match"} valeur={moy.points} />
+              {detailSaison ? (
+                <>
+                  <Moyenne libelle="Rebonds" valeur={moy.rebonds} />
+                  <Moyenne libelle="Passes" valeur={moy.passes} />
+                  <Moyenne libelle="Éval" valeur={moy.evaluation} />
+                </>
+              ) : (
+                <>
+                  <Total libelle="Points au total" valeur={saison.totaux?.points ?? 0} />
+                  <Total libelle="Record sur un match" valeur={recordSaison} />
+                </>
+              )}
+              <p className={`text-center text-xs text-white/55 ${detailSaison ? "col-span-4" : "col-span-3"}`}>
                 Moyennes {saison.competition.nom} {saison.competition.saisonId} · {saison.totaux?.matchs ?? 0} matchs
               </p>
             </dl>
@@ -112,20 +128,30 @@ export default async function PageJoueur({ params }: Props) {
                     <th className="gauche">Compétition</th>
                     <th className="gauche">Équipe</th>
                     <th>MJ</th>
-                    <th>Min</th>
+                    {detailCarriere && <th>Min</th>}
                     <th className="tri">Pts</th>
-                    <th>Reb</th>
-                    <th>Pd</th>
-                    <th>Int</th>
-                    <th>Ctr</th>
-                    <th>%Tirs</th>
-                    <th>%3pts</th>
-                    <th>%LF</th>
-                    <th>Éval</th>
+                    {detailCarriere ? (
+                      <>
+                        <th>Reb</th>
+                        <th>Pd</th>
+                        <th>Int</th>
+                        <th>Ctr</th>
+                        <th>%Tirs</th>
+                        <th>%3pts</th>
+                        <th>%LF</th>
+                        <th>Éval</th>
+                      </>
+                    ) : (
+                      <th title="Points marqués sur la saison">Total</th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
-                  {f.saisons.map((s, i) => (
+                  {f.saisons.map((s, i) => {
+                    // Saison à feuilles « points par joueur » : « – » pour ce qui n'est pas relevé.
+                    const ok = (s.totaux?.matchsDetailles ?? 0) > 0;
+                    const d = (v: React.ReactNode) => (ok ? v : "–");
+                    return (
                     <tr key={i}>
                       <td className="gauche">{s.competition.saisonId}</td>
                       <td className="gauche">
@@ -135,18 +161,25 @@ export default async function PageJoueur({ params }: Props) {
                       </td>
                       <td className="gauche">{nomEquipe(s.equipe)}</td>
                       <td>{s.totaux?.matchs ?? 0}</td>
-                      <td>{nombre(s.moyennes?.minutes)}</td>
+                      {detailCarriere && <td>{d(nombre(s.moyennes?.minutes))}</td>}
                       <td className="tri">{nombre(s.moyennes?.points)}</td>
-                      <td>{nombre(s.moyennes?.rebonds)}</td>
-                      <td>{nombre(s.moyennes?.passes)}</td>
-                      <td>{nombre(s.moyennes?.interceptions)}</td>
-                      <td>{nombre(s.moyennes?.contres)}</td>
-                      <td>{pct(s.totaux?.pctTirs)}</td>
-                      <td>{pct(s.totaux?.pct3)}</td>
-                      <td>{pct(s.totaux?.pctLf)}</td>
-                      <td>{nombre(s.moyennes?.evaluation)}</td>
+                      {detailCarriere ? (
+                        <>
+                          <td>{d(nombre(s.moyennes?.rebonds))}</td>
+                          <td>{d(nombre(s.moyennes?.passes))}</td>
+                          <td>{d(nombre(s.moyennes?.interceptions))}</td>
+                          <td>{d(nombre(s.moyennes?.contres))}</td>
+                          <td>{d(pct(s.totaux?.pctTirs))}</td>
+                          <td>{d(pct(s.totaux?.pct3))}</td>
+                          <td>{d(pct(s.totaux?.pctLf))}</td>
+                          <td>{d(nombre(s.moyennes?.evaluation))}</td>
+                        </>
+                      ) : (
+                        <td>{s.totaux?.points ?? 0}</td>
+                      )}
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -166,17 +199,21 @@ export default async function PageJoueur({ params }: Props) {
                       <th className="gauche">Date</th>
                       <th className="gauche">Adversaire</th>
                       <th className="gauche">Résultat</th>
-                      <th>Min</th>
+                      {detailJournal && <th>Min</th>}
                       <th className="tri">Pts</th>
-                      <th>Tirs</th>
-                      <th>3pts</th>
-                      <th>LF</th>
-                      <th>Reb</th>
-                      <th>Pd</th>
-                      <th>Int</th>
-                      <th>Ctr</th>
-                      <th>BP</th>
-                      <th>Éval</th>
+                      {detailJournal && (
+                        <>
+                          <th>Tirs</th>
+                          <th>3pts</th>
+                          <th>LF</th>
+                          <th>Reb</th>
+                          <th>Pd</th>
+                          <th>Int</th>
+                          <th>Ctr</th>
+                          <th>BP</th>
+                          <th>Éval</th>
+                        </>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
@@ -193,17 +230,26 @@ export default async function PageJoueur({ params }: Props) {
                             {l.scorePour}-{l.scoreContre}
                           </Link>
                         </td>
-                        <td>{l.stats.minutes}</td>
+                        {detailJournal && <td>{l.stats.detaillee ? l.stats.minutes : "–"}</td>}
                         <td className="tri">{l.stats.points}</td>
-                        <td>{tirs(l.stats.tirs2Reussis + l.stats.tirs3Reussis, l.stats.tirs2Tentes + l.stats.tirs3Tentes)}</td>
-                        <td>{tirs(l.stats.tirs3Reussis, l.stats.tirs3Tentes)}</td>
-                        <td>{tirs(l.stats.lfReussis, l.stats.lfTentes)}</td>
-                        <td>{l.stats.rebonds}</td>
-                        <td>{l.stats.passes}</td>
-                        <td>{l.stats.interceptions}</td>
-                        <td>{l.stats.contres}</td>
-                        <td>{l.stats.ballesPerdues}</td>
-                        <td>{l.stats.evaluation}</td>
+                        {detailJournal &&
+                          (l.stats.detaillee ? (
+                            <>
+                              <td>{tirs(l.stats.tirs2Reussis + l.stats.tirs3Reussis, l.stats.tirs2Tentes + l.stats.tirs3Tentes)}</td>
+                              <td>{tirs(l.stats.tirs3Reussis, l.stats.tirs3Tentes)}</td>
+                              <td>{tirs(l.stats.lfReussis, l.stats.lfTentes)}</td>
+                              <td>{l.stats.rebonds}</td>
+                              <td>{l.stats.passes}</td>
+                              <td>{l.stats.interceptions}</td>
+                              <td>{l.stats.contres}</td>
+                              <td>{l.stats.ballesPerdues}</td>
+                              <td>{l.stats.evaluation}</td>
+                            </>
+                          ) : (
+                            <td colSpan={9} className="text-encre-douce">
+                              points seulement
+                            </td>
+                          ))}
                       </tr>
                     ))}
                   </tbody>
@@ -227,6 +273,15 @@ function Moyenne({ libelle, valeur }: { libelle: string; valeur: number }) {
   return (
     <div className="text-center">
       <dd className="titre chiffres text-4xl font-extrabold">{nombre(valeur)}</dd>
+      <dt className="text-xs text-white/60">{libelle}</dt>
+    </div>
+  );
+}
+
+function Total({ libelle, valeur }: { libelle: string; valeur: number }) {
+  return (
+    <div className="text-center">
+      <dd className="titre chiffres text-4xl font-extrabold">{valeur}</dd>
       <dt className="text-xs text-white/60">{libelle}</dt>
     </div>
   );

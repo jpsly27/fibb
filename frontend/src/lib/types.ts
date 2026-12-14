@@ -34,6 +34,8 @@ export interface CompetitionRef {
   qualifiesPlayoffs: number;
   demo: boolean;
   note?: string;
+  /** Feuille de match attendue : complète (FIBA LiveStats) ou seulement les points de chaque joueur. */
+  feuillesDetaillees: boolean;
 }
 
 export interface Saison {
@@ -137,6 +139,8 @@ export interface Categorie {
 
 export interface Totaux {
   matchs: number;
+  /** Matchs à feuille complète : seuls à compter hors points (0 : seuls les points sont connus). */
+  matchsDetailles: number;
   titularisations: number;
   minutes: number;
   points: number;
@@ -291,6 +295,8 @@ export interface LigneStat {
   fautesProvoquees: number;
   plusMoins?: number;
   evaluation: number;
+  /** Ligne d'une feuille complète ; sinon seuls les points sont connus. */
+  detaillee: boolean;
 }
 
 export interface FeuilleEquipe {

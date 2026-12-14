@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import type { StatsEquipes, StatsJoueurs } from "@/lib/types";
 import { LogoEquipe } from "@/components/LogoEquipe";
 import { Vide } from "@/components/Section";
-import { nombre, nomEquipe, pct } from "@/lib/format";
+import { nombre, nomEquipe, pct, signe } from "@/lib/format";
 
 const colonnes = [
   { code: "MINUTES", libelle: "Min", titre: "Minutes" },
@@ -40,7 +40,8 @@ export default async function PageStatistiques({
     return `?${p.toString()}`;
   };
 
-  const bascule = (
+  // Moyennes / totaux : inutile quand seuls les points sont connus (les deux colonnes sont affichées).
+  const bascule = (avecMode: boolean) => (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div className="inline-flex rounded-full bg-surface-douce p-1">
         <Lien href={lien({ vue: undefined })} actif={vue !== "equipes"}>
@@ -50,7 +51,7 @@ export default async function PageStatistiques({
           Équipes
         </Lien>
       </div>
-      {vue !== "equipes" && (
+      {vue !== "equipes" && avecMode && (
         <div className="inline-flex rounded-full bg-surface-douce p-1">
           <Lien href={lien({ mode: undefined })} actif={!totaux}>
             Moyennes
@@ -65,9 +66,11 @@ export default async function PageStatistiques({
 
   if (vue === "equipes") {
     const stats = await api<StatsEquipes>(`/competitions/${id}/statistiques/equipes`);
+    // Feuilles « points par joueur » : rebonds, passes, adresse… ne sont pas relevés dans cette ligue.
+    const detail = stats.equipes.some((e) => e.attaque.matchsDetailles > 0);
     return (
       <>
-        {bascule}
+        {bascule(false)}
         <div className="defile rounded-xl border border-ligne">
           <table className="table-stats text-sm">
             <thead>
@@ -77,15 +80,21 @@ export default async function PageStatistiques({
                 <th>V</th>
                 <th className="tri">Pts/m</th>
                 <th>Encaissés/m</th>
-                <th>Reb</th>
-                <th>Pd</th>
-                <th>Int</th>
-                <th>Ctr</th>
-                <th>BP</th>
-                <th>%Tirs</th>
-                <th>%3pts</th>
-                <th>%LF</th>
-                <th>Éval</th>
+                {detail ? (
+                  <>
+                    <th>Reb</th>
+                    <th>Pd</th>
+                    <th>Int</th>
+                    <th>Ctr</th>
+                    <th>BP</th>
+                    <th>%Tirs</th>
+                    <th>%3pts</th>
+                    <th>%LF</th>
+                    <th>Éval</th>
+                  </>
+                ) : (
+                  <th title="Écart moyen par match">Écart/m</th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -101,28 +110,39 @@ export default async function PageStatistiques({
                   <td>{e.victoires}</td>
                   <td className="tri">{nombre(e.pointsParMatch)}</td>
                   <td>{nombre(e.pointsEncaissesParMatch)}</td>
-                  <td>{nombre(e.moyennes.rebonds)}</td>
-                  <td>{nombre(e.moyennes.passes)}</td>
-                  <td>{nombre(e.moyennes.interceptions)}</td>
-                  <td>{nombre(e.moyennes.contres)}</td>
-                  <td>{nombre(e.moyennes.ballesPerdues)}</td>
-                  <td>{pct(e.attaque.pctTirs)}</td>
-                  <td>{pct(e.attaque.pct3)}</td>
-                  <td>{pct(e.attaque.pctLf)}</td>
-                  <td>{nombre(e.moyennes.evaluation)}</td>
+                  {detail ? (
+                    <>
+                      <td>{nombre(e.moyennes.rebonds)}</td>
+                      <td>{nombre(e.moyennes.passes)}</td>
+                      <td>{nombre(e.moyennes.interceptions)}</td>
+                      <td>{nombre(e.moyennes.contres)}</td>
+                      <td>{nombre(e.moyennes.ballesPerdues)}</td>
+                      <td>{pct(e.attaque.pctTirs)}</td>
+                      <td>{pct(e.attaque.pct3)}</td>
+                      <td>{pct(e.attaque.pctLf)}</td>
+                      <td>{nombre(e.moyennes.evaluation)}</td>
+                    </>
+                  ) : (
+                    <td>{signe(Math.round((e.pointsParMatch - e.pointsEncaissesParMatch) * 10) / 10)}</td>
+                  )}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-sm text-encre-douce">
-          Moyennes calculées sur les matchs dont la feuille de match a été saisie.
+          {detail
+            ? "Moyennes calculées sur les matchs dont la feuille de match est disponible."
+            : "Dans cette ligue, la feuille de match donne les points de chaque joueur : rebonds, passes et adresse n'y figurent pas."}
         </p>
       </>
     );
   }
 
   const stats = await api<StatsJoueurs>(`/competitions/${id}/statistiques/joueurs?tri=${tri}`);
+  // Feuilles « points par joueur » : seules les colonnes de points ont un sens.
+  const detail = stats.joueurs.some((s) => s.totaux.matchsDetailles > 0);
+  const visibles = detail ? colonnes : colonnes.filter((c) => c.code === "POINTS");
   const valeur = (code: string, s: StatsJoueurs["joueurs"][number]) => {
     const t = s.totaux;
     const m = s.moyennes;
@@ -154,7 +174,7 @@ export default async function PageStatistiques({
 
   return (
     <>
-      {bascule}
+      {bascule(detail)}
       {stats.joueurs.length === 0 ? (
         <Vide>Pas encore de statistiques pour cette compétition.</Vide>
       ) : (
@@ -166,15 +186,16 @@ export default async function PageStatistiques({
                 <th className="gauche">Joueur</th>
                 <th className="gauche">Équipe</th>
                 <th title="Matchs joués">MJ</th>
-                {colonnes.map((c) => (
-                  <th key={c.code} title={c.titre} className={c.code === tri ? "tri" : ""}>
+                {!detail && <th title="Points marqués sur la saison">Total</th>}
+                {visibles.map((c) => (
+                  <th key={c.code} title={detail ? c.titre : "Points par match"} className={c.code === tri || !detail ? "tri" : ""}>
                     <Link href={lien({ tri: c.code })} scroll={false} className="hover:text-orange-fonce">
-                      {c.libelle}
-                      {c.code === tri && " ▾"}
+                      {detail ? c.libelle : "Pts/m"}
+                      {(c.code === tri || !detail) && " ▾"}
                     </Link>
                   </th>
                 ))}
-                <th title="Doubles-doubles">DD</th>
+                {detail && <th title="Doubles-doubles">DD</th>}
               </tr>
             </thead>
             <tbody>
@@ -193,22 +214,30 @@ export default async function PageStatistiques({
                     </span>
                   </td>
                   <td>{s.totaux.matchs}</td>
-                  {colonnes.map((c) => (
-                    <td key={c.code} className={c.code === tri ? "tri" : ""}>
-                      {valeur(c.code, s)}
+                  {!detail && <td>{s.totaux.points}</td>}
+                  {visibles.map((c) => (
+                    <td key={c.code} className={c.code === tri || !detail ? "tri" : ""}>
+                      {detail ? valeur(c.code, s) : nombre(s.moyennes.points)}
                     </td>
                   ))}
-                  <td>{s.totaux.doubleDoubles || ""}</td>
+                  {detail && <td>{s.totaux.doubleDoubles || ""}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-      <p className="mt-3 text-sm text-encre-douce">
-        Points et évaluation recalculés à partir des tirs de chaque feuille de match. Évaluation FIBA : points + rebonds +
-        passes + interceptions + contres − tirs manqués − lancers francs manqués − balles perdues.
-      </p>
+      {detail ? (
+        <p className="mt-3 text-sm text-encre-douce">
+          Points et évaluation recalculés à partir des tirs de chaque feuille de match. Évaluation FIBA : points + rebonds
+          + passes + interceptions + contres − tirs manqués − lancers francs manqués − balles perdues.
+        </p>
+      ) : (
+        <p className="mt-3 text-sm text-encre-douce">
+          Dans cette ligue, la feuille de match donne les points de chaque joueur : rebonds, passes, adresse et
+          évaluation n&apos;y figurent pas.
+        </p>
+      )}
     </>
   );
 }

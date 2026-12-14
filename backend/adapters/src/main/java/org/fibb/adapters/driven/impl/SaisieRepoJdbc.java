@@ -116,8 +116,8 @@ public class SaisieRepoJdbc implements SaisieRepo {
         template.batchUpdate("""
                         insert into ligne_stat (rencontre_id, equipe_id, joueur_id, titulaire, minutes, tirs2_reussis, tirs2_tentes,
                             tirs3_reussis, tirs3_tentes, lf_reussis, lf_tentes, rebonds_offensifs, rebonds_defensifs, passes,
-                            balles_perdues, interceptions, contres, fautes, fautes_provoquees, plus_moins)
-                        values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            balles_perdues, interceptions, contres, fautes, fautes_provoquees, plus_moins, points)
+                        values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """, lignes, lignes.size() + 1, (ps, l) -> {
                     ps.setLong(1, l.matchId());
                     ps.setLong(2, l.equipeId());
@@ -139,6 +139,7 @@ public class SaisieRepoJdbc implements SaisieRepo {
                     ps.setInt(18, l.fautes());
                     ps.setInt(19, l.fautesProvoquees());
                     ps.setObject(20, l.plusMoins());
+                    ps.setObject(21, l.pointsSeuls());
                 });
     }
 }

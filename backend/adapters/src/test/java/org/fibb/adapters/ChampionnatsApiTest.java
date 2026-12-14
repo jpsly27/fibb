@@ -189,6 +189,42 @@ class ChampionnatsApiTest {
     }
 
     @Test
+    void hors_ligue_d_or_la_feuille_ne_donne_que_les_points() throws Exception {
+        String bronze = "n3-hommes-2026-2027";
+        CompetitionDto competition = lire("/competitions/" + bronze, CompetitionDto.class);
+        assertThat(competition.resume().competition().feuillesDetaillees()).isFalse();
+        assertThat(lire("/competitions/" + N1_HOMMES, CompetitionDto.class).resume().competition().feuillesDetaillees())
+                .isTrue();
+
+        // Leaders et records : les seuls points (pas d'évaluation, de rebonds ni d'adresse inventés).
+        LeadersDto leaders = lire("/competitions/" + bronze + "/leaders", LeadersDto.class);
+        assertThat(leaders.categories()).filteredOn(c -> !c.leaders().isEmpty())
+                .extracting(c -> c.categorie().code()).containsExactly("POINTS");
+        RecordsDto records = lire("/competitions/" + bronze + "/records", RecordsDto.class);
+        assertThat(records.individuels()).filteredOn(r -> !r.performances().isEmpty())
+                .extracting(r -> r.categorie().code()).containsExactly("POINTS");
+
+        StatsJoueursDto stats = lire("/competitions/" + bronze + "/statistiques/joueurs", StatsJoueursDto.class);
+        assertThat(stats.joueurs()).isNotEmpty().allSatisfy(j -> {
+            assertThat(j.totaux().matchsDetailles()).isZero();
+            assertThat(j.totaux().matchs()).isPositive();
+        });
+
+        // Meilleurs de la journée : les meilleurs marqueurs ; feuille du match : les points de chaque joueur.
+        VueJourneeDto journee = lire("/competitions/" + bronze + "/journees/4", VueJourneeDto.class);
+        assertThat(journee.meilleurs()).isNotEmpty()
+                .allSatisfy(p -> assertThat(p.categorie().code()).isEqualTo("POINTS"));
+        MatchDto match = journee.matchs().get(0);
+        FicheMatchDto fiche = lire("/matchs/" + match.id(), FicheMatchDto.class);
+        assertThat(fiche.domicile().joueurs()).isNotEmpty().allSatisfy(l -> {
+            assertThat(l.detaillee()).isFalse();
+            assertThat(l.evaluation()).isZero();
+        });
+        assertThat(fiche.domicile().joueurs().stream().mapToInt(LigneStatDto::points).sum())
+                .isEqualTo(match.scoreDomicile());
+    }
+
+    @Test
     void les_statistiques_sont_recalculees_a_partir_des_feuilles_de_match() throws Exception {
         StatsJoueursDto stats = lire("/competitions/" + N1_HOMMES + "/statistiques/joueurs", StatsJoueursDto.class);
         List<MatchDto> matchs = lire("/competitions/" + N1_HOMMES + "/matchs", new TypeReference<>() {

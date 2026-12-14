@@ -34,9 +34,10 @@ import java.util.Set;
  * (N4, Hommes seulement), championnat Espoirs garçons et filles. Les équipes engagées, les lieux et les dates de
  * reprise sont ceux annoncés par la FIBB. En Ligue d'Or (six premières journées) et en Ligue de Bronze (quatre
  * journées Hommes, 2e et 3e journées Dames), le calendrier et les scores sont les vrais (publiés par la FIBB jusqu'au
- * 13 déc. 2026) ; ailleurs, et pour la suite de ces ligues, les résultats sont simulés. Les feuilles de match sont toujours simulées (points = score, quarts-temps = score, 200 minutes par
- * équipe) et marquées demo = true : les joueurs sont fictifs, aucune performance inventée n'est attribuée à un vrai
- * joueur. Graine fixe : la même saison est générée à chaque import.
+ * 13 déc. 2026) ; ailleurs, et pour la suite de ces ligues, les résultats sont simulés. Les feuilles de match sont
+ * toujours simulées (points = score, quarts-temps = score) et marquées demo = true : complètes en Ligue d'Or (FIBA
+ * LiveStats, 200 minutes par équipe), réduites aux points de chaque joueur ailleurs, comme la feuille remplie à la
+ * main. Les joueurs sont fictifs, aucune performance inventée n'est attribuée à un vrai joueur. Graine fixe : la même saison est générée à chaque import.
  * <p>
  * Le dernier week-end avant la date du jour montre le travail du lundi au back-office : la Ligue d'Or et la Ligue
  * de Bronze sont saisies (scores publiés par la FIBB, dont des forfaits et un match reporté) ; dans chaque autre
@@ -493,6 +494,9 @@ public class SaisonDemo {
         List<List<int[]>> tours = toursReels.isEmpty() ? rotation(n) : completer(n, toursReels);
         int journees = tours.size() * ligue.phases();
         ecriture.competition(id, SAISON, division, genre, nom, journees, ligue.qualifies(), true, null);
+        if (!feuillesCompletes(id)) {
+            jdbc.sql("update competition set feuilles_detaillees = false where id = ?").param(id).update();
+        }
         if (ligue.note() != null) {
             jdbc.sql("update competition set note = ? where id = ?").params(ligue.note(), id).update();
         }
@@ -589,6 +593,7 @@ public class SaisonDemo {
                         if (division.equals("N2") && genre.equals("HOMMES")) {
                             feuille = fauteDeFrappe(feuille);
                         }
+                        feuille = pointsSeulement(feuille);
                         Instant quand = date.plusHours(5).atZone(ZoneId.of("Africa/Abidjan")).toInstant();
                         saisies.enregistrerBrouillon(new Brouillon(rencontre, feuille, null, STATISTICIEN_DEMO, quand));
                         tracer(ActionJournal.BROUILLON, rencontre, quand, resume(nom, j + 1, dom, ext, feuille));
@@ -726,11 +731,30 @@ public class SaisonDemo {
         long rencontre = ecriture.rencontre(competition, "SAISON_REGULIERE", journee, "Journée " + journee, date, salle,
                 dom.id(), ext.id(), "TERMINE", 0, 0, null, true, null);
         SaisieFeuille feuille = simuler(rencontre, dom, ext, cibleDom, cibleExt);
+        if (!feuillesCompletes(competition)) {
+            feuille = pointsSeulement(feuille);
+        }
         jdbc.sql("update rencontre set score_domicile = ?, score_exterieur = ? where id = ?")
                 .params(feuille.scoreDomicile(), feuille.scoreExterieur(), rencontre).update();
         ecriture.periodes(rencontre, feuille.periodes());
         ecriture.lignes(feuille.lignes());
         return new Simule(rencontre, feuille);
+    }
+
+    /**
+     * Feuilles complètes (FIBA LiveStats) en Ligue d'Or seulement ; dans les autres ligues, la feuille remplie à la
+     * main ne donne que les points de chaque joueur.
+     */
+    private static boolean feuillesCompletes(String competition) {
+        return competition.startsWith("n1-");
+    }
+
+    /** La même feuille réduite aux points de chaque joueur entré en jeu (score et quarts-temps inchangés). */
+    private static SaisieFeuille pointsSeulement(SaisieFeuille f) {
+        return new SaisieFeuille(f.statut(), f.scoreDomicile(), f.scoreExterieur(), f.forfaitEquipeId(), f.periodes(),
+                f.lignes().stream().filter(LigneStat::aJoue)
+                        .map(l -> LigneStat.pointsSeulement(l.matchId(), l.equipeId(), l.joueurId(), l.points()))
+                        .toList());
     }
 
     // ---------------------------------------------------------------- journal du back-office

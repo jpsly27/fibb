@@ -43,12 +43,15 @@ public final class ReponsesAdmin {
     public record PeriodeSaisieDto(Integer numero, Integer domicile, Integer exterieur) {
     }
 
-    /** Une ligne par joueur ; les nombres absents valent 0. */
+    /**
+     * Une ligne par joueur ; les nombres absents valent 0. {@code points} renseigné : feuille « points par joueur »,
+     * les autres valeurs sont ignorées.
+     */
     public record LigneSaisieDto(Long equipeId, Long joueurId, Boolean titulaire, Integer minutes, Integer tirs2Reussis,
                                  Integer tirs2Tentes, Integer tirs3Reussis, Integer tirs3Tentes, Integer lfReussis,
                                  Integer lfTentes, Integer rebondsOffensifs, Integer rebondsDefensifs, Integer passes,
                                  Integer ballesPerdues, Integer interceptions, Integer contres, Integer fautes,
-                                 Integer fautesProvoquees, Integer plusMoins) {
+                                 Integer fautesProvoquees, Integer plusMoins, Integer points) {
     }
 
     /** Saisie envoyée par le formulaire, et renvoyée telle quelle pour reprendre un brouillon ou corriger. */

@@ -169,7 +169,7 @@ public class CompetitionsService implements ConsultationCompetitions {
         Competition c = charger(competitionId);
         List<LigneStat> lignes = competitions.lignes(competitionId);
         List<StatsJoueur> stats = CalculStats.parJoueur(lignes, CalculStats.index(competitions.matchs(competitionId), Match::id));
-        var leaders = CalculStats.tousLesLeaders(stats, CalculStats.feuillesParEquipe(lignes), nombre);
+        var leaders = CalculStats.tousLesLeaders(stats, lignes, nombre);
         List<Long> joueurs = leaders.values().stream().flatMap(List::stream).map(l -> l.joueurId()).toList();
         List<Long> equipes = leaders.values().stream().flatMap(List::stream).map(l -> l.equipeId()).toList();
         return new Vues.VueLeaders(c, leaders, refs(equipes, joueurs, List.of(c)));

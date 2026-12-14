@@ -12,18 +12,18 @@ public record StatsJoueur(Long joueurId, Long equipeId, Totaux totaux) {
     }
 
     public double rebondsParMatch() {
-        return totaux.parMatch(totaux.rebonds());
+        return totaux.parMatchDetaille(totaux.rebonds());
     }
 
     public double passesParMatch() {
-        return totaux.parMatch(totaux.passes());
+        return totaux.parMatchDetaille(totaux.passes());
     }
 
     public double evaluationParMatch() {
-        return totaux.parMatch(totaux.evaluation());
+        return totaux.parMatchDetaille(totaux.evaluation());
     }
 
     public double minutesParMatch() {
-        return totaux.parMatch(totaux.minutes());
+        return totaux.parMatchDetaille(totaux.minutes());
     }
 }

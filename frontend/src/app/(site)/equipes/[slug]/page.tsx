@@ -35,6 +35,8 @@ export default async function PageEquipe({ params, searchParams }: Props) {
   const joues = f.calendrier.filter((m) => m.statut === "TERMINE" || m.statut === "FORFAIT");
   const aVenir = f.calendrier.filter((m) => m.statut === "PROGRAMME");
   const statsParJoueur = new Map(f.statsJoueurs.map((s) => [s.joueur.id, s]));
+  // Feuilles « points par joueur » (hors Ligue d'Or) : rebonds, passes, adresse et évaluation ne sont pas relevés.
+  const detail = f.statsJoueurs.some((s) => s.totaux.matchsDetailles > 0);
   const effectif = [...f.effectif].sort(
     (a, b) => (statsParJoueur.get(b.joueur.id)?.moyennes.points ?? -1) - (statsParJoueur.get(a.joueur.id)?.moyennes.points ?? -1),
   );
@@ -120,11 +122,19 @@ export default async function PageEquipe({ params, searchParams }: Props) {
                       <th>Taille</th>
                       <th>Âge</th>
                       <th>MJ</th>
-                      <th className="tri">Pts</th>
-                      <th>Reb</th>
-                      <th>Pd</th>
-                      <th>%Tirs</th>
-                      <th>Éval</th>
+                      <th className="tri" title="Points par match">
+                        Pts
+                      </th>
+                      {detail ? (
+                        <>
+                          <th>Reb</th>
+                          <th>Pd</th>
+                          <th>%Tirs</th>
+                          <th>Éval</th>
+                        </>
+                      ) : (
+                        <th title="Points marqués sur la saison">Total</th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
@@ -144,10 +154,16 @@ export default async function PageEquipe({ params, searchParams }: Props) {
                           <td>{j.age ?? ""}</td>
                           <td>{s?.totaux.matchs ?? 0}</td>
                           <td className="tri">{s ? nombre(s.moyennes.points) : "–"}</td>
-                          <td>{s ? nombre(s.moyennes.rebonds) : "–"}</td>
-                          <td>{s ? nombre(s.moyennes.passes) : "–"}</td>
-                          <td>{s ? pct(s.totaux.pctTirs) : "–"}</td>
-                          <td>{s ? nombre(s.moyennes.evaluation) : "–"}</td>
+                          {detail ? (
+                            <>
+                              <td>{s ? nombre(s.moyennes.rebonds) : "–"}</td>
+                              <td>{s ? nombre(s.moyennes.passes) : "–"}</td>
+                              <td>{s ? pct(s.totaux.pctTirs) : "–"}</td>
+                              <td>{s ? nombre(s.moyennes.evaluation) : "–"}</td>
+                            </>
+                          ) : (
+                            <td>{s ? s.totaux.points : "–"}</td>
+                          )}
                         </tr>
                       );
                     })}
@@ -175,10 +191,14 @@ export default async function PageEquipe({ params, searchParams }: Props) {
                 <dl className="grid grid-cols-2 gap-3">
                   <Stat libelle="Points marqués / match" valeur={nombre(f.stats.pointsParMatch)} />
                   <Stat libelle="Points encaissés / match" valeur={nombre(f.stats.pointsEncaissesParMatch)} />
-                  <Stat libelle="Rebonds / match" valeur={nombre(f.stats.moyennes.rebonds)} />
-                  <Stat libelle="Passes / match" valeur={nombre(f.stats.moyennes.passes)} />
-                  <Stat libelle="Adresse aux tirs" valeur={pct(f.stats.attaque.pctTirs)} />
-                  <Stat libelle="Adresse à 3 points" valeur={pct(f.stats.attaque.pct3)} />
+                  {f.stats.attaque.matchsDetailles > 0 && (
+                    <>
+                      <Stat libelle="Rebonds / match" valeur={nombre(f.stats.moyennes.rebonds)} />
+                      <Stat libelle="Passes / match" valeur={nombre(f.stats.moyennes.passes)} />
+                      <Stat libelle="Adresse aux tirs" valeur={pct(f.stats.attaque.pctTirs)} />
+                      <Stat libelle="Adresse à 3 points" valeur={pct(f.stats.attaque.pct3)} />
+                    </>
+                  )}
                 </dl>
               </section>
             )}

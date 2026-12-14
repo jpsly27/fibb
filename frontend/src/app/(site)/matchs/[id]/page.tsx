@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     .filter(Boolean)
     .join(", ");
   const description = joue
-    ? `${m.domicile.nom} ${m.scoreDomicile}-${m.scoreExterieur} ${m.exterieur.nom} (${contexte}). Score par quart-temps et feuille de match : points, rebonds, passes et évaluation de chaque joueur.`
+    ? `${m.domicile.nom} ${m.scoreDomicile}-${m.scoreExterieur} ${m.exterieur.nom} (${contexte}). Score par quart-temps et feuille de match : ${detaillee(f) ? "points, rebonds, passes et évaluation de chaque joueur" : "points de chaque joueur"}.`
     : `${m.domicile.nom} contre ${m.exterieur.nom} (${contexte}), ${jourLong(m.dateHeure)}${m.salle ? `, ${m.salle}` : ""}.`;
   return { title: affiche, description, alternates: { canonical: `/matchs/${m.id}` }, openGraph: { ...ogBase, title: affiche, description } };
 }
@@ -134,7 +134,9 @@ export default async function PageMatch({ params }: { params: Promise<{ id: stri
             {m.feuille && erreurs.length === 0 && alertes.length === 0 && (
               <p className="flex items-center gap-2 rounded-xl bg-vert-doux px-4 py-3 text-vert">
                 <CheckCircle2 className="size-5 shrink-0" aria-hidden />
-                Feuille de match contrôlée : scores, minutes et tirs cohérents.
+                {detaillee(fiche)
+                  ? "Feuille de match contrôlée : scores, minutes et tirs cohérents."
+                  : "Feuille de match contrôlée : les points des joueurs donnent bien le score."}
               </p>
             )}
             {(erreurs.length > 0 || alertes.length > 0) && (
@@ -165,7 +167,7 @@ export default async function PageMatch({ params }: { params: Promise<{ id: stri
           </div>
         )}
 
-        {fiche.domicile.totaux && fiche.exterieur.totaux && (
+        {detaillee(fiche) && fiche.domicile.totaux && fiche.exterieur.totaux && (
           <Comparaison
             domicile={fiche.domicile.totaux}
             exterieur={fiche.exterieur.totaux}
@@ -177,7 +179,9 @@ export default async function PageMatch({ params }: { params: Promise<{ id: stri
           <div className="mt-12 space-y-10">
             <FeuilleMatch feuille={fiche.domicile} />
             <FeuilleMatch feuille={fiche.exterieur} />
-            <p className="text-sm text-encre-douce">* titulaire. Points et évaluation recalculés à partir des tirs.</p>
+            {detaillee(fiche) && (
+              <p className="text-sm text-encre-douce">* titulaire. Points et évaluation recalculés à partir des tirs.</p>
+            )}
           </div>
         )}
 
@@ -194,6 +198,11 @@ export default async function PageMatch({ params }: { params: Promise<{ id: stri
       </Conteneur>
     </>
   );
+}
+
+/** Feuille complète (sinon : seuls les points de chaque joueur). */
+function detaillee(f: FicheMatch): boolean {
+  return [...f.domicile.joueurs, ...f.exterieur.joueurs].some((l) => l.detaillee);
 }
 
 function EquipeEntete({ equipe, gagnant }: { equipe: FicheMatch["match"]["domicile"]; gagnant: boolean }) {

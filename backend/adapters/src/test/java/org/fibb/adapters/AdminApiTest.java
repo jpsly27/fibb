@@ -143,18 +143,19 @@ class AdminApiTest {
         ErreurApi refus = erreur(ecrire(post(API + "/admin/matchs/" + id + "/publication"), session, feuille.saisie()), 422);
         assertThat(refus.code()).isEqualTo("FEUILLE_NON_PUBLIABLE");
 
-        // Correction : deux paniers à 2 points de trop pour le premier joueur de l'équipe qui reçoit.
+        // Ligue d'Argent : feuille « points par joueur » (pas de FIBA LiveStats hors Ligue d'Or).
+        assertThat(feuille.competition().feuillesDetaillees()).isFalse();
+        assertThat(feuille.saisie().lignes()).allSatisfy(l -> assertThat(l.points()).isNotNull());
+        // Correction : 4 points de trop pour le premier joueur de l'équipe qui reçoit.
         Long domicile = feuille.match().domicile().id();
         int points = feuille.saisie().lignes().stream().filter(l -> Objects.equals(l.equipeId(), domicile))
-                .mapToInt(l -> 2 * l.tirs2Reussis() + 3 * l.tirs3Reussis() + l.lfReussis()).sum();
+                .mapToInt(LigneSaisieDto::points).sum();
         assertThat(points - feuille.saisie().scoreDomicile()).isEqualTo(4);
         List<LigneSaisieDto> lignes = new ArrayList<>(feuille.saisie().lignes());
         LigneSaisieDto l = lignes.get(0);
         assertThat(l.equipeId()).isEqualTo(domicile);
-        lignes.set(0, new LigneSaisieDto(l.equipeId(), l.joueurId(), l.titulaire(), l.minutes(), l.tirs2Reussis() - 2,
-                l.tirs2Tentes() - 2, l.tirs3Reussis(), l.tirs3Tentes(), l.lfReussis(), l.lfTentes(),
-                l.rebondsOffensifs(), l.rebondsDefensifs(), l.passes(), l.ballesPerdues(), l.interceptions(),
-                l.contres(), l.fautes(), l.fautesProvoquees(), l.plusMoins()));
+        lignes.set(0, new LigneSaisieDto(l.equipeId(), l.joueurId(), null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, l.points() - 4));
         SaisieDto corrigee = new SaisieDto(feuille.saisie().statut(), feuille.saisie().scoreDomicile(),
                 feuille.saisie().scoreExterieur(), null, feuille.saisie().periodes(), lignes);
 
@@ -172,6 +173,7 @@ class AdminApiTest {
         assertThat(matchsAuClassement("n2-hommes-2026-2027")).isEqualTo(joues + 2);
         FicheMatchDto fiche = lire(mvc.perform(get(API + "/matchs/" + id)).andReturn(), 200, FicheMatchDto.class);
         assertThat(fiche.domicile().totaux().points()).isEqualTo(corrigee.scoreDomicile());
+        assertThat(fiche.domicile().joueurs()).allSatisfy(j -> assertThat(j.detaillee()).isFalse());
         assertThat(fiche.anomalies()).noneMatch(a -> a.gravite().equals("ERREUR"));
 
         List<EntreeJournalDto> journal = lire(mvc.perform(get(API + "/admin/journal").session(session)).andReturn(),
@@ -232,7 +234,8 @@ class AdminApiTest {
         // Un joueur de l'équipe visiteuse inscrit pour l'équipe qui reçoit.
         Long intrus = feuille.exterieur().effectif().get(0).joueur().id();
         SaisieDto saisie = new SaisieDto("TERMINE", 70, 60, null, List.of(), List.of(new LigneSaisieDto(
-                feuille.match().domicile().id(), intrus, true, 30, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null)));
+                feuille.match().domicile().id(), intrus, true, 30, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null,
+                null)));
         assertThat(erreur(ecrire(put(url + "/brouillon"), session, saisie), 400).code()).isEqualTo("JOUEUR_HORS_EFFECTIF");
     }
 

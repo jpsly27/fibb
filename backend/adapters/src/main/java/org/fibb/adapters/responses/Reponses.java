@@ -28,7 +28,7 @@ public final class Reponses {
 
     public record CompetitionRef(String id, String nom, String saisonId, String division, String divisionLibelle,
                                  String genre, String genreLibelle, Integer journeesPrevues, int qualifiesPlayoffs,
-                                 boolean demo, String note) {
+                                 boolean demo, String note, boolean feuillesDetaillees) {
     }
 
     public record SaisonDto(String id, String libelle, LocalDate debut, LocalDate fin, boolean courante) {
@@ -79,8 +79,11 @@ public final class Reponses {
     public record CategorieDto(String code, String libelle, String unite, boolean pourcentage) {
     }
 
-    /** Cumuls bruts ; points et évaluation sont recalculés à partir des tirs, jamais saisis. */
-    public record TotauxDto(int matchs, int titularisations, int minutes, int points, int tirsReussis,
+    /**
+     * Cumuls bruts ; points et évaluation sont recalculés à partir des tirs, jamais saisis. {@code matchsDetailles} :
+     * matchs à feuille complète, seuls à compter hors points (0 : seuls les points sont connus).
+     */
+    public record TotauxDto(int matchs, int matchsDetailles, int titularisations, int minutes, int points, int tirsReussis,
                             int tirsTentes, int tirs2Reussis, int tirs2Tentes, int tirs3Reussis, int tirs3Tentes,
                             int lfReussis, int lfTentes, int rebondsOffensifs, int rebondsDefensifs, int rebonds,
                             int passes, int ballesPerdues, int interceptions, int contres, int fautes,
@@ -152,7 +155,7 @@ public final class Reponses {
                                int tirs2Reussis, int tirs2Tentes, int tirs3Reussis, int tirs3Tentes, int lfReussis,
                                int lfTentes, int rebondsOffensifs, int rebondsDefensifs, int rebonds, int passes,
                                int ballesPerdues, int interceptions, int contres, int fautes, int fautesProvoquees,
-                               Integer plusMoins, int evaluation) {
+                               Integer plusMoins, int evaluation, boolean detaillee) {
     }
 
     public record FeuilleEquipe(EquipeRef equipe, List<LigneStatDto> joueurs, TotauxDto totaux) {
