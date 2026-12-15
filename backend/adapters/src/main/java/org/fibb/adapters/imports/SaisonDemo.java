@@ -34,7 +34,9 @@ import java.util.Set;
  * (N4, Hommes seulement), championnat Espoirs garçons et filles. Les équipes engagées, les lieux et les dates de
  * reprise sont ceux annoncés par la FIBB. En Ligue d'Or (six premières journées) et en Ligue de Bronze (quatre
  * journées Hommes, 2e et 3e journées Dames), le calendrier et les scores sont les vrais (publiés par la FIBB jusqu'au
- * 13 déc. 2026) ; ailleurs, et pour la suite de ces ligues, les résultats sont simulés. Les feuilles de match sont
+ * 13 déc. 2026) ; ailleurs, et pour la suite de ces ligues, les résultats sont simulés. Ligues d'Or et d'Argent : les
+ * affiches de toutes les journées sont celles du programme officiel ({@link ProgrammesOfficiels}), sans ses dates (le
+ * document n'en donne pas) : les dates des journées à venir restent celles de la démo. Les feuilles de match sont
  * toujours simulées (points = score, quarts-temps = score) et marquées demo = true : complètes en Ligue d'Or (FIBA
  * LiveStats, 200 minutes par équipe), réduites aux points de chaque joueur ailleurs, comme la feuille remplie à la
  * main. Les joueurs sont fictifs, aucune performance inventée n'est attribuée à un vrai joueur. Graine fixe : la même saison est générée à chaque import.
@@ -87,11 +89,14 @@ public class SaisonDemo {
     /** Ligue d'Or Dames : les 8 engagées, en aller-retour-aller (21 journées). */
     private static final List<Engage> OR_DAMES = List.of(e("FBA", 1.2), e("ABC", 1.18), e("SOA", 1.08), e("NCA", 0.98),
             e("DIGITAL", 0.9), e("CSA T", 0.9), e("GSPM", 0.88), e("INJS", 0.86));
-    /** Ligue d'Argent : programmes des 1re et 3e journées. */
+    /**
+     * Ligue d'Argent : engagés du programme officiel (poule unique, aller simple), 16 équipes Hommes et 12 Dames,
+     * comme au programme de la 3e journée publié sur Facebook.
+     */
     private static final List<Engage> ARGENT_HOMMES = engages("IBAA", "ST BERNARD", "RBB", "RISING STARS", "GSPM",
             "ESPOIRS", "P GROUND", "OBC", "TEAM A6", "AUC", "DC ARROW", "PHÉNIX", "BBC T", "IVESTP", "BAT", "BKC");
     private static final List<Engage> ARGENT_DAMES = engages("WARRIORS", "VOLTAIRE", "DC ARROW", "NBA", "UE3A",
-            "AC TIGERS", "NATIONAL", "BETHANY BC", "DON BOSCO", "UA", "BAT", "PHÉNIX", "INDENIE", "U16/17");
+            "AC TIGERS", "NATIONAL", "BETHANY BC", "DON BOSCO", "UA", "INDENIE", "U16/17");
     /** Ligue de Bronze : résultats du 6 déc. 2026 (3e journée Hommes, 2e journée Dames). */
     /** Ligue de Bronze Hommes : les 16 engagés ; forces (suite simulée) calées sur le classement après 4 journées. */
     private static final List<Engage> BRONZE_HOMMES = List.of(e("ASEA", 1.15), e("CIFB", 1.0), e("YOUNGSONICS", 1.12),
@@ -208,8 +213,10 @@ public class SaisonDemo {
             reel(6, "2026-12-12T13:30", "DIGITAL", 38, 61, "INJS"),
             forfait(6, "2026-12-13T11:30", "NCA", "GSPM", "GSPM"),
             reporte(6, "2026-12-13T09:30", "FBA", "ABC"));
-    private static final String NOTE_OR = "Scores réels des six premières journées, publiés par la FIBB ; feuilles de "
-            + "match et suite de la saison simulées.";
+    private static final String NOTE_OR = "Scores réels des six premières journées, publiés par la FIBB. Ensuite, "
+            + "affiches du programme officiel ; dates, résultats et feuilles de match simulés.";
+    private static final String NOTE_ARGENT = "Affiches du programme officiel de la FIBB ; dates, résultats et feuilles "
+            + "de match simulés.";
 
     /**
      * Ligue de Bronze Hommes, journées 1 à 4 (Lycée classique, Cocody). Publiés par la FIBB : 5 matchs de la 1re
@@ -321,14 +328,21 @@ public class SaisonDemo {
     /**
      * Un championnat de la saison : division, genre, nom, engagés, qualifiés, premier samedi simulé (après les
      * journées réelles), nombre de phases (1 aller, 2 aller-retour, 3 aller-retour-aller), salles, matchs réels déjà
-     * connus (premières journées) et note affichée sous le titre quand il y en a.
+     * connus (premières journées), note affichée sous le titre quand il y en a, et programme officiel (affiches de
+     * toutes les journées, {@link ProgrammesOfficiels}) quand la FIBB l'a publié ; sans programme, le calendrier est
+     * construit à partir des phases.
      */
     record Ligue(String division, String genre, String nom, List<Engage> engages, int qualifies, LocalDate debut,
-                 int phases, List<String> salles, List<Reel> reels, String note) {
+                 int phases, List<String> salles, List<Reel> reels, String note, List<String> programme) {
 
         Ligue(String division, String genre, String nom, List<Engage> engages, int qualifies, LocalDate debut,
               int phases, List<String> salles) {
-            this(division, genre, nom, engages, qualifies, debut, phases, salles, List.of(), null);
+            this(division, genre, nom, engages, qualifies, debut, phases, salles, List.of(), null, List.of());
+        }
+
+        Ligue(String division, String genre, String nom, List<Engage> engages, int qualifies, LocalDate debut,
+              int phases, List<String> salles, List<Reel> reels, String note) {
+            this(division, genre, nom, engages, qualifies, debut, phases, salles, reels, note, List.of());
         }
     }
 
@@ -343,14 +357,15 @@ public class SaisonDemo {
         LocalDate samedi19Decembre = LocalDate.of(2026, 12, 19);
         List<Ligue> ligues = List.of(
                 new Ligue("N1", "HOMMES", "Ligue d'Or Hommes", OR_HOMMES, 8, samedi19Decembre, 2, List.of(DOME),
-                        OR_HOMMES_REELS, NOTE_OR),
+                        OR_HOMMES_REELS, NOTE_OR, ProgrammesOfficiels.OR_HOMMES),
                 // Format annoncé par la FIBB : aller-retour-aller, demi-finales et finale entre les 4 premières.
                 new Ligue("N1", "DAMES", "Ligue d'Or Dames", OR_DAMES, 4, samedi19Decembre, 3, List.of(DOME),
-                        OR_DAMES_REELS, NOTE_OR),
-                new Ligue("N2", "HOMMES", "Ligue d'Argent Hommes", ARGENT_HOMMES, 8, samedi21Novembre, 2,
-                        List.of(DOME, HALL_2)),
-                new Ligue("N2", "DAMES", "Ligue d'Argent Dames", ARGENT_DAMES, 4, samedi21Novembre, 2,
-                        List.of(DOME, HALL_2)),
+                        OR_DAMES_REELS, NOTE_OR, ProgrammesOfficiels.OR_DAMES),
+                // Programme officiel : poule unique en aller simple, puis quarts de finale dans les deux ligues.
+                new Ligue("N2", "HOMMES", "Ligue d'Argent Hommes", ARGENT_HOMMES, 8, samedi21Novembre, 1,
+                        List.of(DOME, HALL_2), List.of(), NOTE_ARGENT, ProgrammesOfficiels.ARGENT_HOMMES),
+                new Ligue("N2", "DAMES", "Ligue d'Argent Dames", ARGENT_DAMES, 8, samedi21Novembre, 1,
+                        List.of(DOME, HALL_2), List.of(), NOTE_ARGENT, ProgrammesOfficiels.ARGENT_DAMES),
                 // Ligue de Bronze : journées réelles jusqu'au 13 décembre, suite simulée à partir du 19.
                 new Ligue("N3", "HOMMES", "Ligue de Bronze Hommes", BRONZE_HOMMES, 8, samedi19Decembre, 2,
                         List.of(LYCEE_CLASSIQUE), BRONZE_HOMMES_REELS, NOTE_BRONZE_HOMMES),
@@ -491,8 +506,20 @@ public class SaisonDemo {
             }
             toursReels.get(m.journee() - 1).add(new int[]{indice(indices, m.domicile()), indice(indices, m.exterieur())});
         }
-        List<List<int[]>> tours = toursReels.isEmpty() ? rotation(n) : completer(n, toursReels);
-        int journees = tours.size() * ligue.phases();
+        List<List<int[]>> tours;
+        int journees;
+        if (!ligue.programme().isEmpty()) {
+            // Programme officiel : toutes les journées données une à une (retours compris)
+            tours = new ArrayList<>();
+            for (String ligne : ligue.programme()) {
+                tours.add(ProgrammesOfficiels.journee(ligne).stream()
+                        .map(a -> new int[]{indice(indices, a[0]), indice(indices, a[1])}).toList());
+            }
+            journees = tours.size();
+        } else {
+            tours = toursReels.isEmpty() ? rotation(n) : completer(n, toursReels);
+            journees = tours.size() * ligue.phases();
+        }
         ecriture.competition(id, SAISON, division, genre, nom, journees, ligue.qualifies(), true, null);
         if (!feuillesCompletes(id)) {
             jdbc.sql("update competition set feuilles_detaillees = false where id = ?").param(id).update();
@@ -508,9 +535,11 @@ public class SaisonDemo {
         }
         int nombre = 0;
         int reports = 0;
+        int reelsPlaces = 0;
         LocalDate samedi = ligue.debut().minusWeeks(1);
         for (int j = 0; j < journees; j++) {
-            // Phases : aller, retour (réceptions inversées), puis de nouveau aller pour un aller-retour-aller
+            // Phases : aller, retour (réceptions inversées), puis de nouveau aller pour un aller-retour-aller ;
+            // jamais de retour calculé avec un programme officiel (une entrée par journée)
             boolean retour = j / tours.size() % 2 == 1;
             boolean journeeReelle = j < toursReels.size();
             List<int[]> paires = tours.get(j % tours.size());
@@ -524,8 +553,18 @@ public class SaisonDemo {
                 EquipeDemo dom = equipes.get(retour ? p[1] : p[0]);
                 EquipeDemo ext = equipes.get(retour ? p[0] : p[1]);
                 Reel reel = journeeReelle ? reels.get((j + 1) + "|" + dom.sigle() + "|" + ext.sigle()) : null;
+                if (journeeReelle && reel == null) {
+                    reel = reels.get((j + 1) + "|" + ext.sigle() + "|" + dom.sigle());
+                    if (reel != null) {
+                        // Programme et match joué inversés (SOA-JCA joué chez JCA) : le match joué fait foi
+                        EquipeDemo d = dom;
+                        dom = ext;
+                        ext = d;
+                    }
+                }
                 LocalDateTime date;
                 if (reel != null) {
+                    reelsPlaces++;
                     date = reel.date();
                     if (reel.simule()) {
                         reel = null; // journée non publiée : affiche et résultat de démonstration
@@ -613,13 +652,17 @@ public class SaisonDemo {
                 }
             }
         }
+        if (reelsPlaces != ligue.reels().size()) {
+            throw new IllegalStateException(nom + " : " + (ligue.reels().size() - reelsPlaces)
+                    + " match(s) réel(s) absent(s) du calendrier");
+        }
         return nombre;
     }
 
     private static int indice(Map<String, Integer> indices, String sigle) {
         Integer i = indices.get(sigle);
         if (i == null) {
-            throw new IllegalStateException("Match réel : équipe non engagée " + sigle);
+            throw new IllegalStateException("Équipe non engagée : " + sigle);
         }
         return i;
     }

@@ -137,6 +137,38 @@ class ChampionnatsApiTest {
     }
 
     @Test
+    void les_ligues_d_or_et_d_argent_suivent_le_programme_officiel() throws Exception {
+        CompetitionDto or = lire("/competitions/" + N1_HOMMES, CompetitionDto.class);
+        assertThat(or.resume().competition().journeesPrevues()).isEqualTo(22);
+        assertThat(or.resume().matchsTotal()).isEqualTo(132);
+        assertThat(affiches(N1_HOMMES, 7)).contains("FUSION-ASA", "SOA-WARRIORS");
+        // Coquille du PDF corrigée (« SOA - ABC ») ; match réel joué en sens inverse du programme : il garde son sens.
+        assertThat(affiches(N1_HOMMES, 10)).contains("SOA-ASA", "WARRIORS-ABC");
+        assertThat(affiches(N1_HOMMES, 3)).contains("JCA-SOA");
+        assertThat(affiches(N1_HOMMES, 14)).contains("JCA-SOA");
+        assertThat(affiches("n1-dames-2026-2027", 15)).containsExactlyInAnyOrder("ABC-SOA", "DIGITAL-NCA", "FBA-GSPM",
+                "INJS-CSA T");
+
+        // Ligue d'Argent : poule unique en aller simple.
+        CompetitionDto argentHommes = lire("/competitions/n2-hommes-2026-2027", CompetitionDto.class);
+        assertThat(argentHommes.resume().competition().journeesPrevues()).isEqualTo(15);
+        assertThat(argentHommes.resume().matchsTotal()).isEqualTo(120);
+        assertThat(affiches("n2-hommes-2026-2027", 3)).contains("RBB-RISING STARS", "BAT-BKC");
+        CompetitionDto argentDames = lire("/competitions/n2-dames-2026-2027", CompetitionDto.class);
+        assertThat(argentDames.resume().competition().journeesPrevues()).isEqualTo(11);
+        assertThat(argentDames.resume().matchsTotal()).isEqualTo(66);
+        assertThat(argentDames.resume().competition().note()).contains("programme officiel");
+        assertThat(affiches("n2-dames-2026-2027", 1)).contains("INDENIE-U16/17", "DC ARROW-NBA");
+    }
+
+    private List<String> affiches(String competition, int journee) throws Exception {
+        List<MatchDto> matchs = lire("/competitions/" + competition + "/matchs?journee=" + journee,
+                new TypeReference<>() {
+                });
+        return matchs.stream().map(m -> m.domicile().nomCourt() + "-" + m.exterieur().nomCourt()).toList();
+    }
+
+    @Test
     void la_ligue_de_bronze_reprend_les_resultats_publies_par_la_fibb() throws Exception {
         String hommes = "n3-hommes-2026-2027";
         List<MatchDto> journee4 = lire("/competitions/" + hommes + "/matchs?journee=4", new TypeReference<>() {

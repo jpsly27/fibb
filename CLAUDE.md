@@ -29,9 +29,19 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   récapitulatifs de journée). Feuilles de match simulées pour retomber sur le vrai score (`ajuster`), joueurs fictifs.
   J6 Dames : NCA-GSPM gagné par forfait (`forfait(…)`, 20-0) et FBA-ABC reporté (`reporte(…)`, FBA à la WBLA ; heure
   de démo). Score encore non publié : `reel(…, null, null, …)`, laissé « à saisir » au back-office. Suite de la saison
-  complétée par `completer()` (chaque paire une fois par phase) à partir du week-end du 19 décembre : Hommes en
-  aller-retour (22 journées), Dames en aller-retour-aller (21 journées, format FIBB). Note affichée sous le titre du
-  championnat : colonne `competition.note` (V4), passée par `Ligue.note`.
+  à partir du week-end du 19 décembre (dates de démo) : Hommes en aller-retour (22 journées), Dames en
+  aller-retour-aller (21 journées). Note affichée sous le titre du championnat : colonne `competition.note` (V4),
+  passée par `Ligue.note`.
+- **Programmes officiels** des Ligues d'Or et d'Argent (PDF « Draft Calendrier Compétitions 2026-2027 » fourni par
+  l'utilisateur le 15 déc. 2026) : `ProgrammesOfficiels`, une ligne par journée (« DOM - EXT | … »), passée par
+  `Ligue.programme` ; toutes les journées sont données (retours compris), `completer()` / `rotation()` ne servent
+  qu'aux ligues sans programme. Le PDF ne date pas les journées (sa grille de dates est un brouillon décalé d'une
+  semaine sur le réel) : dates de démo. Un match réel joué en sens inverse du programme garde son sens (J3 JCA-SOA,
+  J2 Dames SOA-GSPM) ; tout match réel absent du programme fait échouer l'import. Deux coquilles corrigées (J10 Or
+  Hommes « SOA - ABC » → SOA-ASA ; J1 Argent Dames « UE3A - BBC T » → INDENIE-U16/17, sens de démo). Ligue d'Argent :
+  poule unique en aller simple (Hommes 16 équipes, 15 journées ; Dames 12 équipes, 11 journées ; BAT et Phénix
+  Dames retirées), quarts de finale (8 qualifiés) dans les deux ; résultats simulés. Super Coupe (31 oct. : FBA-SOA,
+  JCA-ASA), Coupe nationale et play-offs du PDF pas importés.
 - Ligue de Bronze (Lycée classique, le dimanche, terrains 1 à 4) : **scores réels des journées 1 à 4 Hommes et 2-3
   Dames** (`BRONZE_HOMMES_REELS`, `BRONZE_DAMES_REELS`, publiés jusqu'au 13 déc. 2026). La FIBB n'a publié que 5
   matchs de la J1 Hommes et rien de la J2 Hommes (29 nov.) : les 3 + 7 matchs manquants sont déduits du classement
@@ -39,11 +49,12 @@ feuilles de match), et tout le reste (classements, statistiques, leaders, record
   Youngsonics-OBCA (J2) n'a pas eu lieu (`reporte`). Le classement calculé après J3 retombe exactement sur l'officiel.
   J1 Dames (29 nov.) non publiée : `simule(…)`, affiches choisies parmi les paires restantes, résultat de démo (dit
   dans la note). J3 Dames : BBC T gagne par forfait de Beach Basket. « AEG » des affiches = AEC. Suite simulée à
-  partir du 20 déc. (Dames 8 h 30, Hommes 10 h 30 / 12 h 30). Les autres ligues (Argent, Platine, Espoirs) restent
-  entièrement simulées.
+  partir du 20 déc. (Dames 8 h 30, Hommes 10 h 30 / 12 h 30). Ligue d'Argent : affiches officielles, résultats
+  simulés ; Platine et Espoirs restent entièrement simulées.
 - Clubs renommés depuis 2022-2023 (`RENOMMES`) : HYPER SONIC → Hypersonics, ABI SNIPER → ABI Snipers ; slugs
   `hypersonics-hommes`, `abi-snipers-hommes`. Pas d'autre doublon d'équipe (un club = Hommes, Dames, Espoirs…) ;
-  seule question ouverte : « U16 » (Espoirs Hommes) et « U16/17 » (Ligue d'Argent Dames), peut-être la même structure.
+  seule question ouverte : « U16 » (Espoirs Hommes) et « U16/17 » (Ligue d'Argent Dames, « U16 CI » au programme
+  officiel), peut-être la même structure.
 - Sélections nationales : staffs 2027 annoncés le 27 nov. 2026 (Miguel Hoyo pour les Seniors Hommes, Christelle
   N'garsanet pour les Dames, U19/U18/U16), sélection U19 Hommes ajoutée (qualifiée pour la Coupe du monde 2027).
   Effectif Seniors Hommes : dernière liste du site actuel ; les autres effectifs sont « Démo ». Libellé « Coach(s) ».
